@@ -310,7 +310,7 @@ theorem binary_dihedral_mem :
   sorry
 
 theorem binary_dihedral_order :
-    Fintype.card ((BD₄ₙ n).val) = 4 * n := by
+    Fintype.card ((BD₄ₙ n)) = 4 * n := by
   sorry
 
 

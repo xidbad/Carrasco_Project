@@ -252,8 +252,8 @@ def SU2_to_S₃ (M : Matrix (Fin 2) (Fin 2) ℂ) : Fin 4 → ℝ
 /- u₁² + v₁² + u₂² + v₂² = 1 -/
 lemma SU2_norm (M : SU 2) : (M.val 0 0).re ^ 2 + (M.val 0 0).im ^ 2 +
     (M.val 0 1).re ^ 2 + (M.val 0 1).im ^ 2 = 1 := by
-  obtain ⟨h₁, h₂⟩ := M.2                           -- .2 ↔ .property (.1 ↔ .val)
-  have := congr_fun (congr_fun h₁.2 0) 0           -- h₁.2 の両辺の 0 0 成分
+  obtain ⟨h₁, h₂⟩ := M.2                    -- .2 ↔ .property (.1 ↔ .val)
+  have := congr_fun (congr_fun h₁.2 0) 0    -- h₁.2 の両辺の 0 0 成分
   simp [mul_apply, Complex.ext_iff] at this -- 行列の積の成分, 実部•虚部
   linarith
 
