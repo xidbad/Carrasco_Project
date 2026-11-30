@@ -45,12 +45,12 @@
 
 
 \begin{definition}[特殊ユニタリ群]
-    \(\mathrm{SU}(n, \mathbb{C}) := \{U \in \mathrm{SL}(n, \mathbb{C}) \mid U^ U = U U^ = I_n\}\) \par
-    特に, \(n = 2\) のとき, \(\mathrm{SU}(2, \mathbb{C}) = \{\begin{pmatrix} a & b \\ -\overline{b} & \overline{a} \end{pmatrix}
+    \(\mathrm{SU}(n) := \{U \in \mathrm{SL}(n, \mathbb{C}) \mid U^ U = U U^ = I_n\}\) \par
+    特に, \(n = 2\) のとき, \(\mathrm{SU}(2) = \{\begin{pmatrix} a & b \\ -\overline{b} & \overline{a} \end{pmatrix}
     : a, b \in \mathbb{C} \mid |a|^2 + |b|^2 = 1\}\)
 
     \begin{proof}
-        \(U = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SU}(2, \mathbb{C})\) とする.
+        \(U = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SU}(2)\) とする.
         \(\det U = 1\), \(U^* = U^{-1}\) であることから,
         \(U^* = \frac{1}{\det U}(\mathrm{adj}U) = \mathrm{adj}U\)
 
@@ -65,7 +65,7 @@
 
 
 \begin{theorem}
-    \(\mathrm{SL}(2, \mathbb{C})\) の任意の有限部分群は, \(\mathrm{SU}(2, \mathbb{C})\) のある有限部分群と共役である.
+    \(\mathrm{SL}(2, \mathbb{C})\) の任意の有限部分群は, \(\mathrm{SU}(2)\) のある有限部分群と共役である.
 
     \begin{proof}
         有限部分群 \(G \subset \mathrm{SL}(2, \mathbb{C})\) をとり, 
