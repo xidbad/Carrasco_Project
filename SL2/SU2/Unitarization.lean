@@ -93,17 +93,77 @@ lemma standardInner_smul_right (c : ℂ) (u v : Fin 2 → ℂ) :
     standardInner u (c • v) = star c * standardInner u v := by
   simp [standardInner, dotProduct, Fin.sum_univ_two, mul_left_comm, mul_add]
 
-/-- 命題10の平均内積。引数を交換することで `avgInner` の証明を利用できる。 -/
-def averageInner (u v : Fin 2 → ℂ) : ℂ := avgInner G v u
+lemma standardInner_add_left (u v w : Fin 2 → ℂ) :
+    standardInner (u + v) w = standardInner u w + standardInner v w := by
+  simp [standardInner, add_dotProduct]
+
+lemma standardInner_add_right (u v w : Fin 2 → ℂ) :
+    standardInner u (v + w) = standardInner u v + standardInner u w := by
+  simp [standardInner, dotProduct_add]
+
+lemma standardInner_conj_symm (u v : Fin 2 → ℂ) :
+    standardInner u v = star (standardInner v u) := by
+  simp [standardInner, mul_comm]
+
+lemma standardInner_self (u : Fin 2 → ℂ) :
+    standardInner u u = ((normSq (u 0) + normSq (u 1) : ℝ) : ℂ) := by
+  simp [standardInner, dotProduct, Fin.sum_univ_two, Complex.mul_conj]
+
+lemma standardInner_self_nonneg (u : Fin 2 → ℂ) : 0 ≤ (standardInner u u).re := by
+  rw [standardInner_self, Complex.ofReal_re]
+  exact add_nonneg (normSq_nonneg _) (normSq_nonneg _)
+
+lemma standardInner_self_eq_zero_iff (u : Fin 2 → ℂ) : standardInner u u = 0 ↔ u = 0 := by
+  rw [standardInner_self, Complex.ofReal_eq_zero, add_eq_zero_iff_of_nonneg (normSq_nonneg _) (normSq_nonneg _)]
+  simp only [normSq_eq_zero]
+  exact ⟨fun ⟨h₀, h₁⟩ => funext fun i => by fin_cases i <;> assumption,
+    fun h => by simp [h]⟩
+
+/-- 命題10で出発内積を標準内積に選んだ場合の群平均。 -/
+def averageInner (u v : Fin 2 → ℂ) : ℂ := (Fintype.card G : ℂ)⁻¹ *
+  ∑ g : G, standardInner (g.val.val *ᵥ u) (g.val.val *ᵥ v)
 
 lemma averageInner_eq_sum (u v : Fin 2 → ℂ) :
     averageInner G u v = (Fintype.card G : ℂ)⁻¹ *
-      ∑ g : G, standardInner (g.val.val *ᵥ u) (g.val.val *ᵥ v) := by
+      ∑ g : G, standardInner (g.val.val *ᵥ u) (g.val.val *ᵥ v) := rfl
+
+lemma averageInner_eq_avgInner (u v : Fin 2 → ℂ) :
+    averageInner G u v = avgInner G v u := by
   simp only [averageInner, avgInner, standardInner, dotProduct_comm (star _)]
 
+lemma averageInner_add_left (u v w : Fin 2 → ℂ) :
+    averageInner G (u + v) w = averageInner G u w + averageInner G v w := by
+  simp [averageInner, mulVec_add, standardInner_add_left, Finset.sum_add_distrib, mul_add]
+
+lemma averageInner_smul_left (c : ℂ) (u v : Fin 2 → ℂ) :
+    averageInner G (c • u) v = c * averageInner G u v := by
+  simp [averageInner, mulVec_smul, standardInner_smul_left, ← Finset.mul_sum, mul_left_comm]
+
+lemma averageInner_conj_symm (u v : Fin 2 → ℂ) :
+    averageInner G u v = star (averageInner G v u) := by
+  simpa only [averageInner_eq_avgInner, Complex.star_def] using avgInner_conj_symm G v u
+
+lemma averageInner_add_right (u v w : Fin 2 → ℂ) :
+    averageInner G u (v + w) = averageInner G u v + averageInner G u w := by
+  simpa only [averageInner_eq_avgInner] using avgInner_add_left G v w u
+
+lemma averageInner_smul_right (c : ℂ) (u v : Fin 2 → ℂ) :
+    averageInner G u (c • v) = star c * averageInner G u v := by
+  simpa only [averageInner_eq_avgInner, Complex.star_def] using avgInner_smul_left G c v u
+
+lemma averageInner_self_nonneg (u : Fin 2 → ℂ) : 0 ≤ (averageInner G u u).re := by
+  simpa only [averageInner_eq_avgInner] using avgInner_self_nonneg G u
+
+lemma averageInner_self_eq_zero_iff (u : Fin 2 → ℂ) : averageInner G u u = 0 ↔ u = 0 := by
+  constructor
+  · rw [averageInner_eq_avgInner]
+    exact avgInner_self_eq_zero G
+  · rintro rfl
+    simp [averageInner, standardInner]
+
 lemma averageInner_invariant (g : G) (u v : Fin 2 → ℂ) :
-    averageInner G (g.val.val *ᵥ u) (g.val.val *ᵥ v) = averageInner G u v :=
-  avgInner_invariant G g v u
+    averageInner G (g.val.val *ᵥ u) (g.val.val *ᵥ v) = averageInner G u v := by
+  simpa only [averageInner_eq_avgInner] using avgInner_invariant G g v u
 
 end Carrasco
 
@@ -159,5 +219,16 @@ theorem conj_mem_SU (g : G) (U : Matrix (Fin 2) (Fin 2) ℂ) (hUinv : IsUnit U.d
   have hdet2 : (U * g * U⁻¹).det = 1 := by
     rw [det_mul, det_mul, det_nonsing_inv, hdet, mul_one, Ring.mul_inverse_cancel _ hUinv]
   exact mem_specialUnitaryGroup_iff.mpr ⟨mem_unitaryGroup_iff'.mpr h_unitary, hdet2⟩
+
+/-- 平均内積を標準内積へ移す正則行列は、同じ行列で G の全ての元をユニタリ化する。 -/
+theorem Carrasco.conj_mem_SU_of_averageInner
+    (P : Matrix (Fin 2) (Fin 2) ℂ) (hP : IsUnit P.det)
+    (h : ∀ u v, Carrasco.averageInner G u v =
+      Carrasco.standardInner (P *ᵥ u) (P *ᵥ v)) (g : G) :
+    P * g.val.val * P⁻¹ ∈ SU 2 := by
+  apply conj_mem_SU G g P hP (avgInner_invariant G g) _ g.val.property
+  intro u v
+  simpa only [Carrasco.averageInner_eq_avgInner, Carrasco.standardInner,
+    dotProduct_comm (P *ᵥ v)] using h v u
 
 end
