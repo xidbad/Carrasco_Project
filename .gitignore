@@ -1,1 +1,4 @@
 /.lake
+
+# Local TeX manuscript and its build outputs
+/Tex/**/formalization.*
