@@ -1,6 +1,7 @@
-import SL2.Common
+import SL2.SU2.Basic
 import Mathlib.Analysis.Complex.Basic
-import Mathlib.Analysis.InnerProductSpace.Defs
+import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-! # 定義5・注意6・例7と命題10（pp. 8–10）
 
@@ -170,5 +171,41 @@ theorem conj_mem_SU (g : G) (U : Matrix (Fin 2) (Fin 2) ℂ) (hUinv : IsUnit U.d
   have hdet2 : (U * g * U⁻¹).det = 1 := by
     rw [det_mul, det_mul, det_nonsing_inv, g.val.property, mul_one, Ring.mul_inverse_cancel _ hUinv]
   exact mem_specialUnitaryGroup_iff.mpr ⟨mem_unitaryGroup_iff'.mpr h_unitary, hdet2⟩
+
+
+/-- 命題10。有限部分群 G に対し、一つの行列 Q を選ぶと、すべての g ∈ G について Q g Q⁻¹ ∈ SU(2) となる。 -/
+theorem prop10 (G : Subgroup SL(2, ℂ)) [Finite G] :
+    ∃ Q : SL(2, ℂ), ∀ g ∈ G, (Q * g * Q⁻¹).val ∈ SU 2 := by
+  let := Fintype.ofFinite G
+  -- 平均内積の正規直交基底を取り、その基底での座標を返す行列 P を作る。
+  let := (avgInnerCore G).toNormedAddCommGroup
+  let := InnerProductSpace.ofCore (avgInnerCore G).toCore
+  let b := InnerProductSpace.gramSchmidtOrthonormalBasis (𝕜 := ℂ) (ι := Fin 2) (E := Fin 2 → ℂ)
+    (Module.finrank_pi ℂ) (fun i => Pi.single i 1)
+  let e := b.toBasis.equivFun
+  let P := LinearMap.toMatrix' e.toLinearMap
+  have hP : IsUnit P.det := (Matrix.isUnit_iff_isUnit_det _).mp
+    (LinearMap.isUnit_toMatrix'_iff.mpr ((Module.End.isUnit_iff _).mpr e.bijective))
+  have h (u v : Fin 2 → ℂ) : avgInner G u v = ⟪P *ᵥ u, P *ᵥ v⟫ := by
+    simp only [P, LinearMap.toMatrix'_mulVec]
+    -- 正規直交基底で表示すると、平均内積は座標の標準内積に等しい。
+    have coords {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+        (basis : OrthonormalBasis (Fin 2) ℂ E) (x y : E) :
+        inner ℂ y x = ⟪basis.toBasis.equivFun x, basis.toBasis.equivFun y⟫ := by
+      rw [basis.coe_toBasis_repr]
+      exact (basis.repr.inner_map_map y x).symm
+    exact coords b u v
+  -- スカラー倍で行列式を 1 にしても、共役作用は変わらない。
+  obtain ⟨c, hc⟩ := IsAlgClosed.exists_pow_nat_eq P.det⁻¹ zero_lt_two
+  let Q : SL(2, ℂ) := ⟨c • P, by
+    rw [Matrix.det_smul, Fintype.card_fin, hc, inv_mul_cancel₀ hP.ne_zero]⟩
+  refine ⟨Q, ?_⟩
+  intro g hg
+  change Q.val * g.val * Q⁻¹.val ∈ SU 2
+  have heq : Q.val * g.val = (P * g.val * P⁻¹) * Q.val := by
+    change (c • P) * g.val = (P * g.val * P⁻¹) * (c • P)
+    rw [Matrix.smul_mul, Matrix.mul_smul, mul_assoc (P * g.val), Matrix.nonsing_inv_mul P hP, mul_one]
+  rw [heq, mul_assoc, ← SpecialLinearGroup.coe_mul, mul_inv_cancel, SpecialLinearGroup.coe_one, mul_one]
+  exact conj_mem_SU G ⟨g, hg⟩ P hP h
 
 end
