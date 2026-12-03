@@ -30,7 +30,7 @@
 
 複素数の1の根 `ε`、対角行列 `M n`、生成行列 `j`、四面体群と八面体群が共有する `B` は [Generators.lean](SL2/Subgroups/Generators.lean) に置く。たとえば八面体群の位数を進めるときは `BinaryOctahedral.lean` に追記し、別の群でも使う生成行列の関係式は `Generators.lean` にまとめる。SU から SL への自然な埋め込みで、二つの巡回部分群の定義が一致することは `Section23.map_Cn_eq_cyclicSubgroup` で参照できる。
 
-各ファイルは必要な基礎モジュールを直接読み込む。たとえば命題10と命題13はそれぞれ `SU2.Basic` を利用し、命題16は定理15の全射性に依存しない。四元数の座標によるノルムは `Quaternion.norm`、通常のノルムは `‖q‖` で参照できる。従来の内積記法を使う箇所では `open scoped CarrascoInner` を開く。
+各ファイルは必要な基礎モジュールを直接読み込む。たとえば命題10は `SL2.Common` の群の定義を、命題13は `SL2.SU2.Basic` の行列表現を利用し、命題16は定理15の全射性に依存しない。四元数の座標によるノルムは `Quaternion.norm`、通常のノルムは `‖q‖` で参照できる。従来の内積記法を使う箇所では `open scoped CarrascoInner` を開く。
 
 **検証（Lean・mathlib 4.36.0）**　全体は `lake build` で確認する。たとえば §2.6 だけを確認するときは `lake build SL2.Subgroups.BinaryOctahedral` を使える。`SL2/` のソースに明示的な `sorry` はなく、命題13・定理15・命題16、巡回群の位数と像、二項二面体群の正規形と位数の `#print axioms` はいずれも `propext`、`Classical.choice`、`Quot.sound` のみだった。
 

@@ -1,7 +1,6 @@
-import SL2.SU2.Basic
+import SL2.Common
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.InnerProductSpace.Defs
-import Mathlib.Basic.Complex.BigOperators
 
 /-! # 定義5・注意6・例7と命題10（pp. 8–10）
 

@@ -1,9 +1,4 @@
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 import Mathlib.Analysis.Complex.Circle
-import Mathlib.Analysis.Quaternion
-import Mathlib.RingTheory.RootsOfUnity.Complex
-import Mathlib.RingTheory.SimpleRing.Principal
 import SL2.SU2.DoubleCover
 import SL2.Subgroups.Generators
 

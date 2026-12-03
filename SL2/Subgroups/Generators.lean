@@ -1,7 +1,4 @@
-import SL2.Common
-import Mathlib.Algebra.Order.Ring.Star
-import Mathlib.AlgebraicTopology.SimplexCategory.Basic
-import Mathlib.Algebra.Order.Star.Int
+import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import Mathlib.RingTheory.RootsOfUnity.Complex
 
 /-! Carrasco §2.3–2.7. 複数の有限部分群で使う SL(2, ℂ) の元。 -/

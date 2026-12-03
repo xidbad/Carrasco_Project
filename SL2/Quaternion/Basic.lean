@@ -1,5 +1,5 @@
-import SL2.Common
-import Mathlib.Analysis.Quaternion
+import Mathlib.Algebra.Quaternion
+import Mathlib.Analysis.Real.Sqrt
 
 /-! # 定義12（pp. 10–11）
 

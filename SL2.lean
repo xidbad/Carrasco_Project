@@ -1,17 +1,12 @@
--- §2.1　共通記法、エルミート内積、SU(2)
-import SL2.Common
-import SL2.SU2.Unitarization  -- 定義5–例7、命題10の平均内積
-import SL2.SU2.Basic          -- 定義8・注意9
+-- §2.1　Common の群の記法、定義5・注意6・例7の内積、命題10の平均化。
+-- 定義8・注意9は SU2.Basic（命題13から読み込まれる）。
+import SL2.SU2.Unitarization
 
--- §2.1　四元数から二重被覆へ
-import SL2.Quaternion.Basic      -- 定義12
-import SL2.SU2.Quaternions       -- 命題13
-import SL2.Quaternion.Rotations  -- 定義14・定理15の共役作用
-import SL2.SU2.DoubleCover       -- 定理15
-import SL2.SU2.Involutions       -- 命題16
+-- §2.1　定義12と命題16。命題13・定理15は下の Cyclic が DoubleCover 経由で読み込む。
+import SL2.Quaternion.Basic
+import SL2.SU2.Involutions
 
--- §2.3–2.7　共通の生成行列と5種類の有限部分群
-import SL2.Subgroups.Generators
+-- §2.3–2.7　各群が共有する生成行列は Subgroups.Generators にある。
 import SL2.Subgroups.Cyclic             -- §2.3
 import SL2.Subgroups.BinaryDihedral     -- §2.4
 import SL2.Subgroups.BinaryTetrahedral  -- §2.5
