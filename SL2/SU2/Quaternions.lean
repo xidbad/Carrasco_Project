@@ -1,5 +1,5 @@
-import SL.SU2.Basic
-import SL.Quaternion.Basic
+import SL2.SU2.Basic
+import SL2.Quaternion.Basic
 
 /-! # 命題13（pp. 11–12）
 

@@ -1,56 +1,58 @@
 # Carrasco の形式化案内と修正計画
 
-2026-12-03。[原典](text/Carrasco_Project.pdf) §2.1 の準備を経て、§2.3–2.7 で具体的な有限部分群を順に構成する。プロジェクト全体の入口は [SL.lean](SL.lean)。命題10では群平均の内積とその不変性まで得られており、有限部分群全体に共通な共役行列の存在が次の課題となる。
-
-## §2.3–2.7 の具体的な群
-
-群の定義、群に固有の生成元、その群についての定理は、同じ [SL/Subgroups](SL/Subgroups/) フォルダ内の対応するファイルで扱う。
-
-| PDF | 群 | 実装ファイルと主な宣言 |
-|---|---|---|
-| §2.3（p. 20–） | 巡回群 | [Cyclic.lean](SL/Subgroups/Cyclic.lean)。SL 内の `cyclicSubgroup`、SU 内の `Section23.Cn`、回転群内の像、四元数表示。定理15の被覆は `Section23.coverMap` からも使える。 |
-| §2.4（p. 22–） | 二項二面体群 | [BinaryDihedral.lean](SL/Subgroups/BinaryDihedral.lean)。`BD₄ₙ_subgroup`、生成元の関係、正規形 `binary_dihedral_mem`、位数 `binary_dihedral_order`。 |
-| §2.5（p. 23–） | 二項四面体群 | [BinaryTetrahedral.lean](SL/Subgroups/BinaryTetrahedral.lean)。生成元 `i, j, B`、部分群 `BT24_subgroup`。 |
-| §2.6（p. 25–） | 二項八面体群 | [BinaryOctahedral.lean](SL/Subgroups/BinaryOctahedral.lean)。生成元 `j, B, C`、部分群 `BO48_subgroup`。 |
-| §2.7（p. 27–） | 二項二十面体群 | [BinaryIcosahedral.lean](SL/Subgroups/BinaryIcosahedral.lean)。生成元 `j, D, E`、部分群 `BI120_subgroup`。 |
-
-複素数の1の根 `ε`、対角行列 `M n`、生成行列 `j`、四面体群と八面体群が共有する `B` は [Generators.lean](SL/Subgroups/Generators.lean) に置く。たとえば八面体群の位数を進めるときは `BinaryOctahedral.lean` に追記し、別の群でも使う生成行列の関係式は `Generators.lean` にまとめる。SU から SL への自然な埋め込みで、二つの巡回部分群の定義が一致することは `Section23.map_Cn_eq_cyclicSubgroup` で参照できる。
+2026-12-03。[原典](text/Carrasco_Project.pdf) §2.1 の準備を経て、§2.3–2.7 で具体的な有限部分群を順に構成する。[SL2.lean](SL2.lean) は `import SL2`、[SL3.lean](SL3.lean) は `import SL3` で読み込める。命題10では群平均の内積とその不変性まで得られており、有限部分群全体に共通な共役行列の存在が次の課題となる。
 
 ## §2.1 の定義・命題とその所在
 
 | 原典 | 実装と到達点 |
 |---|---|
-| 定義1・注意2（p. 7） | mathlib の `SL(2, ℂ)` と行列のベクトルへの作用を使う。SU、SO、単位四元数群 U の略記は [Common.lean](SL/Common.lean) にまとめた。 |
-| 定理3・補題4（p. 8） | 定理3は上記5種類による共役分類の目標。分類の網羅性と、補題4の正多面体の双対性は今後の課題。 |
-| 定義5・注意6・例7、命題10・注意11（pp. 8–10） | [Unitarization.lean](SL/SU2/Unitarization.lean)。原典規約の `Carrasco.standardInner` と `Carrasco.averageInner`、平均の有限和と不変性、mathlib 規約の `avgInnerCore` を用意した。`conj_mem_SU` は内積を移す正則行列を仮定する。 |
-| 定義8・注意9（p. 9） | [SU2/Basic.lean](SL/SU2/Basic.lean)。`SU2_subgroup` は SL 内の SU(2)、`remark9` は行列表現、`minusI`・`plusminusI` は SU(2) の −I₂ と部分群 {±I₂}。 |
-| 定義12・命題13（pp. 10–12） | [Quaternion/Basic.lean](SL/Quaternion/Basic.lean) に四元数の基底・積・共役、[SU2/Quaternions.lean](SL/SU2/Quaternions.lean) に球面との全単射 `SU2_equiv_S₃` と単位四元数群との群同型 `SU2_equiv_U` がある。 |
-| 定義14・定理15（pp. 12–14） | [Rotations.lean](SL/Quaternion/Rotations.lean) で四元数の共役作用 `hMat : U →* SO 3` を扱う。[DoubleCover.lean](SL/SU2/DoubleCover.lean) で命題13の同型と合成して被覆を定め、全射性、核 {±I₂}、商同型 `SU2_quotient_mulEquiv_SO3` を与える。 |
-| 命題16（pp. 14–15） | [Involutions.lean](SL/SU2/Involutions.lean)。`prop16` は位数2の元が −I₂ であることを示す。p. 14 の命題文では負号が落ちているが、直前の段落と p. 15 の証明が −I₂ を支持する。用いた行列の補題は、行列式1の任意の2次複素行列に適用できる。 |
+| 定義1・注意2（p. 7） | mathlib の `SL(2, ℂ)` と行列のベクトルへの作用を使う。SU、SO、単位四元数群 U の略記は [Common.lean](SL2/Common.lean) にまとめた。 |
+| 定理3・補題4（p. 8） | 定理3は後述の5種類による共役分類の目標。分類の網羅性と、補題4の正多面体の双対性は今後の課題。 |
+| 定義5・注意6・例7、命題10・注意11（pp. 8–10） | [Unitarization.lean](SL2/SU2/Unitarization.lean)。原典規約の `Carrasco.standardInner` と `Carrasco.averageInner`、平均の有限和と不変性、mathlib 規約の `avgInnerCore` を用意した。`conj_mem_SU` は内積を移す正則行列を仮定する。 |
+| 定義8・注意9（p. 9） | [SU2/Basic.lean](SL2/SU2/Basic.lean)。`SU2_subgroup` は SL 内の SU(2)、`remark9` は行列表現、`minusI`・`plusminusI` は SU(2) の −I₂ と部分群 {±I₂}。 |
+| 定義12・命題13（pp. 10–12） | [Quaternion/Basic.lean](SL2/Quaternion/Basic.lean) に四元数の基底・積・共役、[SU2/Quaternions.lean](SL2/SU2/Quaternions.lean) に球面との全単射 `SU2_equiv_S₃` と単位四元数群との群同型 `SU2_equiv_U` がある。 |
+| 定義14・定理15（pp. 12–14） | [Rotations.lean](SL2/Quaternion/Rotations.lean) で四元数の共役作用 `hMat : U →* SO 3` を扱う。[DoubleCover.lean](SL2/SU2/DoubleCover.lean) で命題13の同型と合成して被覆を定め、全射性、核 {±I₂}、商同型 `SU2_quotient_mulEquiv_SO3` を与える。 |
+| 命題16（pp. 14–15） | [Involutions.lean](SL2/SU2/Involutions.lean)。`prop16` は位数2の元が −I₂ であることを示す。p. 14 の命題文では負号が落ちているが、直前の段落と p. 15 の証明が −I₂ を支持する。用いた行列の補題は、行列式1の任意の2次複素行列に適用できる。 |
 
-各ファイルは必要な基礎モジュールを直接読み込む。たとえば命題10と命題13はそれぞれ `SU2.Basic` を利用し、命題16は定理15の全射性に依存しない。従来の `SL.Innerproduct`、`SL.Theorem15`、`SL.subgroups`、`SL.cyclicgroup` も読み込み口として使える。四元数の座標によるノルムは `Quaternion.norm`、通常のノルムは `‖q‖` で参照できる。従来の内積記法を使う箇所では `open scoped CarrascoInner` を開く。
+§2.2 の有限回転群の分類・位数公式は後述の修正計画を参照する。
 
-**検証（Lean・mathlib 4.36.0）**　全体の `lake build` と従来の4つの import が通る。たとえば §2.6 だけを確認するときは `lake build SL.Subgroups.BinaryOctahedral` を使える。`SL/` のソースに明示的な `sorry` はなく、命題13・定理15・命題16、巡回群の位数と像、二項二面体群の正規形と位数の `#print axioms` はいずれも `propext`、`Classical.choice`、`Quot.sound` のみだった。
+## §2.3–2.7 の具体的な群
+
+群の定義、群に固有の生成元、その群についての定理は、同じ [SL2/Subgroups](SL2/Subgroups/) フォルダ内の対応するファイルで扱う。
+
+| PDF | 群 | 実装ファイルと主な宣言 |
+|---|---|---|
+| §2.3（p. 20–） | 巡回群 | [Cyclic.lean](SL2/Subgroups/Cyclic.lean)。SL 内の `cyclicSubgroup`、SU 内の `Section23.Cn`、回転群内の像、四元数表示。定理15の被覆は `Section23.coverMap` からも使える。 |
+| §2.4（p. 22–） | 二項二面体群 | [BinaryDihedral.lean](SL2/Subgroups/BinaryDihedral.lean)。`BD₄ₙ_subgroup`、生成元の関係、正規形 `binary_dihedral_mem`、位数 `binary_dihedral_order`。 |
+| §2.5（p. 23–） | 二項四面体群 | [BinaryTetrahedral.lean](SL2/Subgroups/BinaryTetrahedral.lean)。生成元 `i, j, B`、部分群 `BT24_subgroup`。 |
+| §2.6（p. 25–） | 二項八面体群 | [BinaryOctahedral.lean](SL2/Subgroups/BinaryOctahedral.lean)。生成元 `j, B, C`、部分群 `BO48_subgroup`。 |
+| §2.7（p. 27–） | 二項二十面体群 | [BinaryIcosahedral.lean](SL2/Subgroups/BinaryIcosahedral.lean)。生成元 `j, D, E`、部分群 `BI120_subgroup`。 |
+
+複素数の1の根 `ε`、対角行列 `M n`、生成行列 `j`、四面体群と八面体群が共有する `B` は [Generators.lean](SL2/Subgroups/Generators.lean) に置く。たとえば八面体群の位数を進めるときは `BinaryOctahedral.lean` に追記し、別の群でも使う生成行列の関係式は `Generators.lean` にまとめる。SU から SL への自然な埋め込みで、二つの巡回部分群の定義が一致することは `Section23.map_Cn_eq_cyclicSubgroup` で参照できる。
+
+各ファイルは必要な基礎モジュールを直接読み込む。たとえば命題10と命題13はそれぞれ `SU2.Basic` を利用し、命題16は定理15の全射性に依存しない。四元数の座標によるノルムは `Quaternion.norm`、通常のノルムは `‖q‖` で参照できる。従来の内積記法を使う箇所では `open scoped CarrascoInner` を開く。
+
+**検証（Lean・mathlib 4.36.0）**　全体は `lake build` で確認する。たとえば §2.6 だけを確認するときは `lake build SL2.Subgroups.BinaryOctahedral` を使える。`SL2/` のソースに明示的な `sorry` はなく、命題13・定理15・命題16、巡回群の位数と像、二項二面体群の正規形と位数の `#print axioms` はいずれも `propext`、`Classical.choice`、`Quot.sound` のみだった。
 
 ## 原典に沿って次に進める証明
 
 ### 1. 命題10の共役行列を構成する（pp. 8–10）
 
-1. 原典の第1引数が線形な標準内積は $H(u,v)=u_0\overline{v_0}+u_1\overline{v_1}$。左右のスカラー倍、平均内積 $H_G(u,v)=|G|^{-1}\sum_{g\in G}H(gu,gv)$ と `avgInner G v u` の対応、不変性は実装済み。定義5・注意6に合わせて加法性、共役対称性、$H(u,u)=|u_0|^2+|u_1|^2$ とその正定値性を原典の引数順で参照できるようにする。任意の出発内積を用いる版に拡張する場合は、和に入れる $H$ を引数にする。[標準内積と平均内積](SL/SU2/Unitarization.lean#L86)
+1. 原典の第1引数が線形な標準内積は $H(u,v)=u_0\overline{v_0}+u_1\overline{v_1}$。左右のスカラー倍、平均内積 $H_G(u,v)=|G|^{-1}\sum_{g\in G}H(gu,gv)$ と `avgInner G v u` の対応、不変性は実装済み。定義5・注意6に合わせて加法性、共役対称性、$H(u,u)=|u_0|^2+|u_1|^2$ とその正定値性を原典の引数順で参照できるようにする。任意の出発内積を用いる版に拡張する場合は、和に入れる $H$ を引数にする。[標準内積と平均内積](SL2/SU2/Unitarization.lean#L86)
 2. 注意6(1)の加法性の右辺末項は $H(u,w)$ と補う。例7では $u\bar v+v\bar u$ は $(i,1)$ で0になり、第1引数に線形でない。$|u|^2+|v|^2$ も $(1,0)$ で1になる。定義5に合う1次元の例は $u\bar v$。$e=(1,0)$ なら $H(i e,e)=i$、$H(e,i e)=-i$ で、共役を取る引数が区別できる。
 3. 平均内積の対角値は各項が非負で、単位元の項が $H(u,u)$ となる。固定した $h\in G$ に対する不変性は $g\mapsto gh$ による和の並べ替えから従う。標準基底をこの平均内積で Gram–Schmidt 正規直交化し、得られた基底を列に持つ行列を $B$ と置くと、$P=B^{-1}$ は $H_G(u,v)=H(Pu,Pv)$ を満たす。p. 10 で基底を「ある $g\in G$ の列または行」とする説明は、この基底構成で補う。
-4. 各 $g\in G$ に同じ $P$ を用いて [conj_mem_SU](SL/SU2/Unitarization.lean#L134) を適用する。$c^2=(\det P)^{-1}$ を満たす複素数で $P$ をスカラー倍すると共役作用は同じで $\det(cP)=1$ となる。この正規化は内積を移す等式を使い終えた後に行う。
+4. 各 $g\in G$ に同じ $P$ を用いて [conj_mem_SU](SL2/SU2/Unitarization.lean#L134) を適用する。$c^2=(\det P)^{-1}$ を満たす複素数で $P$ をスカラー倍すると共役作用は同じで $\det(cP)=1$ となる。この正規化は内積を移す等式を使い終えた後に行う。
 
 **完了条件**　有限な `G : Subgroup SL(2, ℂ)` だけを与えて `∃ P : SL(2, ℂ), G.map (MulAut.conj P).toMonoidHom ≤ SU2_subgroup` が得られる。共役像の有限性は `G` から引き継ぐ。注意11の一般次元版はその後に扱う。
 
 ### 2. 注意9・命題13・定理15を同じ座標でたどる（pp. 9–14）
 
-- 注意9の標準形と、$M\in SU(2)$ の**同値**を一つの定理にする。既存の正方向 `remark9` に、逆方向の材料 `S₃_mem_SU2` を組み合わせる。同じ第1行 $a,b$ から命題13の4座標と単位四元数 $a+bj$ を読み取れる。[注意9](SL/SU2/Basic.lean#L45)・[命題13](SL/SU2/Quaternions.lean)
-- 現在の全射性証明は回転行列の列から四元数を復元する。原典 p. 12 の回転標準形に沿う別証明では、任意の $R\in SO(3)$ の単位固定軸 $I$ と、直交平面の正規直交基底 $J,K$ を正の向きに取る。平面の回転角を $\varphi$ とすれば、既存の `frameRotation_represented` が半角の四元数 $q=\cos(\varphi/2)+\sin(\varphi/2)I$ を与える。`hMat_apply_eq_conj` で $hMat(q)$ と $R$ の3基底上の作用を比較する。恒等回転では軸を自由に選べる。標準形の導出には被覆の全射性を仮定しない。[共役作用と回転](SL/Quaternion/Rotations.lean)
+- 注意9の標準形と、$M\in SU(2)$ の**同値**を一つの定理にする。既存の正方向 `remark9` に、逆方向の材料 `S₃_mem_SU2` を組み合わせる。同じ第1行 $a,b$ から命題13の4座標と単位四元数 $a+bj$ を読み取れる。[注意9](SL2/SU2/Basic.lean#L45)・[命題13](SL2/SU2/Quaternions.lean)
+- 現在の全射性証明は回転行列の列から四元数を復元する。原典 p. 12 の回転標準形に沿う別証明では、任意の $R\in SO(3)$ の単位固定軸 $I$ と、直交平面の正規直交基底 $J,K$ を正の向きに取る。平面の回転角を $\varphi$ とすれば、既存の `frameRotation_represented` が半角の四元数 $q=\cos(\varphi/2)+\sin(\varphi/2)I$ を与える。`hMat_apply_eq_conj` で $hMat(q)$ と $R$ の3基底上の作用を比較する。恒等回転では軸を自由に選べる。標準形の導出には被覆の全射性を仮定しない。[共役作用と回転](SL2/Quaternion/Rotations.lean)
 
 ### 3. 命題16から §2.2 の位数公式を得る（pp. 14–20）
 
-- 原典の命題16の成分計算を併記する場合、注意9の $a,b$ で $U^2=I_2$ の左上・右上成分を比較し、$a^2-|b|^2=1$ と $b(a+\bar a)=0$ を得る。前式から $a$ は非零実数、後式から $b=0$。よって $a=\pm1$ で、位数2の仮定が $+1$ を除く。[既存の一般行列の補題](SL/SU2/Involutions.lean#L11)
+- 原典の命題16の成分計算を併記する場合、注意9の $a,b$ で $U^2=I_2$ の左上・右上成分を比較し、$a^2-|b|^2=1$ と $b(a+\bar a)=0$ を得る。前式から $a$ は非零実数、後式から $b=0$。よって $a=\pm1$ で、位数2の仮定が $+1$ を除く。[既存の一般行列の補題](SL2/SU2/Involutions.lean#L11)
 - `minusI_mul_minusI` と `minusI ≠ 1` から `orderOf minusI = 2` を得て、命題16を `orderOf A = 2 ↔ A = minusI` の形にする。Cauchy の定理を適用すれば、偶数位数の有限部分群が −I₂ を含むことが従う。
 - 被覆 $\pi$ を有限部分群 $H\le SU(2)$ に制限し、第一同型定理から、$-I_2\in H$ なら $|H|=2|\pi(H)|$、それ以外なら $|H|=|\pi(H)|$ を得る。$H=\pi^{-1}(\pi(H))$ の条件は $-I_2\in H$。自明部分群と {±I₂} に同じ公式を適用し、係数1と2の両方を確認する。
 

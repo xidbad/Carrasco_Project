@@ -1,9 +1,12 @@
 name = "SL"
 version = "0.1.0"
-defaultTargets = ["sl"]
+defaultTargets = ["SL2", "SL3", "sl"]
 
 [[lean_lib]]
-name = "SL"
+name = "SL2"
+
+[[lean_lib]]
+name = "SL3"
 
 [[lean_exe]]
 name = "sl"

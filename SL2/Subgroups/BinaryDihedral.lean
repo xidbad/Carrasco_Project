@@ -1,4 +1,4 @@
-import SL.Subgroups.Generators
+import SL2.Subgroups.Generators
 import Mathlib.Data.Set.Card
 
 /-! Carrasco §2.4. 二面体群の二重被覆とその正規形。 -/

@@ -1,4 +1,4 @@
-import SL.Common
+import SL2.Common
 import Mathlib.Analysis.Quaternion
 
 /-! 原典の定義14・定理15（pp. 12–14）。単位四元数の共役作用から三次元の回転を構成する。 -/

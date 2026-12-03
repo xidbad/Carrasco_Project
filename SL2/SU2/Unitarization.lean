@@ -1,4 +1,4 @@
-import SL.SU2.Basic
+import SL2.SU2.Basic
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.InnerProductSpace.Defs
 import Mathlib.Basic.Complex.BigOperators

@@ -4,8 +4,8 @@ import Mathlib.Analysis.Complex.Circle
 import Mathlib.Analysis.Quaternion
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.RingTheory.SimpleRing.Principal
-import SL.SU2.DoubleCover
-import SL.Subgroups.Generators
+import SL2.SU2.DoubleCover
+import SL2.Subgroups.Generators
 
 /-! # §2.3 巡回群（pp. 20–21）
 

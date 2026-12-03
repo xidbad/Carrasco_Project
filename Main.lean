@@ -1,4 +1,4 @@
-import SL
+import SL2
 
 def main : IO Unit := do
-  IO.println "SL library loaded"
+  IO.println "SL2 library loaded"

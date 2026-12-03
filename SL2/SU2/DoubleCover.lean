@@ -1,5 +1,5 @@
-import SL.Quaternion.Rotations
-import SL.SU2.Quaternions
+import SL2.Quaternion.Rotations
+import SL2.SU2.Quaternions
 
 /-! 原典の定理15（pp. 12–14）。命題13の群同型と四元数の共役作用を合成し、
 `SU(2) → SO(3)` の全射性、核、商群の同型を示す。 -/

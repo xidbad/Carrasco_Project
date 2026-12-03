@@ -1,4 +1,4 @@
-import SL.Subgroups.Generators
+import SL2.Subgroups.Generators
 
 /-! Carrasco §2.6. 二項八面体群の生成行列と部分群。 -/
 

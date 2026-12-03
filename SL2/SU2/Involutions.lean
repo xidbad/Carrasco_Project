@@ -1,4 +1,4 @@
-import SL.Common
+import SL2.Common
 import Mathlib.Tactic.LinearCombination
 
 /-! 原典の命題16（pp. 14–15）。SU(2) の位数2の元は −I₂ に一致する。 -/

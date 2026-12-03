@@ -1,4 +1,4 @@
-import SL.Common
+import SL2.Common
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.AlgebraicTopology.SimplexCategory.Basic
 import Mathlib.Algebra.Order.Star.Int
