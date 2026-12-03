@@ -8,7 +8,7 @@
 |---|---|
 | 定義1・注意2（p. 7） | mathlib の `SL(2, ℂ)` と行列のベクトルへの作用を使う。SU、SO、単位四元数群 U の略記は [Common.lean](SL2/Common.lean) にまとめた。 |
 | 定理3・補題4（p. 8） | 定理3は後述の5種類による共役分類の目標。分類の網羅性と、補題4の正多面体の双対性は今後の課題。 |
-| 定義5・注意6・例7、命題10・注意11（pp. 8–10） | [Unitarization.lean](SL2/SU2/Unitarization.lean)。原典規約の `⟪u, v⟫` と `Carrasco.averageInner`、平均の有限和と不変性、mathlib 規約の `avgInnerCore` を用意した。`conj_mem_SU` は内積を移す正則行列を仮定する。 |
+| 定義5・注意6・例7、命題10・注意11（pp. 8–10） | [Unitarization.lean](SL2/SU2/Unitarization.lean)。原典規約の `⟪u, v⟫` と `⟪u, v⟫_G`、平均の有限和と不変性、mathlib 規約の `avgInnerCore` を用意した。`conj_mem_SU` は内積を移す正則行列を仮定する。 |
 | 定義8・注意9（p. 9） | [SU2/Basic.lean](SL2/SU2/Basic.lean)。`SU2_subgroup` は SL 内の SU(2)、`remark9` は行列表現、`minusI`・`plusminusI` は SU(2) の −I₂ と部分群 {±I₂}。 |
 | 定義12・命題13（pp. 10–12） | [Quaternion/Basic.lean](SL2/Quaternion/Basic.lean) に四元数の基底・積・共役、[SU2/Quaternions.lean](SL2/SU2/Quaternions.lean) に球面との全単射 `SU2_equiv_S₃` と単位四元数群との群同型 `SU2_equiv_U` がある。 |
 | 定義14・定理15（pp. 12–14） | [Rotations.lean](SL2/Quaternion/Rotations.lean) で四元数の共役作用 `hMat : U →* SO 3` を扱う。[DoubleCover.lean](SL2/SU2/DoubleCover.lean) で命題13の同型と合成して被覆を定め、全射性、核 {±I₂}、商同型 `SU2_quotient_mulEquiv_SO3` を与える。 |
@@ -30,7 +30,7 @@
 
 複素数の1の根 `ε`、対角行列 `M n`、生成行列 `j`、四面体群と八面体群が共有する `B` は [Generators.lean](SL2/Subgroups/Generators.lean) に置く。たとえば八面体群の位数を進めるときは `BinaryOctahedral.lean` に追記し、別の群でも使う生成行列の関係式は `Generators.lean` にまとめる。SU から SL への自然な埋め込みで、二つの巡回部分群の定義が一致することは `Section23.map_Cn_eq_cyclicSubgroup` で参照できる。
 
-各ファイルは必要な基礎モジュールを直接読み込む。たとえば命題10は `SL2.Common` の群の定義を、命題13は `SL2.SU2.Basic` の行列表現を利用し、命題16は定理15の全射性に依存しない。四元数の座標によるノルムは `Quaternion.norm`、通常のノルムは `‖q‖` で参照できる。原典の内積記法を使う箇所では `open scoped CarrascoInner` を開く。
+各ファイルは必要な基礎モジュールを直接読み込む。たとえば命題10は `SL2.Common` の群の定義を、命題13は `SL2.SU2.Basic` の行列表現を利用し、命題16は定理15の全射性に依存しない。四元数の座標によるノルムは `Quaternion.norm`、通常のノルムは `‖q‖` で参照できる。原典の内積記法は `SL2.SU2.Unitarization` の import で使える。平均内積 `⟪u, v⟫_G` は、その箇所の変数 `G` に対する `avgInner G u v` を表す。
 
 **検証（Lean・mathlib 4.36.0）**　全体は `lake build` で確認する。たとえば §2.6 だけを確認するときは `lake build SL2.Subgroups.BinaryOctahedral` を使える。`SL2/` のソースに明示的な `sorry` はなく、命題13・定理15・命題16、巡回群の位数と像、二項二面体群の正規形と位数の `#print axioms` はいずれも `propext`、`Classical.choice`、`Quot.sound` のみだった。
 
@@ -41,7 +41,7 @@
 1. 原典の第1引数が線形な標準内積は $H(u,v)=u_0\overline{v_0}+u_1\overline{v_1}$。左右のスカラー倍、平均内積 $H_G(u,v)=|G|^{-1}\sum_{g\in G}H(gu,gv)$ と `avgInner G u v` の対応、不変性は実装済み。定義5・注意6に合わせて加法性、共役対称性、$H(u,u)=|u_0|^2+|u_1|^2$ とその正定値性を原典の引数順で証明した。任意の出発内積を用いる版に拡張する場合は、和に入れる $H$ を引数にする。[標準内積と平均内積](SL2/SU2/Unitarization.lean#L20)
 2. 注意6(1)の加法性の右辺末項は $H(u,w)$ と補う。例7では $u\bar v+v\bar u$ は $(i,1)$ で0になり、第1引数に線形でない。$|u|^2+|v|^2$ も $(1,0)$ で1になる。定義5に合う1次元の例は $u\bar v$。$e=(1,0)$ なら $H(i e,e)=i$、$H(e,i e)=-i$ で、共役を取る引数が区別できる。
 3. 平均内積の対角値は各項が非負で、単位元の項が $H(u,u)$ となる。固定した $h\in G$ に対する不変性は $g\mapsto gh$ による和の並べ替えから従う。標準基底をこの平均内積で Gram–Schmidt 正規直交化し、得られた基底を列に持つ行列を $B$ と置くと、$P=B^{-1}$ は $H_G(u,v)=H(Pu,Pv)$ を満たす。p. 10 で基底を「ある $g\in G$ の列または行」とする説明は、この基底構成で補う。
-4. この等式を `Carrasco.conj_mem_SU_of_averageInner` に渡すと、同じ $P$ で全ての $g\in G$ をユニタリ化できる。$c^2=(\det P)^{-1}$ を満たす複素数で $P$ をスカラー倍すると共役作用は同じで $\det(cP)=1$ となる。この正規化は内積を移す等式を使い終えた後に行う。
+4. この等式を `conj_mem_SU` に渡すと、同じ $P$ で全ての $g\in G$ をユニタリ化できる。$c^2=(\det P)^{-1}$ を満たす複素数で $P$ をスカラー倍すると共役作用は同じで $\det(cP)=1$ となる。この正規化は内積を移す等式を使い終えた後に行う。
 
 **完了条件**　有限な `G : Subgroup SL(2, ℂ)` だけを与えて `∃ P : SL(2, ℂ), G.map (MulAut.conj P).toMonoidHom ≤ SU2_subgroup` が得られる。共役像の有限性は `G` から引き継ぐ。注意11の一般次元版はその後に扱う。
 

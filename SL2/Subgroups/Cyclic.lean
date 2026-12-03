@@ -27,7 +27,6 @@ def sl_cyclic : Subgroup SL(2, ℂ) where
     change ∀ {a}, (a = 1 ∨ a = minusI₂) → a⁻¹ = 1 ∨ a⁻¹ = minusI₂
     rintro a (rfl | rfl) <;> simp [aux]
 
-section
 
 variable (n : ℕ)
 
@@ -48,10 +47,6 @@ theorem finite_cyclic_subgroup_exists (hn : n ≠ 0) :
     ∃ (G : Subgroup SL(2, ℂ)), IsCyclic G ∧ Nat.card G = n :=
   ⟨cyclicSubgroup n, Subgroup.isCyclic_zpowers _,
     (Nat.card_zpowers (M n)).trans (orderOf_M n hn)⟩
-
-end
-
-namespace Section23
 
 
 /-- The rotation about the `X`-axis through the angle `θ`. -/
@@ -287,7 +282,7 @@ lemma coe_epsC_pow (n k : ℕ) :
 /-- Any primitive `n`-th root of unity on the circle generates the same subgroup as `ε`. -/
 lemma circle_zpowers_eq {n : ℕ} (hn : n ≠ 0) {z : Circle} (hz : IsPrimitiveRoot (z : ℂ) n) :
     Subgroup.zpowers z = Subgroup.zpowers (epsC n) := by
-  haveI : NeZero n := ⟨hn⟩
+  have : NeZero n := ⟨hn⟩
   have hε : IsPrimitiveRoot (epsC n : ℂ) n := by
     rw [coe_epsC]; exact isPrimitiveRoot_epsilon hn
   obtain ⟨i, -, hi⟩ := hε.eq_pow_of_pow_eq_one hz.pow_eq_one
@@ -296,7 +291,7 @@ lemma circle_zpowers_eq {n : ℕ} (hn : n ≠ 0) {z : Circle} (hz : IsPrimitiveR
     refine ⟨i, ?_⟩
     apply Circle.ext
     simp [hi]
-  haveI : Finite (Subgroup.zpowers (epsC n)) :=
+  have : Finite (Subgroup.zpowers (epsC n)) :=
     Nat.finite_of_card_ne_zero (by rw [Nat.card_zpowers, orderOf_circle hε]; exact hn)
   apply Subgroup.eq_of_le_of_card_ge hle
   rw [Nat.card_zpowers, Nat.card_zpowers, orderOf_circle hz, orderOf_circle hε]
@@ -570,5 +565,3 @@ theorem CnQuat_eq {n : ℕ} (hn : 0 < n) :
 theorem card_CnQuat {n : ℕ} (hn : n ≠ 0) : Nat.card (CnQuat n) = n := by
   rw [CnQuat, Nat.card_zpowers, ← SU2EquivU_diagHom,
     MulEquiv.orderOf_eq, orderOf_gen hn]
-
-end Section23
