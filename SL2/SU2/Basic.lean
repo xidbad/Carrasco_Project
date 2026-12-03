@@ -1,6 +1,5 @@
 import SL2.Common
 import Mathlib.Analysis.Complex.Norm
-import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import Mathlib.Tactic.LinearCombination
 
 /-! # 定義8・注意9（p. 9）
