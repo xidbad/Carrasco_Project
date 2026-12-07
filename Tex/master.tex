@@ -70,81 +70,65 @@
 \end{definition}
 
 
+有限集合 \(I\) と列ベクトル \(u,v\in\mathbb{C}^I\) に対し, 標準内積を
+\[
+    \langle u,v\rangle := u\mathbin{\cdot_{\!v}}\operatorname{star}(v)
+    =\sum_{i\in I}u_i\overline{v_i}=v^*u
+\]
+と定める. ここで \((\operatorname{star}(v))_i=\overline{v_i}\),
+\(u\mathbin{\cdot_{\!v}}w=\sum_{i\in I}u_iw_i\) である.
+
 \begin{theorem}
     \(G\leq\mathrm{SL}(2,\mathbb{C}),\ |G|<\infty\) とする.
     このとき, \(\exists Q\in\mathrm{SL}(2,\mathbb{C}),\quad QGQ^{-1}\leq\mathrm{SU}(2)\) である.
 
     \begin{proof}
-        有限部分群 \(G \subset \mathrm{SL}(2, \mathbb{C})\) をとり, 
-        \(\mathbb{C}^2\) 上のエルミート内積 \(\langle \cdot, \cdot \rangle : \mathbb{C}^2 \times \mathbb{C}^2 \rightarrow \mathbb{C}\)
-        を以下のように定める :
-        \[\langle u,v\rangle_G := \frac{1}{|G|} \sum_{g\in G}\langle gu,gv\rangle
-        \quad u,v\in\mathbb{C}^2 \]
-        \(G\) は有限群なのでこの和は有限であり, \(\langle\cdot,\cdot\rangle_G\) は適切に定義される.
+        \(u,v\in\mathbb{C}^2\) に対し, 平均内積を
+        \[
+            \langle u,v\rangle_G
+            :=\frac{1}{|G|}\sum_{g\in G}(gu)\mathbin{\cdot_{\!v}}\operatorname{star}(gv)
+            =\frac{1}{|G|}\sum_{g\in G}\sum_{i=1}^2(gu)_i\overline{(gv)_i}
+        \]
+        とおく. \(a,b\in\mathbb{C}\), \(u,v,w\in\mathbb{C}^2\) に対して, 行列作用の線形性より
+        \[
+            \begin{aligned}
+                \langle au+bv,w\rangle_G
+                &=\frac{1}{|G|}\sum_{g,i}\bigl(a(gu)_i+b(gv)_i\bigr)\overline{(gw)_i}\\
+                &=a\langle u,w\rangle_G+b\langle v,w\rangle_G.
+            \end{aligned}
+        \]
+        また, 各項を共役すると
+        \[
+            \overline{\langle u,v\rangle_G}
+            =\frac{1}{|G|}\sum_{g,i}(gv)_i\overline{(gu)_i}=\langle v,u\rangle_G.
+        \]
+        従って \(\langle w,au+bv\rangle_G
+        =\bar a\langle w,u\rangle_G+\bar b\langle w,v\rangle_G\) である.
+        \(g=I_2\) の項を取り出すと
+        \[
+            \langle u,u\rangle_G=\frac{1}{|G|}\sum_{g,i}|(gu)_i|^2
+            \geq\frac{|u_1|^2+|u_2|^2}{|G|}\geq0.
+        \]
+        従って \(\langle u,u\rangle_G=0\iff u=0\) であり, 平均内積は正定値である.
+        任意の \(h\in G\) について \(g\mapsto gh\) は \(G\) の全単射なので,
+        \[
+            \langle hu,hv\rangle_G=\frac{1}{|G|}\sum_{g\in G}\langle (gh)u,(gh)v\rangle
+            =\langle u,v\rangle_G.
+        \]
 
-        この写像がエルミート内積であることを確かめる.
-        まず, 任意の \(u,v,w \in \mathbb{C}^2\) に対して,
-        \[\begin{aligned} \langle u+v, w \rangle_G &= \frac{1}{|G|}\sum_{g\in G} \langle g(u+v), gw \rangle
-        = \frac{1}{|G|}\sum_{g\in G} \langle gu + gv, gw \rangle \\
-        &= \frac{1}{|G|}\sum_{g\in G} (\langle gu, gw \rangle + \langle gv, gw \rangle)
-        \\ &= \langle u, w \rangle_G + \langle v, w \rangle_G \quad\text{(左加法性)}\end{aligned}\]
-
-        次に, 任意の \(u, v \in \mathbb{C}^2, c \in \mathbb{C}\) に対して,
-        \[\begin{aligned} \langle cu, v \rangle_G &= \frac{1}{|G|}\sum_{g\in G} \langle gcu, gw \rangle
-            \\ &= \frac{1}{|G|}\sum_{g\in G} \overline{c} \langle gu, gw \rangle
-            = \overline{c} \langle u,v\rangle_G \quad\text{(スカラー倍)}\end{aligned}\]
-
-        さらに, 任意の \(u, v \in \mathbb{C}^2\) に対して,
-        \[\begin{aligned} \overline{\langle u, v \rangle_G} &= \overline{\frac{1}{|G|}\sum_{g\in G} \langle gu, gv\rangle}
-            = \frac{1}{|G|}\sum_{g\in G} \overline{\langle gu, gv \rangle}
-            \\ &= \frac{1}{|G|}\sum_{g\in G} \langle gv, gu \rangle
-            = \langle v, u \rangle_G \quad\text{(共役対称性)}\end{aligned}\]
-
-        また, 任意の \(u \in \mathbb{C}^2\) に対して,
-        \[\langle u, u \rangle_G = \frac{1}{|G|}\sum_{g\in G} \langle gu, gu \rangle
-            \ge \frac{1}{|G|}\sum_{g\in G} 0 = 0 \text{(非負性)}\]
-        等号成立は, 任意の \(g \in G\) で, \(\langle gu, gu \rangle = 0 \Leftrightarrow gu = 0\). \(g = e_G\) とすれば, \(e_Gu = u = 0\) のとき.
-
-
-        以上より, \(\langle \cdot, \cdot \rangle_G\) はエルミート内積である.
-        
-        また, 任意の \(h \in G\) に対して,
-        \[\begin{aligned} \langle hu, hv \rangle_G &= \frac{1}{|G|}\sum_{g \in G} \langle g(hu), g(hv) \rangle
-        = \frac{1}{|G|}\sum_{gh \in G} \langle (gh)u, (gh)v \rangle
-        \\ &= \langle u, v \rangle_G \quad (\because ~ gh \in G) \quad\text{(\(G\)-不変性)}\end{aligned}\]
-
-        ここで \(\langle \cdot, \cdot \rangle_G\) における正規直交基底を \((v_1, v_2)\) としたとき, 
-        \(Uv_1 = e_1, Uv_2 = e_2\) となるように(平均内積から標準内積へ変換する基底変換行列) \(U\) を取る.
-        \(UgU^{-1}\) がユニタリであること \(\Leftrightarrow (UgU^{-1})^* (UgU^{-1}) = 1\) を示す.
-        任意の \(g \in G\) と \(u, v \in \mathbb{C}^2\) に対して,
-        \[\langle Ugu, Ugv \rangle = \langle gu, gv \rangle_G
-        = \langle u, v \rangle_G = \langle Uu, Uv \rangle\]
-
-        \(x, y \in \mathbb{C}^2\) として,  \(u = U^{-1}x, v = U^{-1}y\) を代入すると,
-        \(\langle UgU^{-1}x, UgU^{-1}y \rangle = \langle x, y \rangle\)
-
-        \[\begin{aligned} \langle UgU^{-1}x, UgU^{-1}y \rangle &= \overline{UgU^{-1}x} \cdot (UgU^{-1}y) \\
-        &= \overline{x} \cdot (UgU^{-1})^* (UgU^{-1})y \\
-        &= \langle x, (UgU^{-1})^* (UgU^{-1}) y \rangle\end{aligned}\]
-
-        ここで \(x = e_i, y = e_j ~ (i, j \in \{1, 2\})\) を代入すると,
-        \(\langle e_i, ((UgU^{-1})^*)(UgU^{-1})e_j \rangle = \langle e_i, e_j \rangle\)
-
-        つまり \(\overline{e_i} \cdot ((UgU^{-1})^*)(UgU^{-1})e_j = ((UgU^{-1})^*(UgU^{-1}))_{ij} = 1_{ij}
-        \Leftrightarrow (UgU^{-1})^* (UgU^{-1}) = 1\)
-
-        よって, \(UgU^{-1} \in U(2)\) で, \(\det(UgU^{-1}) = \det U \det g (\det U)^{-1}
-        = \det g = 1 (\because ~ g \in G \subset \mathrm{SL}(2, \mathbb{C}))\)
-        
-        以上より, \(UgU^{-1} \in \mathrm{SU}(2)\) で \(UGU^{-1} \subset \mathrm{SU}(2)\).
-        したがって, \(G\) は \(\mathrm{SU}(2)\) の有限部分群と共役である.
+        補題\ref{lem:average-coordinates}の行列 \(U\) を取り, \(A=UgU^{-1}\ (g\in G)\) とおく.
+        任意の \(x,y\in\mathbb{C}^2\) に対し, \(u=U^{-1}x,\ v=U^{-1}y\) とおけば,
+        \[
+            \langle Ax,Ay\rangle=\langle Ugu,Ugv\rangle=\langle gu,gv\rangle_G
+            =\langle u,v\rangle_G=\langle x,y\rangle.
+        \]
+        補題\ref{lem:unitary-inner}より \(A^*A=I_2\) であり,
+        \(\det A=\det g=1\) なので \(A\in\mathrm{SU}(2)\) である.
+        \(c^2=(\det U)^{-1}\) を満たす \(c\in\mathbb{C}\) を取り, \(Q=cU\) とおくと,
+        \(\det Q=c^2\det U=1\), \(QgQ^{-1}=UgU^{-1}\) より結論を得る.
     \end{proof}
 \end{theorem}
 
-
-
-標準内積を \(\langle u,v\rangle=\sum_i u_i\overline{v_i}\) と書く.
-上のユニタリ化の証明に現れる二つの事実を, この規約で示す.
 
 % mem_unitaryGroup_iff_preserves_inner, exists_matrix_of_avgInner
 \begin{lemma}[ユニタリ性と標準内積の保存]\label{lem:unitary-inner}
@@ -158,13 +142,13 @@
     \begin{proof}
         \(A\) がユニタリならば \(A^*A=1\) なので,
         \[
-            \langle Au,Av\rangle=(Av)^*Au=v^*(A^*A)u=v^*u=\langle u,v\rangle.
+            \langle Au,Av\rangle=(Au)\mathbin{\cdot_{\!v}}\operatorname{star}(Av)=(Av)^*Au=v^*(A^*A)u=v^*u=\langle u,v\rangle.
         \]
         逆に \(A\) が標準内積を保つとする. 標準基底を \((e_i)_{i\in I}\) とし,
         \(u=e_j,\ v=e_i\) を代入すると, 各 \(i,j\in I\) について
         \[
             (A^*A)_{ij}
-            =\sum_{k\in I}\overline{A_{ki}}A_{kj}
+            =\sum_{k\in I}A_{kj}\overline{A_{ki}}
             =\langle Ae_j,Ae_i\rangle
             =\langle e_j,e_i\rangle
             =\delta_{ij}.
@@ -198,16 +182,12 @@
                 \langle u,v\rangle_G
                 &=\sum_{i,j=0}^1 a_i\overline{c_j}\langle b_i,b_j\rangle_G\\
                 &=a_0\overline{c_0}+a_1\overline{c_1}
-                =\langle e(u),e(v)\rangle
+                =e(u)\mathbin{\cdot_{\!v}}\operatorname{star}(e(v))
                 =\langle Uu,Uv\rangle.
             \end{aligned}
             \qedhere
         \]
     \end{proof}
-
-補題\ref{lem:average-coordinates}で得た行列を用いると, 共役行列自身の行列式も1にできる.
-実際, \(c^2=(\det U)^{-1}\) を満たす複素数 \(c\) を取り, \(Q=cU\) とおく.
-すると \(\det Q=1\) であり, \(QgQ^{-1}=UgU^{-1}\) である.
 
 実四元数環を \(\mathbb{H}=\mathbb{R}1\oplus\mathbb{R}i\oplus\mathbb{R}j\oplus\mathbb{R}k\) とする.
 \(\dim_{\mathbb{R}}\mathbb{H}=4\) であり, 基底の積は

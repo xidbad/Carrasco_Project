@@ -65,8 +65,8 @@ lemma standardInner_smul_right (c : ℂ) (u v : Fin 2 → ℂ) :
 
 
 /-- 原典の標準内積を有限群の作用で平均する。 -/
-def avgInner (u v : Fin 2 → ℂ) : ℂ := (Fintype.card G : ℂ)⁻¹ *
-    ∑ g : G, ⟪g.val.val *ᵥ u, g.val.val *ᵥ v⟫
+def avgInner (u v : Fin 2 → ℂ) : ℂ :=
+    (Fintype.card G : ℂ)⁻¹ * ∑ g : G, ⟪g.val.val *ᵥ u, g.val.val *ᵥ v⟫
 
 notation "⟪"u", "v"⟫_G" => avgInner G u v  -- 平均内積
 
@@ -97,6 +97,7 @@ lemma avgInner_self_nonneg (u : Fin 2 → ℂ) : 0 ≤ (⟪u, u⟫_G).re := by
     · apply add_nonneg
       · apply mul_self_nonneg
       · apply mul_self_nonneg
+
 
 -- 等号成立の必要十分条件
 lemma avgInner_self_eq_zero_iff (u : Fin 2 → ℂ) : ⟪u, u⟫_G = 0 ↔ u = 0 := by
