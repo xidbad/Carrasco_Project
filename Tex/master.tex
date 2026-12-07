@@ -47,7 +47,7 @@
 
 
 \begin{definition}[特殊ユニタリ群]
-    \[\mathrm{SU}(n) := \{U \in \mathrm{SL}(n, \mathbb{C}) \mid U^ U = U U^ = I_n\}\] \par
+    \[\mathrm{SU}(n) := \{U \in \mathrm{SL}(n, \mathbb{C}) \mid U^* U = U U^* = I_n\}\] \par
     特に, \(n = 2\) のとき, 任意の \(U \in \mathrm{SU}(2)\) に対して,
     ある \(a,b \in \mathbb{C}\) が存在し, 次が成り立つ.
     \[
@@ -71,7 +71,8 @@
 
 
 \begin{theorem}
-    \(\mathrm{SL}(2, \mathbb{C})\) の任意の有限部分群は, \(\mathrm{SU}(2)\) のある有限部分群と共役である.
+    \(G\leq\mathrm{SL}(2,\mathbb{C}),\ |G|<\infty\) とする.
+    このとき, \(\exists Q\in\mathrm{SL}(2,\mathbb{C}),\quad QGQ^{-1}\leq\mathrm{SU}(2)\) である.
 
     \begin{proof}
         有限部分群 \(G \subset \mathrm{SL}(2, \mathbb{C})\) をとり, 
@@ -142,9 +143,187 @@
 
 
 
+標準内積を \(\langle u,v\rangle=\sum_i u_i\overline{v_i}\) と書く.
+上のユニタリ化の証明に現れる二つの事実を, この規約で示す.
+
+% mem_unitaryGroup_iff_preserves_inner, exists_matrix_of_avgInner
+\begin{lemma}[ユニタリ性と標準内積の保存]\label{lem:unitary-inner}
+    有限集合 \(I\) と \(A\in M_I(\mathbb{C})\) に対し,
+    \[
+        A^*A=I_{|I|}\iff
+        \forall u,v\in\mathbb{C}^I,\quad \langle Au,Av\rangle=\langle u,v\rangle.
+    \]
+\end{lemma}
+
+    \begin{proof}
+        \(A\) がユニタリならば \(A^*A=1\) なので,
+        \[
+            \langle Au,Av\rangle=(Av)^*Au=v^*(A^*A)u=v^*u=\langle u,v\rangle.
+        \]
+        逆に \(A\) が標準内積を保つとする. 標準基底を \((e_i)_{i\in I}\) とし,
+        \(u=e_j,\ v=e_i\) を代入すると, 各 \(i,j\in I\) について
+        \[
+            (A^*A)_{ij}
+            =\sum_{k\in I}\overline{A_{ki}}A_{kj}
+            =\langle Ae_j,Ae_i\rangle
+            =\langle e_j,e_i\rangle
+            =\delta_{ij}.
+        \]
+        したがって \(A^*A=1\) であり, \(A\) はユニタリである.
+    \end{proof}
 
 
+\begin{lemma}[平均内積を標準内積に移す行列]\label{lem:average-coordinates}
+    \(G\) を \(\mathrm{SL}(2,\mathbb C)\) の有限部分群とし,
+    \(\langle u,v\rangle_G=|G|^{-1}\sum_{g\in G}\langle gu,gv\rangle\) とおく.
+    このとき,
+    \[
+        \exists U\in\mathrm{GL}(2,\mathbb{C}),\quad
+        \forall u,v\in\mathbb{C}^2,\quad \langle u,v\rangle_G=\langle Uu,Uv\rangle.
+    \]
+\end{lemma}
 
+    \begin{proof}
+        \(\mathbb C^2\) に平均内積を入れ, 標準基底にグラム・シュミット法を適用して
+        正規直交基底 \(b_0,b_1\) を得る. この基底に関する座標写像
+        \[
+            e(a_0b_0+a_1b_1)=\begin{pmatrix}a_0\\a_1\end{pmatrix}
+        \]
+        を標準基底で表した行列を \(U\) とする. \(e\) は線形同型なので
+        \(U\) は正則であり, \(\det U\ne0\) である.
+        \(u=a_0b_0+a_1b_1,\ v=c_0b_0+c_1b_1\) と書くと,
+        \(\langle b_i,b_j\rangle_G=\delta_{ij}\) より
+        \[
+            \begin{aligned}
+                \langle u,v\rangle_G
+                &=\sum_{i,j=0}^1 a_i\overline{c_j}\langle b_i,b_j\rangle_G\\
+                &=a_0\overline{c_0}+a_1\overline{c_1}
+                =\langle e(u),e(v)\rangle
+                =\langle Uu,Uv\rangle.
+            \end{aligned}
+            \qedhere
+        \]
+    \end{proof}
+
+補題\ref{lem:average-coordinates}で得た行列を用いると, 共役行列自身の行列式も1にできる.
+実際, \(c^2=(\det U)^{-1}\) を満たす複素数 \(c\) を取り, \(Q=cU\) とおく.
+すると \(\det Q=1\) であり, \(QgQ^{-1}=UgU^{-1}\) である.
+
+実四元数環を \(\mathbb{H}=\mathbb{R}1\oplus\mathbb{R}i\oplus\mathbb{R}j\oplus\mathbb{R}k\) とする.
+\(\dim_{\mathbb{R}}\mathbb{H}=4\) であり, 基底の積は
+\[
+    i^2=j^2=k^2=ijk=-1,\qquad ij=-ji=k,\quad jk=-kj=i,\quad ki=-ik=j
+\]
+を満たす. \(q=a+bi+cj+dk\) に対して,
+\[
+    q^*=a-bi-cj-dk,\qquad
+    \lVert q\rVert^2=qq^*=a^2+b^2+c^2+d^2.
+\]
+従って \((qp)^*=p^*q^*\), \(q^{-1}=q^*/\lVert q\rVert^2\) (\(q\ne0\)) であり,
+\(\operatorname{Im}q=q-a=bi+cj+dk\) である.
+
+\begin{prop}[特殊ユニタリ群と単位四元数群]
+    \[
+        S^3:=\{(x_1,x_2,x_3,x_4)\in\mathbb{R}^4\mid x_1^2+x_2^2+x_3^2+x_4^2=1\},
+        \qquad U:=\{q\in\mathbb{H}\mid qq^*=1\}.
+    \]
+    このとき, 全単射 \(\Phi:\mathrm{SU}(2)\to S^3\) と群同型 \(f:\mathrm{SU}(2)\to U\) が存在する.
+\end{prop}
+
+    \begin{proof}
+        \(a=u_1+iv_1,\ b=u_2+iv_2\) とおき,
+        \(A(a,b)=\left(\begin{smallmatrix}a&b\\-\bar b&\bar a\end{smallmatrix}\right)\) と書く.
+        \(A(a,b)\in\mathrm{SU}(2)\iff |a|^2+|b|^2=u_1^2+v_1^2+u_2^2+v_2^2=1\) より,
+        \[
+            \Phi(A(a,b))=(u_1,v_1,u_2,v_2),\qquad
+            \Phi^{-1}(x_1,x_2,x_3,x_4)=A(x_1+ix_2,x_3+ix_4).
+        \]
+        また, \(f(A(a,b))=a+bj=u_1+v_1i+u_2j+v_2k\) とおく.
+        \(\lVert a+bj\rVert^2=|a|^2+|b|^2\) より, 逆写像は \(f^{-1}(a+bj)=A(a,b)\) である.
+        \(jz=\bar z j\ (z\in\mathbb{C})\) より
+        \[
+            (a+bj)(c+dj)=(ac-b\bar d)+(ad+b\bar c)j
+        \]
+        となる. 右辺の二つの係数は \(A(a,b)A(c,d)\) の第1行に一致するので,
+        \(f(AB)=f(A)f(B)\) が従う.
+    \end{proof}
+
+
+\(O(3):=\{R\in M_3(\mathbb{R})\mid R^tR=I_3\}\),
+\(\mathrm{SO}(3):=\{R\in O(3)\mid \det R=1\}\) とおく.
+純虚四元数と \(\mathbb{R}^3\) を
+\[
+    \operatorname{Im}\mathbb{H}:=\{x\in\mathbb{H}\mid\operatorname{Re}x=0\},
+    \qquad xi+yj+zk\longleftrightarrow(x,y,z)
+\]
+で同一視する. \(q\in U\) に対し, \(r_q(x):=qxq^*\) とおく.
+\(x^*=-x\) なら \((qxq^*)^*=-qxq^*\) であり,
+\(\lVert qxq^*\rVert=\lVert q\rVert^2\lVert x\rVert=\lVert x\rVert\) である.
+\(M(q):=[r_q|_{\operatorname{Im}\mathbb{H}}]_{(i,j,k)}\) とおくと,
+$M(pq)=M(p)M(q)$, $M(1)=I_3$, $M(-q)=M(q)$ が成り立つ.
+単位条件を $a^2+b^2+c^2+d^2=1$ と書き, 行列成分の多項式を展開して
+$M(q)M(q)^t=M(q)^tM(q)=I_3$ と $\det M(q)=1$ を示す.
+この行列を値とする準同型が $h:U\to\mathrm{SO}(3)$（hMat）である.
+
+$\theta=\arccos(\operatorname{Re}q)\in[0,\pi]$ とすると, 
+$\cos\theta=\operatorname{Re}q$, $\sin\theta=|\operatorname{Im}q|$ である.
+虚部が非零なら $I=\operatorname{Im}q/|\operatorname{Im}q|$ は $I^2=-1$ を満たし, 
+$q=\cos\theta+I\sin\theta$ となる.
+乗法関係を満たす枠 $(I,J,K)$ を与えた場合, この四元数による共役を展開すると
+\[
+    I\mapsto I,\quad J\mapsto J\cos2\theta+K\sin2\theta,\quad
+    K\mapsto-J\sin2\theta+K\cos2\theta .
+\]
+従って, 与えた枠で角 $\varphi$ の回転を表すには $\theta=\varphi/2$ を取れる.
+
+\begin{theorem}[三次元回転群への二重被覆]
+    全射準同型 $\pi:\mathrm{SU}(2)\xrightarrow{\,2:1\,}\mathrm{SO}(3)$ が存在し, 
+    $\ker(\pi)=\{\pm I_2\}$ である.
+\end{theorem}
+
+    \begin{proof}
+        上で得た群同型 $f:\mathrm{SU}(2)\to U$ と準同型 $h:U\to\mathrm{SO}(3)$ の合成を $\pi=h\circ f$ とおく.
+        $R\in\mathrm{SO}(3)$ の第3列を $(x,y,z)^t$ とすると $x^2+y^2+z^2=1$.
+        まず第3列がこれに一致する $M(q_1)$ を作る.$z=-1$ なら $q_1=i$, 
+        それ以外なら $t=\sqrt{2(1+z)}$ として $q_1=(1+z,-y,x,0)/t$ とする.
+        いずれも座標式への代入で単位条件と第3列の一致を得る.
+        次に \(e_3=(0,0,1)^t\) とおくと, \(N:=M(q_1)^tR\in\mathrm{SO}(3)\), \(Ne_3=e_3\) である.
+        直交条件と行列式から, その左上ブロックは
+        $\left(\begin{smallmatrix}c&-s\\s&c\end{smallmatrix}\right)$, $c^2+s^2=1$.
+        $c=-1$ なら $q_2=k$, それ以外なら $w=\sqrt{(1+c)/2}$ として
+        $q_2=w+(s/(2w))k$ を取ると $M(q_2)=N$.従って $R=M(q_1q_2)$ である.
+
+        $M(q)=I_3$ の3個の対角成分と単位条件を比較すると虚部の3成分がすべて0になり, 
+        実部は $\pm1$ である.逆向きは $M(1)=M(-1)=I_3$ から従う.
+        $U$ と $\mathrm{SU}(2)$ で負の単位元が生成する部分群は, それぞれ
+        $\{\pm1\}$ と $\{\pm I_2\}$ であることを生成部分群の帰納法で示す.
+        $f$ が単射かつ全射で $f(-I_2)=-1$ なので, 合成にも所要の核と全射性が従う.
+        核の正規性と第一同型定理により $\mathrm{SU}(2)/\{\pm I_2\}\cong\mathrm{SO}(3)$ を得る.
+    \end{proof}
+
+
+\begin{prop}[位数2の元]
+    \(A\in\mathrm{SU}(2),\quad \operatorname{ord}(A)=2\implies A=-I_2.\)
+\end{prop}
+
+    \begin{proof}
+        一般に $M=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ が
+        $\det M=1$, $M^2=I_2$, $M\ne I_2$ を満たすとする.
+        $ad-bc=1$ と $a^2+bc=1$ を加えると $a(a+d)=2$ だから $a+d\ne0$.
+        非対角成分から $b(a+d)=c(a+d)=0$, 従って $b=c=0$.
+        ここで $a^2=ad=1$ より $d=a=\pm1$, $M\ne I_2$ より $M=-I_2$.
+        位数2の元には $A^{\operatorname{ord}(A)}=1$ と単位元の位数が1であることを使って
+        この補題を適用する.
+    \end{proof}
+
+
+SU2\_equiv\_U が行列を単位四元数に移し, hMat がその四元数の共役作用を回転行列に移す.
+合成が su2ToSO3 であり, その全射性と核を使うのが
+SU2\_quotient\_mulEquiv\_SO3 である.
+位数についての prop16 は行列の成分計算で独立に証明される.
+
+
+\clearpage
 \begin{lemma}
     \(\epsilon_n = e^{2\pi i/n} (n \in \mathbb{N})\) とし, 行列 \(M = \begin{pmatrix} \epsilon_n & 0 \\ 0 & \epsilon_n^{-1} \end{pmatrix} \in \mathrm{SL}(2, \mathbb{C})\)
     で生成される部分群を \(G := \langle M \rangle\) とおく.

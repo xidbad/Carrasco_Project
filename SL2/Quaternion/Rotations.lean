@@ -498,8 +498,7 @@ lemma frameQuaternion_star (F : QuaternionFrame) (θ : ℝ) :
 lemma frameQuaternion_normSq (F : QuaternionFrame) (θ : ℝ) :
     Quaternion.normSq (frameQuaternion F θ) = 1 := by
   rw [Quaternion.normSq_def, frameQuaternion_star]
-  simp [frameQuaternion, mul_sub, add_mul, Quaternion.re_add, Quaternion.re_sub,
-    Quaternion.re_mul, Quaternion.re_smul, Quaternion.re_coe, Quaternion.imI_coe,
+  simp [frameQuaternion, mul_sub, add_mul, Quaternion.re_coe, Quaternion.imI_coe,
     Quaternion.imJ_coe, Quaternion.imK_coe, zero_mul, mul_zero, sub_zero]
   have hs := congrArg (fun x : ℍ[ℝ] => x.re) F.I_sq
   have hr := congrArg (fun x : ℍ[ℝ] => x.re) F.star_I

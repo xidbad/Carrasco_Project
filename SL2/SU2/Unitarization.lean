@@ -174,7 +174,7 @@ lemma mem_unitaryGroup_iff_preserves_inner {ι : Type*} [Fintype ι]
 lemma exists_matrix_of_avgInner :
     ∃ U : Matrix (Fin 2) (Fin 2) ℂ, IsUnit U.det ∧
       ∀ u v, ⟪u, v⟫_G = ⟪U *ᵥ u, U *ᵥ v⟫ := by
-  let := (avgInnerCore G).toNormedAddCommGroup  -- 平均内積からノルム加法群の構造を作る
+  let := (avgInnerCore G).toNormedAddCommGroup  -- 平均内積からノルム加法群の構造を作る, ‖u‖_G = √⟨u, u⟩_G.re
   let := InnerProductSpace.ofCore (avgInnerCore G).toCore  -- 平均内積から内積空間の構造を作る
   let b := InnerProductSpace.gramSchmidtOrthonormalBasis (𝕜 := ℂ) (ι := Fin 2) (E := Fin 2 → ℂ)
     (Module.finrank_pi ℂ) (fun i => Pi.single i 1)  -- グラムシュミット法で平均内積の正規直交基底を作る
