@@ -200,22 +200,38 @@ lemma exists_matrix_of_avgInner :
   exact ⟨U, hU, h_inner⟩
 
 
+/-- 平均内積を標準内積へ移す基底変換を GL(2, ℂ) の元として取る。 -/
+lemma exists_matrix_of_avgInner' :
+    ∃ U : GL (Fin 2) ℂ, ∀ u v, ⟪u, v⟫_G = ⟪U.val *ᵥ u, U.val *ᵥ v⟫ := by
+  let := (avgInnerCore G).toNormedAddCommGroup  -- 平均内積からノルム加法群の構造を作る, ‖u‖_G = √⟨u, u⟩_G.re
+  let := InnerProductSpace.ofCore (avgInnerCore G).toCore  -- 平均内積から内積空間の構造を作る
+  let b := InnerProductSpace.gramSchmidtOrthonormalBasis (𝕜 := ℂ) (ι := Fin 2) (E := Fin 2 → ℂ)
+    (Module.finrank_pi ℂ) (fun i => Pi.single i 1)  -- グラムシュミット法で平均内積の正規直交基底を作る
+  let e := b.toBasis.equivFun  -- b₀ ↦ e₀, b₁ ↦ e₁ の線形同型, u = c₀ b₀ + c₁ b₁ → e u = (c₀, c₁)
+  let U := LinearMap.toMatrix' e.toLinearMap  -- U *ᵥ u = e u, e を標準基底で行列表示
+  have hU : IsUnit U.det := (Matrix.isUnit_iff_isUnit_det _).mp  -- U が正則であること, e が全単射 → 表現行列Uは正則
+    (LinearMap.isUnit_toMatrix'_iff.mpr ((Module.End.isUnit_iff _).mpr e.bijective))
+  have h_inner (u v : Fin 2 → ℂ) : avgInner G u v = ⟪U *ᵥ u, U *ᵥ v⟫ := by
+    simp only [U, LinearMap.toMatrix'_mulVec]
+    -- 正規直交基底で表示すると、平均内積は座標の標準内積に等しい。
+    /- b₀, b₁ は平均内積の正規直交基底, u = a₀b₀ + a₁b₁, v = c₀b₀ + c₁b₁ のとき,
+    ⟪u, v⟫_G = ⟪a₀b₀ + a₁b₁, c₀b₀ + c₁b₁⟫_G
+    = ⟪a₀b₀, c₀b₀⟫_G + ⟪a₀b₀, c₁b₁⟫_G + ⟪a₁b₁, c₀b₀⟫_G + ⟪a₁b₁, c₁b₁⟫_G
+    = a₀ * conj(c₀) * ⟪b₀, b₀⟫_G + a₀ * conj(c₁) * ⟪b₀, b₁⟫_G + a₁ * conj(c₀) * ⟪b₁, b₀⟫_G + a₁ * conj(c₁) * ⟪b₁, b₁⟫_G
+    = a₀ * conj(c₀) + a₁ * conj(c₁) = ⟪(a₀, a₁), (c₀, c₁)⟫ = ⟪Uu, Uv⟫ -/
+    have coords {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
+        (basis : OrthonormalBasis (Fin 2) ℂ E) (x y : E) :
+        inner ℂ y x = ⟪basis.toBasis.equivFun x, basis.toBasis.equivFun y⟫ := by
+      rw [basis.coe_toBasis_repr]
+      exact (basis.repr.inner_map_map y x).symm
+    exact coords b u v
+  exact ⟨GeneralLinearGroup.mk'' U hU, h_inner⟩
+
+
 /-- 命題10。平均内積の不変性を正規直交基底の座標で表すと、共役行列は標準内積を保つ。 -/
 theorem prop10 : ∃ Q : SL(2, ℂ), ∀ g ∈ G, (Q * g * Q⁻¹).val ∈ SU 2 := by
   --  let := Fintype.ofFinite G  -- Finite → Fintype
   obtain ⟨U, hU, h_inner⟩ := exists_matrix_of_avgInner G  -- 平均内積を標準内積に移す正則行列 U
-  have h_unitary (g : G) : U * g * U⁻¹ ∈ Matrix.unitaryGroup (Fin 2) ℂ := by  -- ユニタリ性
-    apply (mem_unitaryGroup_iff_preserves_inner _).mpr  -- ↔ 標準内積の保存
-    intro x y
-    have hp : ∀ u v : Fin 2 → ℂ,
-       ⟪U *ᵥ g *ᵥ u, U *ᵥ g *ᵥ v⟫ = ⟪U *ᵥ u, U *ᵥ v⟫ := by
-      intro u v
-      have h := avgInner_invariant G g u v
-      rw [h_inner, h_inner u v] at h
-      exact h
-    specialize hp (U⁻¹ *ᵥ x) (U⁻¹ *ᵥ y)  -- hp に u = U⁻¹ * x, v = U⁻¹ * y を代入
-    simp only [mulVec_mulVec, ← mul_assoc, mul_nonsing_inv U hU, one_mulVec] at hp
-    exact hp
   -- Q = cU, c² = det(U)⁻¹, det(Q) = 1, Q ∈ SL(2, ℂ)
   obtain ⟨c, hc⟩ := IsAlgClosed.exists_pow_nat_eq U.det⁻¹ zero_lt_two
   let Q : SL(2, ℂ) := ⟨c • U, by
@@ -224,14 +240,45 @@ theorem prop10 : ∃ Q : SL(2, ℂ), ∀ g ∈ G, (Q * g * Q⁻¹).val ∈ SU 2 
   intro g hg
   apply mem_specialUnitaryGroup_iff.mpr
   refine ⟨?_, (Q * g * Q⁻¹).property⟩
-  rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_mul Q g]
   -- change Q.val * g.val * Q⁻¹.val ∈ Matrix.unitaryGroup (Fin 2) ℂ
+  rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_mul Q g]
   have heq : Q.val * g.val = (U * g.val * U⁻¹) * Q.val := by
     rw [show Q.val = c • U from rfl]
     -- change (c • U) * g.val = (U * g.val * U⁻¹) * (c • U)
     rw [Matrix.smul_mul, Matrix.mul_smul, mul_assoc (U * g.val), Matrix.nonsing_inv_mul U hU, mul_one]
   rw [heq, mul_assoc, ← SpecialLinearGroup.coe_mul, mul_inv_cancel, SpecialLinearGroup.coe_one, mul_one]
-  exact h_unitary ⟨g, hg⟩
+  apply (mem_unitaryGroup_iff_preserves_inner _).mpr
+  intro x y
+  have hp : ∀ u v : Fin 2 → ℂ,
+      ⟪U *ᵥ g *ᵥ u, U *ᵥ g *ᵥ v⟫ = ⟪U *ᵥ u, U *ᵥ v⟫ := by
+    intro u v
+    have h := avgInner_invariant G ⟨g, hg⟩ u v
+    rw [h_inner, h_inner u v] at h
+    exact h
+  specialize hp (U⁻¹ *ᵥ x) (U⁻¹ *ᵥ y)  -- hp に u = U⁻¹ * x, v = U⁻¹ * y を代入
+  simp only [mulVec_mulVec, ← mul_assoc, mul_nonsing_inv U hU, one_mulVec] at hp
+  exact hp
+
+
+/-- 命題10の一般線形群版。平均内積の基底変換で G の全要素を同時に共役する。 -/
+theorem prop10' : ∃ Q : GL (Fin 2) ℂ, ∀ g ∈ G, (Q * toGL g * Q⁻¹).val ∈ SU 2 := by
+  obtain ⟨U, h_inner⟩ := exists_matrix_of_avgInner' G
+  let A : Matrix (Fin 2) (Fin 2) ℂ := U.val
+  have hA : IsUnit A.det := (Matrix.isUnit_iff_isUnit_det A).mp U.isUnit
+  change ∀ u v, ⟪u, v⟫_G = ⟪A *ᵥ u, A *ᵥ v⟫ at h_inner
+  refine ⟨U, ?_⟩
+  intro g hg
+  rw [GeneralLinearGroup.coe_mul, GeneralLinearGroup.coe_inv]
+  change A * g.val * A⁻¹ ∈ SU 2
+  apply mem_specialUnitaryGroup_iff.mpr
+  constructor
+  · apply (mem_unitaryGroup_iff_preserves_inner _).mpr
+    intro x y
+    have h := avgInner_invariant G ⟨g, hg⟩ (A⁻¹ *ᵥ x) (A⁻¹ *ᵥ y)
+    rw [h_inner, h_inner (A⁻¹ *ᵥ x) (A⁻¹ *ᵥ y)] at h
+    simpa only [mulVec_mulVec, ← mul_assoc, mul_nonsing_inv A hA, one_mulVec] using h
+  · rw [det_mul, det_mul, g.property, mul_one, ← det_mul, mul_nonsing_inv A hA, det_one]
+
 
 
 end
