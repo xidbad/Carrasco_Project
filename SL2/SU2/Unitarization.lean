@@ -168,7 +168,7 @@ lemma mem_unitaryGroup_iff_preserves_inner {ι : Type*} [Fintype ι]
     ext i j
     have hij := h (Pi.single j 1) (Pi.single i 1)  -- h に基底ベクトルを代入
     rw [dotProduct_comm (A *ᵥ Pi.single j 1)] at hij
-    simpa [Matrix.mul_apply, dotProduct, Pi.single_apply, Matrix.one_apply] using hij
+    simpa [Matrix.mul_apply, dotProduct, Pi.single_apply, Matrix.one_apply] using hij  -- hij とゴールを変形して同じになったら終了
 
 
 /-- 平均内積で正規直交化した基底の座標行列 U は、平均内積を標準内積へ移す。 -/

@@ -18,7 +18,7 @@ lemma h₁ (k : ℤ) : j * A n ^ k = A n ^ (-k) * j := by
     have h₀ : Finset.univ.erase (0 : Fin 2) = {1} := by decide
     have h₁ : Finset.univ.erase (1 : Fin 2) = {0} := by decide
     ext u v
-    fin_cases u <;> fin_cases v <;> simp [A, M, j, Matrix.mul_fin_two, h₀, h₁]
+    fin_cases u <;> fin_cases v <;> simp [A, M, j, h₀, h₁]
   simpa only [inv_zpow, zpow_neg] using (h.zpow_right k).eq
 
 lemma h₂ (hn : n ≠ 0) : j * j = A n ^ n := by
