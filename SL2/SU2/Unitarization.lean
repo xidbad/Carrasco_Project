@@ -228,6 +228,16 @@ lemma exists_matrix_of_avgInner' :
   exact ⟨GeneralLinearGroup.mk'' U hU, h_inner⟩
 
 
+/-- 命題10で U をスカラー倍して得た Q は、U と同じ共役作用を与える。 -/
+lemma prop10_conj_eq (U : Matrix (Fin 2) (Fin 2) ℂ) (hU : IsUnit U.det)
+    (c : ℂ) (Q g : SL(2, ℂ)) (hQ : Q.val = c • U) :
+    (Q * g * Q⁻¹).val = U * g.val * U⁻¹ := by
+  have h : Q.val * g.val = (U * g.val * U⁻¹) * Q.val := by
+    rw [hQ, Matrix.smul_mul, Matrix.mul_smul, mul_assoc (U * g.val),
+      Matrix.nonsing_inv_mul U hU, mul_one]
+  rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_mul Q g, h, mul_assoc,
+    ← SpecialLinearGroup.coe_mul, mul_inv_cancel, SpecialLinearGroup.coe_one, mul_one]
+
 /-- 命題10。平均内積の不変性を正規直交基底の座標で表すと、共役行列は標準内積を保つ。 -/
 theorem prop10 : ∃ Q : SL(2, ℂ), ∀ g ∈ G, (Q * g * Q⁻¹).val ∈ SU 2 := by
   --  let := Fintype.ofFinite G  -- Finite → Fintype
@@ -241,12 +251,14 @@ theorem prop10 : ∃ Q : SL(2, ℂ), ∀ g ∈ G, (Q * g * Q⁻¹).val ∈ SU 2 
   apply mem_specialUnitaryGroup_iff.mpr
   refine ⟨?_, (Q * g * Q⁻¹).property⟩
   -- change Q.val * g.val * Q⁻¹.val ∈ Matrix.unitaryGroup (Fin 2) ℂ
-  rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_mul Q g]
-  have heq : Q.val * g.val = (U * g.val * U⁻¹) * Q.val := by
-    rw [show Q.val = c • U from rfl]
-    -- change (c • U) * g.val = (U * g.val * U⁻¹) * (c • U)
-    rw [Matrix.smul_mul, Matrix.mul_smul, mul_assoc (U * g.val), Matrix.nonsing_inv_mul U hU, mul_one]
-  rw [heq, mul_assoc, ← SpecialLinearGroup.coe_mul, mul_inv_cancel, SpecialLinearGroup.coe_one, mul_one]
+  have heq : (Q * g * Q⁻¹).val = (U * g.val * U⁻¹) := by
+    have h : Q.val * g.val = (U * g.val * U⁻¹) * Q.val := by
+      rw [show Q.val = c • U from rfl]
+      -- change (c • U) * g.val = (U * g.val * U⁻¹) * (c • U)
+      rw [Matrix.smul_mul, Matrix.mul_smul, mul_assoc (U * g.val), Matrix.nonsing_inv_mul U hU, mul_one]
+    repeat rw [SpecialLinearGroup.coe_mul]
+    rw [h, mul_assoc, ← SpecialLinearGroup.coe_mul, mul_inv_cancel, SpecialLinearGroup.coe_one, mul_one]
+  rw [heq]
   apply (mem_unitaryGroup_iff_preserves_inner _).mpr
   intro x y
   have hp : ∀ u v : Fin 2 → ℂ,
