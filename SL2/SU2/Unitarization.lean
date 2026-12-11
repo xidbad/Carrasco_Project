@@ -228,16 +228,6 @@ lemma exists_matrix_of_avgInner' :
   exact ⟨GeneralLinearGroup.mk'' U hU, h_inner⟩
 
 
-/-- 命題10で U をスカラー倍して得た Q は、U と同じ共役作用を与える。 -/
-lemma prop10_conj_eq (U : Matrix (Fin 2) (Fin 2) ℂ) (hU : IsUnit U.det)
-    (c : ℂ) (Q g : SL(2, ℂ)) (hQ : Q.val = c • U) :
-    (Q * g * Q⁻¹).val = U * g.val * U⁻¹ := by
-  have h : Q.val * g.val = (U * g.val * U⁻¹) * Q.val := by
-    rw [hQ, Matrix.smul_mul, Matrix.mul_smul, mul_assoc (U * g.val),
-      Matrix.nonsing_inv_mul U hU, mul_one]
-  rw [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_mul Q g, h, mul_assoc,
-    ← SpecialLinearGroup.coe_mul, mul_inv_cancel, SpecialLinearGroup.coe_one, mul_one]
-
 /-- 命題10。平均内積の不変性を正規直交基底の座標で表すと、共役行列は標準内積を保つ。 -/
 theorem prop10 : ∃ Q : SL(2, ℂ), ∀ g ∈ G, (Q * g * Q⁻¹).val ∈ SU 2 := by
   --  let := Fintype.ofFinite G  -- Finite → Fintype
