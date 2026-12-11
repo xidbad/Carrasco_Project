@@ -80,6 +80,8 @@ def SU2_to_U' (M : SU 2) : U := ⟨SU2_to_U M.val, SU2_mem_U M⟩
 
 
 /- `U ↦ SU 2` -/
+/- u₁ + iv₁ + ju₂ + kv₂ ∈ U ↦ !![u₁ + iv₁, u₂ + iv₂; -u₂ + iv₂, u₁ - iv₁] ∈ SU 2
+    u₁² + v₁² + u₂² + v₂² = 1 → a = u₁ + iv₁, b = u₂ + iv₂, !![a, b; -star b, star a] ∈ SU 2 -/
 def U_to_SU2 (q : ℍ[ℝ]) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![⟨q.re, q.imI⟩, ⟨q.imJ, q.imK⟩; ⟨-q.imJ, q.imK⟩, ⟨q.re, -q.imI⟩]
 
