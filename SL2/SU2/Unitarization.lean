@@ -15,7 +15,10 @@ set_option quotPrecheck false
 
 noncomputable section
 
-variable (G : Subgroup SL(2, ℂ)) [Fintype G]
+variable (G : Subgroup SL(2, ℂ)) [Finite G]
+
+-- 平均内積の有限和を取るために使う。
+local instance : Fintype G := Fintype.ofFinite G
 
 
 notation "⟪"u", "v"⟫" => u ⬝ᵥ star v  -- 標準内積
@@ -230,7 +233,6 @@ lemma exists_matrix_of_avgInner' :
 
 /-- 命題10。平均内積の不変性を正規直交基底の座標で表すと、共役行列は標準内積を保つ。 -/
 theorem prop10 : ∃ Q : SL(2, ℂ), ∀ g ∈ G, (Q * g * Q⁻¹).val ∈ SU 2 := by
-  --  let := Fintype.ofFinite G  -- Finite → Fintype
   obtain ⟨U, hU, h_inner⟩ := exists_matrix_of_avgInner G  -- 平均内積を標準内積に移す正則行列 U
   -- Q = cU, c² = det(U)⁻¹, det(Q) = 1, Q ∈ SL(2, ℂ)
   obtain ⟨c, hc⟩ := IsAlgClosed.exists_pow_nat_eq U.det⁻¹ zero_lt_two
@@ -263,7 +265,7 @@ theorem prop10 : ∃ Q : SL(2, ℂ), ∀ g ∈ G, (Q * g * Q⁻¹).val ∈ SU 2 
 
 
 /-- 命題10の一般線形群版。平均内積の基底変換で G の全要素を同時に共役する。 -/
-theorem prop10' : ∃ Q : GL (Fin 2) ℂ, ∀ g ∈ G, (Q * toGL g * Q⁻¹).val ∈ SU 2 := by
+theorem prop10' : ∃ Q : GL (Fin 2) ℂ, ∀ g ∈ G, (Q * g * Q⁻¹).val ∈ SU 2 := by
   obtain ⟨U, h_inner⟩ := exists_matrix_of_avgInner' G
   let A : Matrix (Fin 2) (Fin 2) ℂ := U.val
   have hA : IsUnit A.det := (Matrix.isUnit_iff_isUnit_det A).mp U.isUnit

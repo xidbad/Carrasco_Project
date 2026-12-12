@@ -2,7 +2,7 @@
 -- 定義8・注意9は SU2.Basic（命題13から読み込まれる）。
 import SL2.SU2.Unitarization
 
--- §2.1　定義12と命題16。命題13・定理15は下の Cyclic が DoubleCover 経由で読み込む。
+-- §2.1　定義12、命題16とその直後の位数公式。
 import SL2.Quaternion.Basic
 import SL2.SU2.Involutions
 
