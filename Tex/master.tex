@@ -299,12 +299,6 @@ $q=\cos\theta+I\sin\theta$ となる.
     \end{proof}
 
 
-SU2\_equiv\_U が行列を単位四元数に移し, hMat がその四元数の共役作用を回転行列に移す.
-合成が su2ToSO3 であり, その全射性と核を使うのが
-SU2\_quotient\_mulEquiv\_SO3 である.
-位数についての prop16 は行列の成分計算で独立に証明される.
-
-
 \clearpage
 \begin{lemma}
     \(\epsilon_n = e^{2\pi i/n} (n \in \mathbb{N})\) とし, 行列 \(M = \begin{pmatrix} \epsilon_n & 0 \\ 0 & \epsilon_n^{-1} \end{pmatrix} \in \mathrm{SL}(2, \mathbb{C})\)
@@ -331,7 +325,7 @@ SU2\_quotient\_mulEquiv\_SO3 である.
 
 
 \begin{definition}[バイナリー二面体群]
-    \(n \in \mathbb{N}\), \(A = \begin{pmatrix} \epsilon_{2n} & 0 \\ 0 & \epsilon_{2n} \end{pmatrix}\),
+    \(n \in \mathbb{N}\), \(A = \begin{pmatrix} \epsilon_{2n} & 0 \\ 0 & \epsilon_{2n}^{-1} \end{pmatrix}\),
     \(B = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}\) とする.
     このとき, \(BD_{4n} := \langle A, B \rangle = \{A^k, A^k B \mid k \in \mathbb{Z}\}\)
     をバイナリー二面体群(binary dihedral group)と呼ぶ.
@@ -374,7 +368,30 @@ SU2\_quotient\_mulEquiv\_SO3 である.
 \begin{lemma}
     バイナリー四面体群 \(BT_{24}\) は, \(\mathrm{SL}(2, \mathbb{C})\) の部分群であり, 位数 \(24\) を持つ.
     \begin{proof}
-    
+        直接計算すると, \(\det A = \det B = \det C = 1\) であるから,
+        \(BT_{24} \leq \mathrm{SL}(2, \mathbb{C})\) である.
+        \(Q = \langle A, B \rangle\) とおく.
+        \(A^2 = B^2 = -I_2,\ BA = -AB\) より, \(A, B\) の積は符号を除いて
+        \(I_2, A, B, AB\) のいずれかに書ける. また, \(-I_2 = A^2 \in Q\) なので,
+        \[
+            Q = \{\pm I_2, \pm A, \pm B, \pm AB\}.
+        \]
+        これらは第1行がそれぞれ \((\pm1, 0), (\pm i, 0), (0, \pm1), (0, \pm i)\)
+        となり, 互いに異なる. 従って, \(|Q| = 8\) である.
+
+        次に, 行列の積を計算すると,
+        \[
+            CAC^{-1} = B, \qquad CBC^{-1} = AB, \qquad C^3 = -I_2.
+        \]
+        従って, \(CQC^{-1} = \langle B, AB \rangle = Q\) である.
+        \(C^3 \in Q\) より, 任意の元は \(qC^k\) \((q \in Q,\ 0 \leq k < 3)\) と書ける.
+        \(C\) の第1行の両成分は非零なので \(C \notin Q\) である.
+        また, \(C^2 \in Q\) ならば \(C = (C^2)^{-1}C^3 \in Q\) となり矛盾する.
+        よって, 三つの右剰余類は互いに素であり,
+        \[
+            BT_{24} = Q \sqcup QC \sqcup QC^2, \qquad |BT_{24}| = 3|Q| = 24.
+            \qedhere
+        \]
     \end{proof}
 \end{lemma}
 
@@ -391,7 +408,26 @@ SU2\_quotient\_mulEquiv\_SO3 である.
 \begin{lemma}
     バイナリー八面体群 \(BO_{48}\) は, \(\mathrm{SL}(2, \mathbb{C})\) の部分群であり, 位数 \(48\) を持つ.
     \begin{proof}
-    
+        \(\det A = \det B = \det C = 1\) より, \(BO_{48} \leq \mathrm{SL}(2, \mathbb{C})\) である.
+        \(P = A^2 = \begin{pmatrix} i & 0 \\ 0 & -i \end{pmatrix}\) とおくと,
+        \(T := \langle P, B, C \rangle = BT_{24} \leq BO_{48}\) であり, 前の補題より \(|T| = 24\) である.
+
+        \(AB = PBA,\ CAC = PA\) より,
+        \[
+            APA^{-1} = P, \qquad ABA^{-1} = PB, \qquad ACA^{-1} = C^{-1}P.
+        \]
+        従って, \(ATA^{-1} \subseteq T\) であり, \(|ATA^{-1}| = |T|\) より \(ATA^{-1} = T\) である.
+        \(A^2 = P \in T\) なので, \(BO_{48} = \langle T, A \rangle = T \cup TA\) となる.
+
+        ここで, \(Q = \langle P, B \rangle\) とすると, \(T = Q \sqcup QC \sqcup QC^2\) である.
+        \(Q\) の元を左から掛けると, 各行は入れ替えと \(\pm1, \pm i\) のいずれかによる定数倍を受ける.
+        \(C^2 = -C^{-1} = -C^*\) なので, \(C, C^2\) の各成分の実部と虚部はともに \(\pm 1/2\) である.
+        従って,
+        \[
+            X \in T \ \Longrightarrow\ \mathrm{Re}(X_{11}) \in \{0, \pm1, \pm 1/2\},
+            \qquad \mathrm{Re}(A_{11}) = \frac{1}{\sqrt{2}}.
+        \]
+        よって, \(A \notin T\) であり, \(BO_{48} = T \sqcup TA\) より \(|BO_{48}| = 2|T| = 48\) である.
     \end{proof}
 \end{lemma}
 
@@ -400,8 +436,8 @@ SU2\_quotient\_mulEquiv\_SO3 である.
 \begin{definition}[バイナリー二十面体群]
     \(A = \begin{pmatrix} \epsilon_5^3 & 0 \\ 0 & \epsilon_5^2 \end{pmatrix}\),
     \(B = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}\),
-    \(C = \frac{1}{\sqrt{5}} \begin{pmatrix} -\epsilon_5 + \epsilon_5^4 & \epsilon_5^2 - \epsilon_5^3 \\ \epsilon_5^2 - \epsilon_5^3 & \epsilon - \epsilon_5^4 \end{pmatrix}\) とする.
-    このとき, \(BI_{120} := \langle A, B, C, D \rangle\) をバイナリー二十面体群(binary icosahedral group)と呼ぶ.
+    \(C = \frac{1}{\sqrt{5}} \begin{pmatrix} -\epsilon_5 + \epsilon_5^4 & \epsilon_5^2 - \epsilon_5^3 \\ \epsilon_5^2 - \epsilon_5^3 & \epsilon_5 - \epsilon_5^4 \end{pmatrix}\) とする.
+    このとき, \(BI_{120} := \langle A, B, C \rangle\) をバイナリー二十面体群(binary icosahedral group)と呼ぶ.
     なお, \(BI_{120}\) は, プラトン立体の一つである正二十面体に対応する群である.
 \end{definition}
 
@@ -409,7 +445,58 @@ SU2\_quotient\_mulEquiv\_SO3 である.
 \begin{lemma}
     バイナリー二十面体群 \(BI_{120}\) は, \(\mathrm{SL}(2, \mathbb{C})\) の部分群であり, 位数 \(120\) を持つ.
     \begin{proof}
-    
+        \(z = \epsilon_5,\ u = z^4 - z,\ v = z^2 - z^3\) とおく.
+        \(z^5 = 1,\ 1 + z + z^2 + z^3 + z^4 = 0\) より,
+        \[
+            u^2 + v^2 = z + z^2 + z^3 + z^4 - 4 = -5, \qquad
+            C = \frac{1}{\sqrt{5}}\begin{pmatrix} u & v \\ v & -u \end{pmatrix}.
+        \]
+        従って, \(\det C = -(u^2 + v^2)/5 = 1\) であり, \(\det A = \det B = 1\) と合わせて
+        \(BI_{120} \leq \mathrm{SL}(2, \mathbb{C})\) を得る.
+
+        \(H = \langle A, B \rangle\) とおく.
+        \(-I_2 = B^2 \in H,\ -A = \mathrm{diag}(\epsilon_{10}, \epsilon_{10}^{-1})\) より,
+        \(H = \langle -A, B \rangle = BD_{20}\) であり, \(|H| = 20\) である.
+        \(H\) の元は対角行列または反対角行列であるが, \(uv \neq 0\) より \(C \notin H\) である.
+
+        \(X_k = A^kCH\) \((k \in \mathbb{Z}/5\mathbb{Z})\) とおく. \(A^5 = I_2\) なので,
+        \(X_k\) は \(k\) の代表元によらない. \(BA = A^{-1}B,\ BC = -CB,\ C^2 = -I_2\) より,
+        \[
+            AX_k = X_{k+1}, \qquad BX_k = X_{-k}, \qquad CH = X_0, \qquad CX_0 = H.
+        \]
+        残る \(CX_k\) を求めるため, \(N = \sqrt{5}C,\ \delta = z - z^2 - z^3 + z^4\) とおく.
+        \(\delta^2 = 4 - (z + z^2 + z^3 + z^4) = 5\) である.
+        \(s = z^{3k},\ t = z^{2k}\) とすれば,
+        \[
+            NA^kN =
+            \begin{pmatrix}
+                su^2 + tv^2 & (s-t)uv \\
+                (s-t)uv & sv^2 + tu^2
+            \end{pmatrix}.
+        \]
+        各成分を展開し, \(z^5 = 1\) を用いて指数を \(5\) で割った余りに置き換えると,
+        \[
+            \begin{aligned}
+                NAN   &= -\delta A^4NA^4,  & NA^2N &= -\delta A^2NA^3B, \\
+                NA^3N &=  \delta A^3NA^2B, & NA^4N &=  \delta ANA.
+            \end{aligned}
+        \]
+        \(\delta/\sqrt{5} = \pm1\) かつ \(-I_2, A, B \in H\) なので,
+        \[
+            CX_1 = X_4, \qquad CX_2 = X_2, \qquad CX_3 = X_3, \qquad CX_4 = X_1.
+        \]
+        従って, \(H, X_0, \dots, X_4\) は \(A, B, C\) の左乗法で置換される.
+        これらの和集合は \(I_2\) を含み, 各生成元とその逆元の左乗法で閉じているので,
+        \(BI_{120} = H \cup \bigcup_{k=0}^4 X_k\) である.
+
+        最後に, \(C \notin H\) より, すべての \(k\) について \(X_k \neq H\) である.
+        \(k \neq l\) に対して \(X_k = X_l\) と仮定し, 両辺に左から \(CA^{-k}\) を掛けると,
+        \(H = CX_{l-k}\) となる. これは \(l-k \neq 0\) のときの上の計算に矛盾する.
+        よって, 六つの左剰余類は互いに素であり,
+        \[
+            BI_{120} = H \sqcup \bigsqcup_{k=0}^{4} A^kCH, \qquad |BI_{120}| = 6|H| = 120.
+            \qedhere
+        \]
     \end{proof}
 \end{lemma}
 

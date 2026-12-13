@@ -1,4 +1,4 @@
-import SL2.Common
+import SL2.SU2.DoubleCover
 import Mathlib.Tactic.LinearCombination
 
 /-! 原典の命題16（pp. 14–15）。SU(2) の位数2の元は −I₂ に一致する。 -/
@@ -75,5 +75,62 @@ theorem prop16 (U : SU 2) (hU : orderOf U = 2) :
     intro h
     exact hne (Subtype.ext h)
   exact eq_neg_one_of_det_one_of_sq_eq_one _ hdet hsq' hne'
+
+
+variable (G : Subgroup (SU 2))
+
+/-- 原典 p. 14。定理15の被覆 π : SU(2) → SO(3) による像 G̅ = π(G)。 -/
+def Subgroup.Gbar : Subgroup (SO 3) :=
+  G.map su2ToSO3
+
+theorem consequently [Finite G] :
+    (minusI ∈ G → Nat.card G = 2 * Nat.card G.Gbar) ∧
+    (minusI ∉ G → Nat.card G = Nat.card G.Gbar ∧ Odd (Nat.card G) ∧ IsCyclic G) := by
+  -- 定理15の被覆を G → G̅ に制限すると、核は G ∩ {±I₂} となる。
+  let π := su2ToSO3.subgroupMap G
+  have hker : π.ker = plusminusI.subgroupOf G := by
+    rw [Subgroup.ker_subgroupMap, su2ToSO3_ker]
+  have hsurj : Function.Surjective π := su2ToSO3.subgroupMap_surjective G
+  constructor
+  · intro h
+    -- −I₂ ∈ G なら核は {±I₂} 全体。第一同型定理より |G| = 2|G̅|。
+    have hle : plusminusI ≤ G := by simpa [plusminusI] using h
+    have hne : minusI ≠ 1 := by
+      intro heq
+      have h00 := congrArg (fun A : SU 2 => A.val 0 0) heq
+      change (-1 : Matrix (Fin 2) (Fin 2) ℂ) 0 0 = (1 : Matrix (Fin 2) (Fin 2) ℂ) 0 0 at h00
+      norm_num at h00
+    have hord : orderOf minusI = 2 :=
+      orderOf_eq_prime (by rw [pow_two, minusI_mul_minusI]) hne
+    have hk : Nat.card π.ker = 2 := by
+      rw [hker, Nat.card_congr (Subgroup.subgroupOfEquivOfLe hle).toEquiv,
+        plusminusI, ← Subgroup.zpowers_eq_closure, Nat.card_zpowers, hord]
+    have e := QuotientGroup.quotientKerEquivOfSurjective π hsurj
+    rw [Subgroup.card_eq_card_quotient_mul_card_subgroup π.ker, Nat.card_congr e.toEquiv,
+      hk, Nat.mul_comm]
+    rfl
+  · intro h
+    -- −I₂ ∉ G なら核は自明なので、G と G̅ は同型。
+    have hinj : Function.Injective π := by
+      rw [← MonoidHom.ker_eq_bot_iff, hker]
+      apply eq_bot_iff.mpr
+      intro A hA
+      rcases (mem_plusminusI A.val).mp hA with h1 | hneg
+      · exact Subgroup.mem_bot.mpr (Subtype.ext h1)
+      · exact (h (hneg ▸ A.property)).elim
+    let e : G ≃* G.Gbar := MulEquiv.ofBijective π ⟨hinj, hsurj⟩
+    -- 偶数位数なら Cauchy の定理で位数2の元を得るが、命題16に矛盾する。
+    have hodd : Odd (Nat.card G) := by
+      rw [← Nat.not_even_iff_odd, even_iff_two_dvd]
+      intro hdvd
+      obtain ⟨A, hA⟩ := exists_prime_orderOf_dvd_card' 2 hdvd
+      have horder : orderOf A.val = 2 :=
+        (orderOf_injective G.subtype G.subtype_injective A).trans hA
+      have heq : A.val = minusI := Subtype.ext (prop16 A.val horder)
+      exact h (heq ▸ A.property)
+    refine ⟨Nat.card_congr e.toEquiv, hodd, ?_⟩
+    -- SO(3) の有限部分群の分類後に示す。
+    show IsCyclic G
+    · sorry
 
 end

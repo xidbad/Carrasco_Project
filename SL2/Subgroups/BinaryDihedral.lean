@@ -51,9 +51,9 @@ lemma h₄ (hn : n ≠ 0) : j⁻¹ = (A n ^ n)⁻¹ * j := by
   rw [← mul_assoc, inv_mul_cancel, one_mul]
 
 /-- 対角生成元と四元数の単位 j から定める二項二面体群。 -/
-def BD₄ₙ_subgroup : Subgroup SL(2, ℂ) := Subgroup.closure {A n, j}
+def BD4n_subgroup : Subgroup SL(2, ℂ) := Subgroup.closure {A n, j}
 
-def BD₄ₙ : Set (SL(2, ℂ)) := BD₄ₙ_subgroup n
+def BD4n : Set (SL(2, ℂ)) := BD4n_subgroup n
 
 def binary_dihedral_set : Set (SL(2, ℂ)) :=
   {M | ∃ k : ℤ, M = (A n) ^ k ∨ M = ((A n) ^ k) * j}  -- Subgroup.closure {A n, j} : A n と j によって生成される最小の部分群
@@ -93,7 +93,7 @@ def binary_dihedral_subgroup : Subgroup SL(2, ℂ) where
 
 /-- 各元は `A n` の整数べきか、そのべきに右から `j` を掛けたものになる。 -/
 theorem binary_dihedral_mem (hn : 0 < n) :
-    BD₄ₙ n = {g | ∃ k : ℤ, g = A n ^ k ∨ g = A n ^ k * j} := by
+    BD4n n = {g | ∃ k : ℤ, g = A n ^ k ∨ g = A n ^ k * j} := by
   let H := Subgroup.closure {A n, j}
   have hA : A n ∈ H := Subgroup.subset_closure (by simp)
   have hj : j ∈ H := Subgroup.subset_closure (by simp)
@@ -120,7 +120,7 @@ private lemma j_not_mem_rotations (hn : 0 < n) : j ∉ Subgroup.zpowers (A n) :=
   simp [diagonal_pow] at he
 
 /-- 巡回部分群とその右剰余類がそれぞれ `2 * n` 個の元を持つ。 -/
-theorem binary_dihedral_order (hn : 0 < n) : Nat.card (BD₄ₙ n) = 4 * n := by
+theorem binary_dihedral_order (hn : 0 < n) : Nat.card (BD4n n) = 4 * n := by
   let H := Subgroup.zpowers (A n)
   let S : Set (SL(2, ℂ)) := H
   have hcard : S.ncard = 2 * n := (Nat.card_zpowers (A n)).trans (orderOf_M (2 * n) (by omega))
@@ -130,7 +130,7 @@ theorem binary_dihedral_order (hn : 0 < n) : Nat.card (BD₄ₙ n) = 4 * n := by
     rintro _ hprod ⟨g, hg, rfl⟩
     have : j ∈ H := by simpa using H.mul_mem (H.inv_mem hg) hprod
     exact j_not_mem_rotations n hn this
-  have hunion : BD₄ₙ n = S ∪ (· * j) '' S := by
+  have hunion : BD4n n = S ∪ (· * j) '' S := by
     rw [binary_dihedral_mem n hn]
     ext g
     constructor
