@@ -14,8 +14,10 @@ def C : SL(2, ℂ) :=
 /-- 二項八面体群を生成行列から定める。 -/
 def BO48_subgroup : Subgroup SL(2, ℂ) := Subgroup.closure {j, B, C}
 
+-- 二項八面体群 BO48_subgroup の元全体を集合として表す。
 def BO48 : Set SL(2, ℂ) := BO48_subgroup
 
+-- C の 2 乗が二項四面体群の生成元 i に等しいことを示す。
 lemma C_sq : C * C = i := by
   apply Subtype.ext
   simp only [SpecialLinearGroup.coe_mul]
@@ -24,6 +26,7 @@ lemma C_sq : C * C = i := by
     simp [C, i, Matrix.mul_apply, Fin.sum_univ_two] <;>
     ring_nf <;> rw [I_sq, inv_pow, ← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)] <;> norm_num <;> ring
 
+-- C による共役で j が i j に移ることを C j = (i j) C の形で示す。
 lemma C_j : C * j = (i * j) * C := by
   apply Subtype.ext
   simp only [SpecialLinearGroup.coe_mul]
@@ -31,6 +34,7 @@ lemma C_j : C * j = (i * j) * C := by
   fin_cases a <;> fin_cases b <;>
     norm_num [C, i, j, Matrix.mul_apply, Fin.sum_univ_two, Complex.ext_iff, div_eq_mul_inv]
 
+-- B C B = i C を示し、C による B の共役を B⁻¹ i と表せるようにする。
 lemma B_C_B : B * C * B = i * C := by
   apply Subtype.ext
   simp only [SpecialLinearGroup.coe_mul]
@@ -115,6 +119,7 @@ lemma octahedral_cosets (hf : BT24.Finite) :
     · exact hT hx
     · exact BO48_subgroup.mul_mem (hT ha) hC
 
+-- 互いに素な BT24 と BT24 C の元を数え、二項八面体群の位数が 48 であることを示す。
 theorem binary_octahedral_order : Nat.card BO48 = 48 := by
   have ht : BT24.ncard = 24 := binary_tetrahedral_order
   have hf := Set.finite_of_ncard_pos (s := BT24) (by rw [ht]; decide)

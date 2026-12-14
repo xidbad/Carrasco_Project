@@ -7,6 +7,7 @@ open MatrixGroups Matrix Complex SpecialLinearGroup
 
 noncomputable section
 
+-- 1 の原始 5 乗根の 3 乗と 2 乗を対角成分とする生成行列 D を定める。
 def D : SL(2, ℂ) :=
   let M : Matrix (Fin 2) (Fin 2) ℂ :=  !![(ε 5)^3, 0; 0, (ε 5)^2]
   ⟨M, by
@@ -15,6 +16,7 @@ def D : SL(2, ℂ) :=
     simp
     rw [mul_comm, ← mul_assoc, exp_two_pi_mul_I]⟩
 
+-- 1 の原始 5 乗根のべきの差を用いて生成行列 E を定め、行列式が 1 であることを示す。
 def E : SL(2, ℂ) :=
   let M : Matrix (Fin 2) (Fin 2) ℂ :=
     ((1 : ℂ) / (Real.sqrt 5)) • !![-(ε 5) + (ε 5)^4, (ε 5)^2 - (ε 5)^3; (ε 5)^2 - (ε 5)^3, (ε 5) - (ε 5)^4]
@@ -62,10 +64,13 @@ def E : SL(2, ℂ) :=
 /-- 二項二十面体群を生成行列から定める。 -/
 def BI120_subgroup : Subgroup SL(2, ℂ) := Subgroup.closure {j, D, E}
 
+-- 二項二十面体群 BI120_subgroup の元全体を集合として表す。
 def BI120 : Set SL(2, ℂ) := BI120_subgroup
 
+-- 剰余類の分解に用いる二項二面体群 BD20 を H と略記する。
 abbrev H := BD4n_subgroup 5
 
+-- D が二項二面体群の対角生成元 A 5 の符号を反転した行列であることを示す。
 lemma D_eq : D = -A 5 := by
   have hz : ε 5 ^ 3 = -ε 10 := by
     unfold ε
@@ -84,15 +89,18 @@ lemma D_eq : D = -A 5 := by
   ext a b
   fin_cases a <;> fin_cases b <;> simp [D, A, M, hz, hi]
 
+-- D の 5 乗が単位行列になることを示す。
 lemma D_five : D ^ 5 = 1 := by
   rw [D_eq, Odd.neg_pow (by decide : Odd 5), ← h₂ 5 (by decide), j_sq, neg_neg]
 
+-- j と E の積の順序を入れ替えると符号が反転することを示す。
 lemma jE : j * E = -(E * j) := by
   apply Subtype.ext
   simp only [SpecialLinearGroup.coe_neg, SpecialLinearGroup.coe_mul]
   ext a b
   fin_cases a <;> fin_cases b <;> simp [E, j] <;> ring
 
+-- E の逆行列が −E であることから、E の 2 乗が負の単位行列になることを示す。
 lemma E_sq : E * E = -1 := by
   have h : E⁻¹ = -E := by
     apply Subtype.ext
@@ -132,11 +140,14 @@ lemma E_outside : E ∉ H := by
     simp only [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_pow] at he
     simp [E, A, M, j, diagonal_pow, neg_add_eq_sub, sub_ne_zero.mpr hne] at he
 
+-- z に ε 5 を代入すると √5 倍した E が得られる多項式行列 N を定める。
 def N (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![-z + z^4, z^2 - z^3; z^2 - z^3, z - z^4]
 
+-- 積 N D^k N の計算に現れる係数を多項式 delta として定める。
 def delta (z : ℂ) := z - z^2 - z^3 + z^4
 
+-- 1 の原始 5 乗根の 0 乗から 4 乗までの和が 0 になることを示す。
 lemma root_sum : 1 + ε 5 + ε 5 ^ 2 + ε 5 ^ 3 + ε 5 ^ 4 = 0 := by
   have hp : IsPrimitiveRoot (ε 5) 5 := Complex.isPrimitiveRoot_exp 5 (by decide)
   apply mul_left_cancel₀ (sub_ne_zero.mpr (hp.ne_one (by decide)))
@@ -145,10 +156,12 @@ lemma root_sum : 1 + ε 5 + ε 5 ^ 2 + ε 5 ^ 3 + ε 5 ^ 4 = 0 := by
     _ = ε 5 ^ 5 - 1 := by ring
     _ = 0 := by rw [hp.pow_eq_one, sub_self]
 
+-- 5 乗根の和の関係式から、delta (ε 5) の 2 乗が 5 になることを示す。
 lemma delta_sq : delta (ε 5) ^ 2 = 5 := by
   unfold delta
   linear_combination (ε 5 ^ 4 - 3 * ε 5 ^ 3 + ε 5 ^ 2 + 5 * ε 5 - 5) * root_sum
 
+-- D の n 乗の対角成分を、指数 3n と 2n を 5 で割った余りを使って表す。
 lemma D_entries (n : ℕ) :
     (D ^ n).val = !![ε 5 ^ (3*n%5), 0; 0, ε 5 ^ (2*n%5)] := by
   have hp : (ε 5) ^ 5 = 1 := (Complex.isPrimitiveRoot_exp 5 (by decide)).pow_eq_one
@@ -160,12 +173,15 @@ lemma D_entries (n : ℕ) :
   ext a b
   fin_cases a <;> fin_cases b <;> simp
 
+-- 二項二面体群 H が生成元 j を含むことを示す。
 lemma j_mem : j ∈ H := Subgroup.subset_closure (by simp)
+-- j² = −1 を用いて、H が各元の符号を反転しても閉じていることを示す。
 lemma neg_mem {x : SL(2, ℂ)} (h : x ∈ H) : -x ∈ H := by
   have hn := H.mul_mem j_mem j_mem
   rw [j_sq] at hn
   simpa using H.mul_mem hn h
 
+-- D = −A 5 と H の符号反転に関する閉性から、D が H に属することを示す。
 lemma D_mem : D ∈ H := by
   rw [D_eq]
   exact neg_mem (Subgroup.subset_closure (by simp))
@@ -208,13 +224,16 @@ lemma E_transition (k : Fin 5) (hk : k ≠ 0) :
       Matrix.smul_mul, Matrix.mul_smul, he, h]
     simp only [neg_smul, smul_neg, mul_neg, smul_smul, mul_assoc, inv_mul_cancel₀ hn, mul_one]
 
+-- 左剰余類 D^k E H の元を表すため、k と x に対して積 D^k E x を定める。
 def rep (k : Fin 5) (x : SL(2, ℂ)) := D ^ k.val * E * x
 
+-- E が H に属さないことから、各左剰余類 D^k E H が H と交わらないことを示す。
 lemma rep_outside (k : Fin 5) {x : SL(2, ℂ)} (hx : x ∈ H) : rep k x ∉ H := by
   intro h
   have he := H.mul_mem (H.inv_mem (H.pow_mem D_mem k.val)) (H.mul_mem h (H.inv_mem hx))
   exact E_outside (by simpa only [rep, mul_inv_cancel_right, inv_mul_cancel_left] using he)
 
+-- 指数 k と H の元 x の組を D^k E x に送り、五つの左剰余類の元を列挙する。
 def orbitMap (p : Fin 5 × ↥H) := rep p.1 p.2.val
 
 -- 異なる剰余類が交われば、0 < m < 5 に対して E D^m E が H に入る。
@@ -244,6 +263,7 @@ lemma orbit_injective : Function.Injective orbitMap := by
   rw [← mul_assoc, ← he']
   exact H.mul_mem (neg_mem H.one_mem) x.property
 
+-- j D^n を D^(5−n) j に書き直し、j の左乗法による剰余類の移り先を求める。
 lemma jD (n : ℕ) (hn : n < 5) : j * D ^ n = D ^ (5 - n) * j := by
   have h : SemiconjBy j D D⁻¹ := by
     change j * D = D⁻¹ * j
@@ -255,6 +275,7 @@ lemma jD (n : ℕ) (hn : n < 5) : j * D ^ n = D ^ (5 - n) * j := by
     rw [inv_pow, inv_eq_iff_mul_eq_one, ← pow_add, Nat.add_sub_of_le hn.le, D_five]
   rw [(h.pow_right n).eq, hi]
 
+-- H の生成元 A 5 と j が二項二十面体群に属することから、H がその部分群であることを示す。
 lemma H_le : H ≤ BI120_subgroup := by
   have hj : j ∈ BI120_subgroup := Subgroup.subset_closure (by simp)
   have hd : D ∈ BI120_subgroup := Subgroup.subset_closure (by simp)
@@ -268,16 +289,20 @@ lemma H_le : H ≤ BI120_subgroup := by
     simpa only [neg_one_mul, D_eq, neg_neg, SetLike.mem_coe] using h
   · exact hj
 
+-- 二項二面体群の位数公式に n = 5 を代入し、H の位数が 20 であることを示す。
 lemma H_card : Nat.card ↥H = 20 := binary_dihedral_order 5 (by decide)
 
+-- H と五つの左剰余類 D^k E H の和集合を forms と定める。
 def forms : Set SL(2, ℂ) := (H : Set SL(2, ℂ)) ∪ Set.range orbitMap
 
+-- D⁵ = 1 を用いて、任意の自然数 n と x ∈ H に対し D^n E x が forms に属することを示す。
 lemma form_mem (n : ℕ) {x : SL(2, ℂ)} (hx : x ∈ H) :
     D ^ n * E * x ∈ forms := by
   exact Or.inr ⟨(⟨n % 5, by omega⟩, ⟨x, hx⟩), by
     change D ^ (n % 5) * E * x = _
     rw [← pow_eq_pow_mod _ D_five]⟩
 
+-- 各生成元 j, D, E を左から掛けても forms の元が再び forms に属することを示す。
 lemma forms_stable (g : SL(2, ℂ)) (hg : g ∈ ({j, D, E} : Set SL(2, ℂ))) :
     Set.MapsTo (g * ·) forms forms := by
   intro x hx

@@ -50,6 +50,7 @@ lemma h₄ (hn : n ≠ 0) : j⁻¹ = (A n ^ n)⁻¹ * j := by
   nth_rw 2 [h]
   rw [← mul_assoc, inv_mul_cancel, one_mul]
 
+
 /-- 対角生成元と四元数の単位 j から定める二項二面体群。 -/
 def BD4n_subgroup : Subgroup SL(2, ℂ) := Subgroup.closure {A n, j}
 
@@ -91,6 +92,7 @@ def binary_dihedral_subgroup : Subgroup SL(2, ℂ) where
       rw [hMB, _root_.mul_inv_rev, ← zpow_neg, h₃, h₄ n hn, ← mul_assoc, mul_left_inj]
       rw [zpow_sub, zpow_natCast]
 
+
 /-- 各元は `A n` の整数べきか、そのべきに右から `j` を掛けたものになる。 -/
 theorem binary_dihedral_mem (hn : 0 < n) :
     BD4n n = {g | ∃ k : ℤ, g = A n ^ k ∨ g = A n ^ k * j} := by
@@ -110,7 +112,7 @@ theorem binary_dihedral_mem (hn : 0 < n) :
     · exact H.mul_mem (H.zpow_mem hA k) hj
 
 /-- 対角行列の整数べきから、反対角行列 `j` は得られない。 -/
-private lemma j_not_mem_rotations (hn : 0 < n) : j ∉ Subgroup.zpowers (A n) := by
+lemma j_not_mem_rotations (hn : 0 < n) : j ∉ Subgroup.zpowers (A n) := by
   have horder : orderOf (A n) = 2 * n := orderOf_M (2 * n) (by omega)
   have hfinite : IsOfFinOrder (A n) := orderOf_pos_iff.mp (by rw [horder]; omega)
   intro hj

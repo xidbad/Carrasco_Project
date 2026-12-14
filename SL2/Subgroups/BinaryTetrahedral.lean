@@ -6,11 +6,13 @@ open MatrixGroups Matrix Complex SpecialLinearGroup
 
 noncomputable section
 
+-- 四元数の i に対応する対角行列を二項四面体群の生成元として定める。
 def i : SL(2, ℂ) := ⟨!![I, 0; 0, -I], by simp⟩  -- 四元数のi
 
 /-- 二項四面体群を生成行列から定める。 -/
 def BT24_subgroup : Subgroup SL(2, ℂ) := Subgroup.closure {i, j, B}
 
+-- 二項四面体群 BT24_subgroup の元全体を集合として表す。
 def BT24 : Set SL(2, ℂ) := BT24_subgroup
 
 /-- 有限集合上の左乗法は単射なので、逆元による左乗法でも閉じる。 -/
@@ -25,8 +27,10 @@ lemma closure_subset_of_stable {G : Type*} [Group G] {s t : Set G}
   obtain ⟨z, hz, rfl⟩ := bij.surjOn hy
   simpa using hz
 
+-- 四元数群の元に対応する行列 ±1, ±i, ±j, ±(ij) を列挙する。
 def Q8 : Set SL(2, ℂ) := {1, -1, i, -i, j, -j, i * j, -(i * j)}
 
+-- 列挙した行列が互いに異なり、Q8 の元がちょうど 8 個あることを示す。
 lemma Q8_card : Q8.ncard = 8 := by
   unfold Q8
   repeat' rw [Set.ncard_insert_of_notMem]
@@ -35,47 +39,56 @@ lemma Q8_card : Q8.ncard = 8 := by
   all_goals norm_num [Fin.forall_fin_two, i, j,
     Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Complex.ext_iff]
 
+-- 行列の成分を比較し、B が Q8 のどの元とも一致しないことを示す。
 lemma B_outside : B ∉ Q8 := by
   simp only [Q8, Set.mem_insert_iff, Set.mem_singleton_iff, SpecialLinearGroup.ext_iff,
     SpecialLinearGroup.coe_neg, SpecialLinearGroup.coe_mul]
   norm_num [Fin.forall_fin_two, B, i, j,
     Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply, Complex.ext_iff, div_eq_mul_inv]
 
+-- 生成行列 i の 2 乗が負の単位行列になることを示す。
 lemma i_sq : i * i = -1 := by
   apply Subtype.ext
   simp only [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_neg]
   ext a b; fin_cases a <;> fin_cases b <;> simp [i, Matrix.mul_apply, Fin.sum_univ_two]
 
+-- 生成行列 j の 2 乗が負の単位行列になることを示す。
 lemma j_sq : j * j = -1 := by
   apply Subtype.ext
   simp only [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_neg]
   ext a b; fin_cases a <;> fin_cases b <;> simp [j, Matrix.mul_apply, Fin.sum_univ_two]
 
+-- i と j の積の順序を入れ替えると符号が反転することを示す。
 lemma ji : j * i = -(i * j) := by
   apply Subtype.ext
   simp only [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_neg]
   ext a b; fin_cases a <;> fin_cases b <;> simp [i, j, Matrix.mul_apply, Fin.sum_univ_two]
 
+-- B による共役で i が j に移ることを B i = j B の形で示す。
 lemma B_i : B * i = j * B := by
   apply Subtype.ext
   simp only [SpecialLinearGroup.coe_mul]
   ext a b; fin_cases a <;> fin_cases b <;>
     norm_num [i, j, B, Matrix.mul_apply, Fin.sum_univ_two, Complex.ext_iff, div_eq_mul_inv]
 
+-- B による共役で j が i j に移ることを B j = (i j) B の形で示す。
 lemma B_j : B * j = (i * j) * B := by
   apply Subtype.ext
   simp only [SpecialLinearGroup.coe_mul]
   ext a b; fin_cases a <;> fin_cases b <;>
     norm_num [i, j, B, Matrix.mul_apply, Fin.sum_univ_two, Complex.ext_iff, div_eq_mul_inv]
 
+-- B の 3 乗が負の単位行列になることを示す。
 lemma B_cube : B * B * B = -1 := by
   apply Subtype.ext
   simp only [SpecialLinearGroup.coe_mul, SpecialLinearGroup.coe_neg]
   ext a b; fin_cases a <;> fin_cases b <;>
     norm_num [B, Matrix.mul_apply, Fin.sum_univ_two, Complex.ext_iff, div_eq_mul_inv]
 
+-- i と j が生成する SL(2, ℂ) の部分群を Q と定める。
 def Q : Subgroup SL(2, ℂ) := Subgroup.closure {i, j}
 
+-- i と j から生成される元が、Q8 に列挙した 8 個の行列と一致することを示す。
 lemma Q_eq : (Q : Set SL(2, ℂ)) = Q8 := by
   apply Set.Subset.antisymm
   · apply closure_subset_of_stable (Set.finite_of_ncard_pos (by rw [Q8_card]; decide))
@@ -97,6 +110,7 @@ lemma Q_eq : (Q : Set SL(2, ℂ)) = Q8 := by
     rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
     exacts [Q.one_mem, hn, hi, neg hi, hj, neg hj, Q.mul_mem hi hj, neg (Q.mul_mem hi hj)]
 
+-- 任意の x ∈ Q に対し、B x を y B（y ∈ Q）の形に書き直せることを示す。
 lemma B_normalizes {x : SL(2, ℂ)} (hx : x ∈ Q) : ∃ y ∈ Q, B * x = y * B := by
   have hk : B * (i * j) = i * B := by
     rw [← mul_assoc, B_i, mul_assoc, B_j, ← mul_assoc, ← mul_assoc j i, ji,
@@ -107,6 +121,7 @@ lemma B_normalizes {x : SL(2, ℂ)} (hx : x ∈ Q) : ∃ y ∈ Q, B * x = y * B 
   rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp [← SetLike.mem_coe, Q_eq, Q8, B_i, B_j, hk, neg_mul]
 
+-- B の 3 乗が Q に属することを示し、剰余類を数える際に B の指数を 3 で還元できるようにする。
 lemma B_cube_mem : B * B * B ∈ Q := by
   rw [B_cube, ← SetLike.mem_coe, Q_eq]
   simp [Q8]
