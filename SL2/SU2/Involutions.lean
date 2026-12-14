@@ -85,52 +85,54 @@ def Subgroup.Gbar : Subgroup (SO 3) :=
 
 theorem consequently [Finite G] :
     (minusI ∈ G → Nat.card G = 2 * Nat.card G.Gbar) ∧
-    (minusI ∉ G → Nat.card G = Nat.card G.Gbar ∧ Odd (Nat.card G) ∧ IsCyclic G) := by
+    (minusI ∉ G → Nat.card G = Nat.card G.Gbar ∧
+    Odd (Nat.card G) ∧ IsCyclic G) := by
   -- 定理15の被覆を G → G̅ に制限すると、核は G ∩ {±I₂} となる。
-  let π := su2ToSO3.subgroupMap G
-  have hker : π.ker = plusminusI.subgroupOf G := by
-    rw [Subgroup.ker_subgroupMap, su2ToSO3_ker]
-  have hsurj : Function.Surjective π := su2ToSO3.subgroupMap_surjective G
+  let π := su2ToSO3.subgroupMap G  -- π : G → G̅
+  have hker : π.ker = plusminusI.subgroupOf G := by  -- ker π = G ∩ {±I₂}
+    rw [Subgroup.ker_subgroupMap, su2ToSO3_ker]  -- 一般に, 群準同型 f : A → B の部分群 H ≤ A に対して f.subgroupMap H の核は H ∩ ker f である。
+  have hsurj : Function.Surjective π := su2ToSO3.subgroupMap_surjective G  -- π は全射
   constructor
   · intro h
     -- −I₂ ∈ G なら核は {±I₂} 全体。第一同型定理より |G| = 2|G̅|。
-    have hle : plusminusI ≤ G := by simpa [plusminusI] using h
-    have hne : minusI ≠ 1 := by
+    have hle : plusminusI ≤ G := by simpa [plusminusI] using h  -- {±I₂} ≤ G
+    have hne : minusI ≠ 1 := by  -- -I₂ ≠ I₂
       intro heq
       have h00 := congrArg (fun A : SU 2 => A.val 0 0) heq
       change (-1 : Matrix (Fin 2) (Fin 2) ℂ) 0 0 = (1 : Matrix (Fin 2) (Fin 2) ℂ) 0 0 at h00
       norm_num at h00
-    have hord : orderOf minusI = 2 :=
+    have hord : orderOf minusI = 2 :=  -- -I₂ の位数は 2
       orderOf_eq_prime (by rw [pow_two, minusI_mul_minusI]) hne
-    have hk : Nat.card π.ker = 2 := by
+    have hk : Nat.card π.ker = 2 := by  -- |ker π| = |G ∩ {±I₂}| = |±I₂| = 2
       rw [hker, Nat.card_congr (Subgroup.subgroupOfEquivOfLe hle).toEquiv,
         plusminusI, ← Subgroup.zpowers_eq_closure, Nat.card_zpowers, hord]
-    have e := QuotientGroup.quotientKerEquivOfSurjective π hsurj
+    have e := QuotientGroup.quotientKerEquivOfSurjective π hsurj  -- 第一同型定理より G / ker π ≃ G̅
     rw [Subgroup.card_eq_card_quotient_mul_card_subgroup π.ker, Nat.card_congr e.toEquiv,
-      hk, Nat.mul_comm]
+      hk, Nat.mul_comm]  -- |G| = |ker π| * |G / ker π| = 2 * |G̅|
     rfl
   · intro h
     -- −I₂ ∉ G なら核は自明なので、G と G̅ は同型。
-    have hinj : Function.Injective π := by
-      rw [← MonoidHom.ker_eq_bot_iff, hker]
+    have hinj : Function.Injective π := by  -- π が単射, 核が自明
+      rw [← MonoidHom.ker_eq_bot_iff, hker]  -- ker π = G ∩ {±I₂} = {1} = ⊥ なので単射
       apply eq_bot_iff.mpr
       intro A hA
       rcases (mem_plusminusI A.val).mp hA with h1 | hneg
       · exact Subgroup.mem_bot.mpr (Subtype.ext h1)
       · exact (h (hneg ▸ A.property)).elim
-    let e : G ≃* G.Gbar := MulEquiv.ofBijective π ⟨hinj, hsurj⟩
+    let e : G ≃* G.Gbar := MulEquiv.ofBijective π ⟨hinj, hsurj⟩  -- G ≃ G̅, π : bijective
     -- 偶数位数なら Cauchy の定理で位数2の元を得るが、命題16に矛盾する。
-    have hodd : Odd (Nat.card G) := by
+    have hodd : Odd (Nat.card G) := by  -- 奇数位数であること
       rw [← Nat.not_even_iff_odd, even_iff_two_dvd]
       intro hdvd
-      obtain ⟨A, hA⟩ := exists_prime_orderOf_dvd_card' 2 hdvd
+      obtain ⟨A, hA⟩ := exists_prime_orderOf_dvd_card' 2 hdvd  -- コーシーの定理より、位数2の元 A ∈ G が存在する。
       have horder : orderOf A.val = 2 :=
-        (orderOf_injective G.subtype G.subtype_injective A).trans hA
-      have heq : A.val = minusI := Subtype.ext (prop16 A.val horder)
+        (orderOf_injective G.subtype G.subtype_injective A).trans hA  -- G.subtype_injective は G ≤ SU(2) なので、G の元の位数は SU(2) の元の位数と一致する。
+      have heq : A.val = minusI := Subtype.ext (prop16 A.val horder)  -- prop16 より、A.val = -I₂
       exact h (heq ▸ A.property)
     refine ⟨Nat.card_congr e.toEquiv, hodd, ?_⟩
     -- SO(3) の有限部分群の分類後に示す。
     show IsCyclic G
     · sorry
+
 
 end

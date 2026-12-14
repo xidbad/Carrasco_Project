@@ -57,7 +57,7 @@ lemma eq_neg_one_of_toQuat_eq_neg_one {A : Matrix (Fin 2) (Fin 2) ℂ}
   exact congrArg Subtype.val (SU2_equiv_U.injective hq)
 
 /-- 定理15の被覆写像。単位四元数による純虚四元数の共役作用で与えられる。 -/
-def su2ToSO3 : SU 2 →* SO 3 := hMat.comp fSU
+def su2ToSO3 : SU 2 →* SO 3 := hMat.comp fSU  -- hMat は U →* SO(3) の準同型, fSU は SU(2) →* U の準同型なので合成は準同型
 
 theorem su2ToSO3_surjective : Function.Surjective su2ToSO3 :=
   hMat_surjective.comp fSU_surjective
