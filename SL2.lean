@@ -1,19 +1,19 @@
 -- §2.1 ユニタリ化、四元数、SU(2) から SO(3) への二重被覆
-import SL2.Section21.Unitarization
-import SL2.Section21.Involutions
+import SL2.«Section2.1».Unitarization
+import SL2.«Section2.1».Involutions
 
 -- §2.2 座標変換、軌道、部分群の持ち上げ
-import SL2.Section22.Construction
+import SL2.«Section2.2».Construction
 
 -- §§2.3–2.7 有限部分群の5系列
-import SL2.Section23.Cyclic
-import SL2.Section24.BinaryDihedral
-import SL2.Section25.BinaryTetrahedral
-import SL2.Section26.BinaryOctahedral
-import SL2.Section27.BinaryIcosahedral
+import SL2.«Section2.3».Cyclic
+import SL2.«Section2.4».BinaryDihedral
+import SL2.«Section2.5».BinaryTetrahedral
+import SL2.«Section2.6».BinaryOctahedral
+import SL2.«Section2.7».BinaryIcosahedral
 
 -- §2.8 Jordan の分類
-import SL2.Section28.Jordan
+import SL2.«Section2.8».Jordan
 
 /-! # Carrasco 第2章　SL(2, ℂ) の有限部分群
 

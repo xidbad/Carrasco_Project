@@ -1,5 +1,5 @@
 import Mathlib.GroupTheory.IsPerfect
-import SL3.Section33.MonomialDerived
+import SL3.«Section3.3».MonomialDerived
 
 /-! §§3.4–3.6. 帰納法を経ても残る原始群には、真の既約正規部分群がない。
 このとき交換子部分群が全体になる。 -/

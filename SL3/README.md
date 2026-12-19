@@ -2,24 +2,24 @@
 
 [原典](../text/Carrasco_Project.pdf) の印刷ページ29–53に対応する。入口は [SL3.lean](../SL3.lean)。プロジェクト直下の `lake build SL3` で検査できる。
 
-**全有限部分群についての分類は条件付き。** [Section37.lean](Section37/Section37.lean) の `sl3Section37` は原典の5項を並べ、第4項の条件を補ったもの。第1–3項は追加仮定なしで証明した。第4–5項と [Classification.lean](Section37/Classification.lean) の `sl3Classification_of_primitiveCases` には未証明の入力 `SL3PrimitiveCases` が必要になる。
+**全有限部分群についての分類は条件付き。** [Section37.lean](Section3.7/Section37.lean) の `sl3Section37` は原典の5項を並べ、第4項の条件を補ったもの。第1–3項は追加仮定なしで証明した。第4–5項と [Classification.lean](Section3.7/Classification.lean) の `sl3Classification_of_primitiveCases` には未証明の入力 `SL3PrimitiveCases` が必要になる。
 
 ## フォルダ案内
 
-PDFの節番号から探せるように、§3.1 を `Section31`、§3.2 を `Section32` と表す。基本定義は [Basic.lean](Basic.lean) に置いた。分類結果から読む場合は [Section37.lean](Section37/Section37.lean) を開く。
+PDFの節番号から探せるように、§3.1 を `Section3.1`、§3.2 を `Section3.2` と表す。基本定義は [Basic.lean](Basic.lean) に置いた。分類結果から読む場合は [Section37.lean](Section3.7/Section37.lean) を開く。
 
 | フォルダ | 内容 | 最初に開くファイル |
 |---|---|---|
 | [Common](Common/) | 基底変換、冪根、中心、正規部分群、剰余類の共通補題 | [Extensions.lean](Common/Extensions.lean) |
-| [Section31](Section31/) | §3.1 可約群とブロック分解 (A), (B) | [Intransitive.lean](Section31/Intransitive.lean) |
-| [Section32](Section32/) | §3.2 非原始な既約群 (C), (D) | [Imprimitive.lean](Section32/Imprimitive.lean) |
-| [Section33](Section33/) | §3.3 不変三角形とヘッセ群 (E)–(G) | [FourTriangles.lean](Section33/FourTriangles.lean) |
-| [Section34](Section34/) | §3.4 原始単純群 (H), (I) | [Simple.lean](Section34/Simple.lean) |
-| [Section35](Section35/) | §3.5 中心拡大と商群 (J)–(L) | [Central.lean](Section35/Central.lean) |
-| [Section36](Section36/) | §3.6 原始正規部分群と正規化群 | [NormalExtension.lean](Section36/NormalExtension.lean) |
-| [Section37](Section37/) | §3.7 分類定理、仮定、反例 | [Classification.lean](Section37/Classification.lean) |
+| [Section3.1](Section3.1/) | §3.1 可約群とブロック分解 (A), (B) | [Intransitive.lean](Section3.1/Intransitive.lean) |
+| [Section3.2](Section3.2/) | §3.2 非原始な既約群 (C), (D) | [Imprimitive.lean](Section3.2/Imprimitive.lean) |
+| [Section3.3](Section3.3/) | §3.3 不変三角形とヘッセ群 (E)–(G) | [FourTriangles.lean](Section3.3/FourTriangles.lean) |
+| [Section3.4](Section3.4/) | §3.4 原始単純群 (H), (I) | [Simple.lean](Section3.4/Simple.lean) |
+| [Section3.5](Section3.5/) | §3.5 中心拡大と商群 (J)–(L) | [Central.lean](Section3.5/Central.lean) |
+| [Section3.6](Section3.6/) | §3.6 原始正規部分群と正規化群 | [NormalExtension.lean](Section3.6/NormalExtension.lean) |
+| [Section3.7](Section3.7/) | §3.7 分類定理、仮定、反例 | [Classification.lean](Section3.7/Classification.lean) |
 
-Lean で章全体を読み込むには `import SL3` を使う。個別のファイルは `import SL3.Section33.Triangles` のようにフォルダ名を含めて指定する。
+Lean で章全体を読み込むには `import SL3` を使う。個別のファイルは `import SL3.«Section3.3».Triangles` のようにフォルダ名を含めて指定する。
 
 ## 証明済みの範囲
 
@@ -42,11 +42,11 @@ Lean で章全体を読み込むには `import SL3` を使う。個別のファ�
 
 ## 未証明の入力
 
-[Classification.lean](Section37/Classification.lean) では以下の6項目を命題の引数として明記した。これらを与える定理はまだない。`#print axioms` は証明中の公理を表示するが、定理の引数を証明済みにするものではない。
+[Classification.lean](Section3.7/Classification.lean) では以下の6項目を命題の引数として明記した。これらを与える定理はまだない。`#print axioms` は証明中の公理を表示するが、定理の引数を証明済みにするものではない。
 
 | フィールド | 原典と残る内容 |
 |---|---|
-| `simpleBounds` | pp.45–48 の素因数と元の位数への制約。[SimpleRestrictions.lean](Section34/SimpleRestrictions.lean) の `SL3SimpleBounds` に定理35、系37、定理38、系40、定理41の必要箇所と16が群の位数を割らない条件を分離 |
+| `simpleBounds` | pp.45–48 の素因数と元の位数への制約。[SimpleRestrictions.lean](Section3.4/SimpleRestrictions.lean) の `SL3SimpleBounds` に定理35、系37、定理38、系40、定理41の必要箇所と16が群の位数を割らない条件を分離 |
 | `simple60` | 位数60の原始単純群の行列表示を (H) に共役で同定 |
 | `simple168` | 位数168の原始単純群の行列表示を (I) に共役で同定 |
 | `centralBounds` | p.50 の単純商の位数が216、360、504のいずれかを割るという制約 |
@@ -57,17 +57,17 @@ Lean で章全体を読み込むには `import SL3` を使う。個別のファ�
 
 ## ファイルの読み順
 
-各ファイルの import は mathlib、共通モジュール、節番号の昇順に並べる。各節からは、共通モジュールを経由する場合も含め、同じ節かそれ以前の節だけを読み込む。
+フォルダ名に含まれるピリオドを区切りと区別するため、Lean の import では節名を `« »` で囲む。各ファイルの import は mathlib、共通モジュール、節番号の昇順に並べる。各節からは、共通モジュールを経由する場合も含め、同じ節かそれ以前の節だけを読み込む。
 
 - [BasisChange.lean](Common/BasisChange.lean) は §§3.1–3.2 の基底変換、[RootsOfUnity.lean](Common/RootsOfUnity.lean) は生成行列に使う冪根、[Center.lean](Common/Center.lean) は例45と中心の位数、[Diagonal.lean](Common/Diagonal.lean) は対角行列の中心化群を扱う。
-- [Basic.lean](Basic.lean) は定義17–26、[Reducible.lean](Section31/Reducible.lean) は平均内積と不変補空間、[Intransitive.lean](Section31/Intransitive.lean) と [BlockFamilies.lean](Section31/BlockFamilies.lean) は (A), (B) のブロック行列、[Imprimitive.lean](Section32/Imprimitive.lean) と [Coordinates.lean](Section32/Coordinates.lean) は定理27の置換作用と (C), (D) の標準形を扱う。
-- [Triangles.lean](Section33/Triangles.lean) は注意30の因数分解と V, U, P の作用を検証する。[Hessian.lean](Section33/Hessian.lean)、[HessianRelations.lean](Section33/HessianRelations.lean)、[HessianOrders.lean](Section33/HessianOrders.lean) は C′ から (G) までの生成元、関係式、指数を与える。
-- [NormalWeights.lean](Common/NormalWeights.lean)、[NormalReduction.lean](Common/NormalReduction.lean) は補題31と可約正規部分群の扱い。[MonomialDerived.lean](Section33/MonomialDerived.lean) と [FourTriangles.lean](Section33/FourTriangles.lean) は注意30で省略された対角部分の限定を交換子と固有空間で補う。[HessianLines.lean](Section33/HessianLines.lean) で C′ の直線系と共役による移し替えを扱い、[HessianNormalizer.lean](Section33/HessianNormalizer.lean) で C′ の正規化群を (G) と同定する。[HessianChain.lean](Section33/HessianChain.lean)、[TriangleFixed.lean](Section33/TriangleFixed.lean)、[TriangleLift.lean](Section33/TriangleLift.lean) が三角形を固定する場合を除き、V と Q を復元する。
-- [Simple.lean](Section34/Simple.lean)、[SimpleRelations.lean](Section34/SimpleRelations.lean)、[SimpleOrders.lean](Section34/SimpleOrders.lean) は (H), (I) の行列と剰余類。[Permutations.lean](Section34/Permutations.lean) は行列と置換の生成元を対にした部分群の両射影から同型を構成する。[Simplicity.lean](Section34/Simplicity.lean) は (I) の商で関係式を調べる。
-- [Central.lean](Section35/Central.lean)、[CentralOrders.lean](Section35/CentralOrders.lean)、[ValentinerRelations.lean](Section35/ValentinerRelations.lean)、[Valentiner.lean](Section35/Valentiner.lean) は (J)–(L) の生成元と位数。[ProjectiveModels.lean](Section35/ProjectiveModels.lean) が各商の同型と単純性（K の場合は `sl3KQuotient_simple`）を示し、特に (L) では6個の剰余類への作用の核を求める。
-- [Multipliers.lean](Section34/Multipliers.lean) は同時対角化と重複する対角成分。[ElementaryTwo.lean](Section35/ElementaryTwo.lean) は商での基本アーベル2群の排除。[PerfectReduction.lean](Common/PerfectReduction.lean) は完全群への帰着。[CentralIndex.lean](Section35/CentralIndex.lean) は転送準同型で完全群の商の位数が9の倍数になることを補う。[SmallSimple.lean](Section34/SmallSimple.lean) は上記の位数制約を仮定し、Sylow 部分群の個数と剰余類作用から p.48 の60と168へ絞る。[SimpleQuotient.lean](Section35/SimpleQuotient.lean) は p.50 の単純商への帰着と、位数の候補を360と504に絞る計算を扱う。
-- [HessianNormal.lean](Section36/HessianNormal.lean)、[SylowAction.lean](Section36/SylowAction.lean)、[SimpleNormalizers.lean](Section36/SimpleNormalizers.lean)、[CentralNormalizers.lean](Section36/CentralNormalizers.lean)、[ValentinerCosets.lean](Section36/ValentinerCosets.lean)、[ValentinerNormalizer.lean](Section36/ValentinerNormalizer.lean)、[NormalExtension.lean](Section36/NormalExtension.lean) は §3.6 の各正規部分群からの拡大を扱う。可解な原始群を §3.3 に帰着する `sl3PrimitiveSolvable` は [HessianNormal.lean](Section36/HessianNormal.lean) に置く。
-- [Review.lean](Section37/Review.lean) と [PrimitiveModels.lean](Section37/PrimitiveModels.lean) は例外群の位数、原始性、p.53 の反例をまとめる。
+- [Basic.lean](Basic.lean) は定義17–26、[Reducible.lean](Section3.1/Reducible.lean) は平均内積と不変補空間、[Intransitive.lean](Section3.1/Intransitive.lean) と [BlockFamilies.lean](Section3.1/BlockFamilies.lean) は (A), (B) のブロック行列、[Imprimitive.lean](Section3.2/Imprimitive.lean) と [Coordinates.lean](Section3.2/Coordinates.lean) は定理27の置換作用と (C), (D) の標準形を扱う。
+- [Triangles.lean](Section3.3/Triangles.lean) は注意30の因数分解と V, U, P の作用を検証する。[Hessian.lean](Section3.3/Hessian.lean)、[HessianRelations.lean](Section3.3/HessianRelations.lean)、[HessianOrders.lean](Section3.3/HessianOrders.lean) は C′ から (G) までの生成元、関係式、指数を与える。
+- [NormalWeights.lean](Common/NormalWeights.lean)、[NormalReduction.lean](Common/NormalReduction.lean) は補題31と可約正規部分群の扱い。[MonomialDerived.lean](Section3.3/MonomialDerived.lean) と [FourTriangles.lean](Section3.3/FourTriangles.lean) は注意30で省略された対角部分の限定を交換子と固有空間で補う。[HessianLines.lean](Section3.3/HessianLines.lean) で C′ の直線系と共役による移し替えを扱い、[HessianNormalizer.lean](Section3.3/HessianNormalizer.lean) で C′ の正規化群を (G) と同定する。[HessianChain.lean](Section3.3/HessianChain.lean)、[TriangleFixed.lean](Section3.3/TriangleFixed.lean)、[TriangleLift.lean](Section3.3/TriangleLift.lean) が三角形を固定する場合を除き、V と Q を復元する。
+- [Simple.lean](Section3.4/Simple.lean)、[SimpleRelations.lean](Section3.4/SimpleRelations.lean)、[SimpleOrders.lean](Section3.4/SimpleOrders.lean) は (H), (I) の行列と剰余類。[Permutations.lean](Section3.4/Permutations.lean) は行列と置換の生成元を対にした部分群の両射影から同型を構成する。[Simplicity.lean](Section3.4/Simplicity.lean) は (I) の商で関係式を調べる。
+- [Central.lean](Section3.5/Central.lean)、[CentralOrders.lean](Section3.5/CentralOrders.lean)、[ValentinerRelations.lean](Section3.5/ValentinerRelations.lean)、[Valentiner.lean](Section3.5/Valentiner.lean) は (J)–(L) の生成元と位数。[ProjectiveModels.lean](Section3.5/ProjectiveModels.lean) が各商の同型と単純性（K の場合は `sl3KQuotient_simple`）を示し、特に (L) では6個の剰余類への作用の核を求める。
+- [Multipliers.lean](Section3.4/Multipliers.lean) は同時対角化と重複する対角成分。[ElementaryTwo.lean](Section3.5/ElementaryTwo.lean) は商での基本アーベル2群の排除。[PerfectReduction.lean](Common/PerfectReduction.lean) は完全群への帰着。[CentralIndex.lean](Section3.5/CentralIndex.lean) は転送準同型で完全群の商の位数が9の倍数になることを補う。[SmallSimple.lean](Section3.4/SmallSimple.lean) は上記の位数制約を仮定し、Sylow 部分群の個数と剰余類作用から p.48 の60と168へ絞る。[SimpleQuotient.lean](Section3.5/SimpleQuotient.lean) は p.50 の単純商への帰着と、位数の候補を360と504に絞る計算を扱う。
+- [HessianNormal.lean](Section3.6/HessianNormal.lean)、[SylowAction.lean](Section3.6/SylowAction.lean)、[SimpleNormalizers.lean](Section3.6/SimpleNormalizers.lean)、[CentralNormalizers.lean](Section3.6/CentralNormalizers.lean)、[ValentinerCosets.lean](Section3.6/ValentinerCosets.lean)、[ValentinerNormalizer.lean](Section3.6/ValentinerNormalizer.lean)、[NormalExtension.lean](Section3.6/NormalExtension.lean) は §3.6 の各正規部分群からの拡大を扱う。可解な原始群を §3.3 に帰着する `sl3PrimitiveSolvable` は [HessianNormal.lean](Section3.6/HessianNormal.lean) に置く。
+- [Review.lean](Section3.7/Review.lean) と [PrimitiveModels.lean](Section3.7/PrimitiveModels.lean) は例外群の位数、原始性、p.53 の反例をまとめる。
 - [Extensions.lean](Common/Extensions.lean)、[Pair.lean](Common/Pair.lean)、[Cosets.lean](Common/Cosets.lean)、[Triple.lean](Common/Triple.lean) は指数や剰余類を計算する共通補題。
 
 ## 原典どおりに書けない箇所と補足

@@ -1,5 +1,5 @@
 import SL2.Common.Generators
-import SL2.Section21.Involutions
+import SL2.«Section2.1».Involutions
 
 /-! # §§2.3–2.7　生成行列の SU(2) への持ち上げと回転群の位数 -/
 

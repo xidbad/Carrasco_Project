@@ -1,6 +1,6 @@
 import SL2.Common.TriangleGroups
 import SL2.Common.UnitaryGenerators
-import SL2.Section22.Polyhedra
+import SL2.«Section2.2».Polyhedra
 
 /-! # §§2.5–2.7　二重被覆の像と置換群の同型、辺・面・頂点に対応する軌道 -/
 
