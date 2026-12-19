@@ -29,9 +29,9 @@ theorem sl3Fcases {g : SL3C} (m : g ∈ sl3F) (n : g ∉ sl3D') :
   refine ⟨d,hd,?_⟩
   interval_cases i <;> interval_cases j <;> simp [mul_assoc,hd] at n ⊢
 
--- C′ と G の間で直線系を持たない群を、G 内の共役で E を含む群へ移す。
-theorem sl3RotateV {H : Subgroup SL3C} (lo : sl3C' ≤ H) (hi : H ≤ sl3G)
-    (nl : ¬ sl3LineSystem H) :
+-- F との共通部分が D′ をはみ出せば、V の共役を取り出せる。
+theorem sl3RotateV_of_not_le {H : Subgroup SL3C} (lo : sl3C' ≤ H)
+    (notle : ¬ H ⊓ sl3F ≤ sl3D') :
     ∃ y ∈ sl3G, sl3E ≤ sl3Conjugate H y := by
   have step (y : SL3C) (my : y ∈ sl3G) (v : SL3C) (mv : v ∈ H) (d : SL3C)
       (md : d ∈ sl3D') (e : v = d*(y*sl3V*y⁻¹)) :
@@ -42,7 +42,7 @@ theorem sl3RotateV {H : Subgroup SL3C} (lo : sl3C' ≤ H) (hi : H ≤ sl3G)
         by simp [mul_assoc]⟩
     apply sl3LiftV le ((mem_normalizer_iff.mp (sl3D_normal_G (sl3G.inv_mem my)) _).mp md)
     exact ⟨v,mv,by simp [e,mul_assoc]⟩
-  obtain ⟨v,⟨mh,mf⟩,n⟩ := Set.not_subset.mp (mt (sl3FixedTriangle hi) nl)
+  obtain ⟨v,⟨mh,mf⟩,n⟩ := Set.not_subset.mp notle
   obtain ⟨d,hd,e|e|e⟩ := sl3Fcases mf n
   · exact ⟨1,one_mem _,by simpa using step 1 (one_mem _) _ mh _ hd (by simpa using e)⟩
   · exact ⟨_,sl3G.inv_mem sl3U_mem,step _ sl3U_mem _ mh _ hd e⟩
@@ -56,6 +56,12 @@ theorem sl3RotateV {H : Subgroup SL3C} (lo : sl3C' ≤ H) (hi : H ≤ sl3G)
   have u := sl3G.pow_mem sl3U_mem 2
   exact ⟨_,sl3G.inv_mem u,step _ u _ mh _ (sl3D'.mul_mem hd (sl3D'.inv_mem ma))
     (by rw [r,mul_assoc,inv_mul_cancel_left,e])⟩
+
+-- C′ と G の間で直線系を持たない群を、G 内の共役で E を含む群へ移す。
+theorem sl3RotateV {H : Subgroup SL3C} (lo : sl3C' ≤ H) (hi : H ≤ sl3G)
+    (nl : ¬ sl3LineSystem H) :
+    ∃ y ∈ sl3G, sl3E ≤ sl3Conjugate H y := by
+  exact sl3RotateV_of_not_le lo (mt (sl3FixedTriangle hi) nl)
 
 -- E と F の間にある部分群は E か F に限る。
 theorem sl3BetweenEF {K : Subgroup SL3C} (lo : sl3E ≤ K) (hi : K ≤ sl3F) :

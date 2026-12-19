@@ -1,3 +1,4 @@
+import SL3.Section3_4.SimpleSylow
 import Mathlib.GroupTheory.Sylow
 import SL3.Section3_4.Multipliers
 
@@ -50,12 +51,11 @@ structure SL3SimpleBounds (G : Subgroup SL3C) : Prop where
   thm35 : ∀ p : ℕ, p.Prime → p ∣ Nat.card G → p ≤ 7
   cor37 : ∀ p ∈ ({3,5,7} : Set ℕ), ¬ sl3HasOrder G (p^2)
   thm38 : ∀ p ∈ ({5,7} : Set ℕ), ¬ sl3TwoMultipliers G p
-  cor40 : ¬ sl3HasOrder G 35
-  thm41 : 35 ∣ Nat.card G → sl3HasOrder G 35
   twoPart : ¬ 16 ∣ Nat.card G
 
 -- スカラー部分群が自明で所定の位数制約を満たすとき群の位数は 120 または 168 を割る。
-theorem sl3SimpleDivisors (G : Subgroup SL3C) [Finite G] (z : sl3Scalars G = ⊥)
+theorem sl3SimpleDivisors (G : Subgroup SL3C) [Finite G] [IsSimpleGroup G] [Group.IsPerfect G]
+    (z : sl3Scalars G = ⊥)
     (b : SL3SimpleBounds G) : Nat.card G ∣ 120 ∨ Nat.card G ∣ 168 := by
   have pos : Nat.card G ≠ 0 := Nat.card_pos.ne'
   have h3 : ¬ 3^2 ∣ Nat.card G := fun d => b.cor37 3 (by simp) (sl3SquareThree z d)
@@ -68,38 +68,32 @@ theorem sl3SimpleDivisors (G : Subgroup SL3C) [Finite G] (z : sl3Scalars G = ⊥
       (Nat.card G).factorization p ≤ n.factorization p :=
     (Nat.le_of_lt_succ (lt_of_not_ge (mt (hp.pow_dvd_iff_le_factorization pos).mpr a))).trans
       ((hp.pow_dvd_iff_le_factorization hn).mp v)
-  have split : ¬ 7 ∣ Nat.card G ∨ ¬ 5 ∣ Nat.card G := by
-    by_contra! h
-    exact b.cor40 (b.thm41 (Nat.Coprime.mul_dvd_of_dvd_of_dvd
-      (by decide : Nat.Coprime 5 7) h.2 h.1))
-  rcases split with r|r
-  · left
+  have d840 : Nat.card G ∣ 840 := by
     apply (Nat.factorization_le_iff_dvd pos (by decide)).mp
     intro p
     by_cases h : p.Prime
     · by_cases d : p ∣ Nat.card G
       · have hp := b.thm35 p h d
         interval_cases p <;> first
-          | exact (r d).elim
           | exact ((by decide : ¬ Nat.Prime _) h).elim
           | exact low _ 2 3 h (by decide) b.twoPart (by decide)
           | exact low _ 3 1 h (by decide) h3 (by decide)
           | exact low _ 5 1 h (by decide) (sq 5 (by simp)) (by decide)
-      rw [Nat.factorization_eq_zero_of_not_dvd d]; exact Nat.zero_le _
-    rw [Nat.factorization_eq_zero_of_not_prime _ h]; exact Nat.zero_le _
-  · right
-    apply (Nat.factorization_le_iff_dvd pos (by decide)).mp
-    intro p
-    by_cases h : p.Prime
-    · by_cases d : p ∣ Nat.card G
-      · have hp := b.thm35 p h d
-        interval_cases p <;> first
-          | exact (r d).elim
-          | exact ((by decide : ¬ Nat.Prime _) h).elim
-          | exact low _ 2 3 h (by decide) b.twoPart (by decide)
-          | exact low _ 3 1 h (by decide) h3 (by decide)
           | exact low _ 7 1 h (by decide) (sq 7 (by simp)) (by decide)
       rw [Nat.factorization_eq_zero_of_not_dvd d]; exact Nat.zero_le _
     rw [Nat.factorization_eq_zero_of_not_prime _ h]; exact Nat.zero_le _
+  have split : ¬ 7 ∣ Nat.card G ∨ ¬ 5 ∣ Nat.card G := by
+    by_contra! h
+    exact sl3NoDiv35 d840 (Nat.Coprime.mul_dvd_of_dvd_of_dvd
+      (by decide : Nat.Coprime 5 7) h.2 h.1)
+  rcases split with r|r
+  · left
+    exact (Nat.Coprime.dvd_of_dvd_mul_right (by
+      exact (Nat.Prime.coprime_iff_not_dvd (by decide : Nat.Prime 7)).mpr r |>.symm)
+      (show Nat.card G ∣ 120 * 7 from d840))
+  · right
+    exact (Nat.Coprime.dvd_of_dvd_mul_right (by
+      exact (Nat.Prime.coprime_iff_not_dvd (by decide : Nat.Prime 5)).mpr r |>.symm)
+      (show Nat.card G ∣ 168 * 5 from d840))
 
 end

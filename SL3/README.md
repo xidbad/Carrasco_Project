@@ -2,7 +2,17 @@
 
 [原典](../text/Carrasco_Project.pdf) の印刷ページ29–53に対応する。入口は [SL3.lean](../SL3.lean)。プロジェクト直下の `lake build SL3` で検査できる。
 
-**全有限部分群についての分類は条件付き。** [Section37.lean](Section3_7/Section37.lean) の `sl3Section37` は原典の5項を並べ、第4項の条件を補ったもの。第1–3項は追加仮定なしで証明した。第4–5項と [Classification.lean](Section3_7/Classification.lean) の `sl3Classification_of_primitiveCases` には未証明の入力 `SL3PrimitiveCases` が必要になる。
+**SL(3, ℂ) の任意の有限部分群は、基底変換により (A)–(L) のいずれかに分類できる。** [Classification.lean](Section3_7/Classification.lean) の主定理は有限性だけを仮定する。
+
+```lean
+import SL3
+
+example (G : Subgroup SL3C) [Finite G] :
+    sl3AB G ∨ sl3CDTypes G ∨ sl3Exceptional G :=
+  sl3Classification G
+```
+
+[Section37.lean](Section3_7/Section37.lean) の `sl3Section37` は原典 pp.52–53 の5項を個別に示す。第4項は (E) が反例になるため、第3項に該当しないという条件を補った。詳しくは末尾の「原典どおりに書けない箇所と補足」を参照。
 
 ## フォルダ案内
 
@@ -17,7 +27,7 @@ PDFの節番号から探せるように、§3.1 を `Section3_1`、§3.2 を `Se
 | [Section3_4](Section3_4/) | §3.4 原始単純群 (H), (I) | [Simple.lean](Section3_4/Simple.lean) |
 | [Section3_5](Section3_5/) | §3.5 中心拡大と商群 (J)–(L) | [Central.lean](Section3_5/Central.lean) |
 | [Section3_6](Section3_6/) | §3.6 原始正規部分群と正規化群 | [NormalExtension.lean](Section3_6/NormalExtension.lean) |
-| [Section3_7](Section3_7/) | §3.7 分類定理、仮定、反例 | [Classification.lean](Section3_7/Classification.lean) |
+| [Section3_7](Section3_7/) | §3.7 分類定理と原典への反例 | [Classification.lean](Section3_7/Classification.lean) |
 
 Lean で章全体を読み込むには `import SL3` を使う。個別のファイルは `import SL3.Section3_3.Triangles` のようにフォルダ名を含めて指定する。
 
@@ -38,20 +48,77 @@ Lean で章全体を読み込むには `import SL3` を使う。個別のファ�
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | 位数 | 108 | 216 | 648 | 60 | 168 | 180 | 504 | 1080 |
 
-(B) は p.35 の GL(2, ℂ) の有限部分群からの像を指す。(A) と (B) の排他性は主張しない。§3.1.2 の4系列はパラメータと生成元、像への同型を定義した。各位数公式と GL(2, ℂ) の4系列への分類は未証明。
+(B) は p.35 の GL(2, ℂ) の有限部分群からの像を指す。(A) と (B) の排他性は主張しない。
 
-## 未証明の入力
+### 位数を使った個別の分類定理
 
-[Classification.lean](Section3_7/Classification.lean) では以下の6項目を命題の引数として明記した。これらを与える定理はまだない。`#print axioms` は証明中の公理を表示するが、定理の引数を証明済みにするものではない。
+[OrderClassification.lean](Section3_7/OrderClassification.lean) と [ProjectiveClassification.lean](Section3_7/ProjectiveClassification.lean) の次の各定理は、表の条件だけから (A)–(L) のいずれかへの共役性を示す。ここで N は有限部分群 G の位数、Z は SL(3, ℂ) の中心とする。
 
-| フィールド | 原典と残る内容 |
+| 定理 | 十分条件 |
 |---|---|
-| `simpleBounds` | pp.45–48 の素因数と元の位数への制約。[SimpleRestrictions.lean](Section3_4/SimpleRestrictions.lean) の `SL3SimpleBounds` に定理35、系37、定理38、系40、定理41の必要箇所と16が群の位数を割らない条件を分離 |
-| `simple60` | 位数60の原始単純群の行列表示を (H) に共役で同定 |
-| `simple168` | 位数168の原始単純群の行列表示を (I) に共役で同定 |
-| `centralBounds` | p.50 の単純商の位数が216、360、504のいずれかを割るという制約 |
-| `cole` | 原典が Cole (1893) から引用した、位数504の単純群には位数8の基本アーベル2群が存在するという結果 |
-| `central360` | 商の位数が360の原始完全群の行列表示を (L) に共役で同定 |
+| `sl3Classification_of_knownOrder` | N が432未満、840・504・648のいずれかの約数、または1080の真の約数 |
+| `sl3Classification_projective_lt360` | G の射影像の位数が360未満 |
+| `sl3Classification_center_lt1080` | G が Z を含み、N が1080未満 |
+| `sl3Classification_largePrime` | N が n pᵃ を割り、p は5を超える素数、0 < n < min(p, 360) |
+| `sl3Classification_largePrimePart` | p ≥ 5 は素数、a ≥ 1、q = pᵃ とする。q が N を割り、N < q(q+1) なら (A)–(D) に限られる |
+| `sl3Classification_of_refined_order_bounds` | 16 ∤ N。さらに Z ⊆ G の場合は243、405、567、1080のいずれも N を割らない |
+| `sl3Classification_of_order_bounds` | 16 ∤ N。さらに Z ⊆ G の場合は81、1080のいずれも N を割らない |
+| `sl3Classification_of_odd_bounds` | 16 ∤ N、かつ Z ⊈ G または 27 ∤ N |
+
+`sl3SimpleHIOfOrderBounds` は有限完全単純原始群について、16 ∤ N なら (H) または (I) に共役であることを示す。位数25の元の不在も 525 ∤ N も仮定しない。
+
+[Transfer288.lean](Section3_5/Transfer288.lean) の `sl3Not288` は転送準同型を使って位数288の完全単純群を排除する。これにより射影像の位数が360未満の場合に残っていた候補を除いた。
+
+### §3.1.2　巡回拡大と位数
+
+[BlockClassification.lean](Section3_1/BlockClassification.lean) の `sl3GL2Extension` は、有限部分群の行列式の像が巡回群であることを使い、核に生成元の持ち上げを加えると群全体が得られることを示す。`sl3BlockKernelClassification` は第2章の定理3を核に適用する。
+
+[BlockMatrices.lean](Section3_1/BlockMatrices.lean) で第2章の行列と照合し、[CyclicExtension.lean](Section3_1/CyclicExtension.lean) の指数計算を [BlockOrders.lean](Section3_1/BlockOrders.lean) に適用した。
+
+| 系列 | 位数 | 定理 |
+|---|---|---|
+| D(n,q) | 4(n−q)q | `sl3DihedralBlockOrder` |
+| Tₘ | 24m | `sl3TetraBlockOrder` |
+| Oₘ | 48m | `sl3OctaBlockOrder` |
+| Iₘ | 120m | `sl3IcosaBlockOrder` |
+
+`sl3BlockListCounterexample` は位数6の非可換群を構成する。共役によって (A) にはならず、上の4系列はすべて位数が4の倍数なのでこの例を含まない。従って (B) 全体を4系列で置き換えることはできない。
+
+### §§3.4–3.5　位数と共役性
+
+- [Sixteen.lean](Section3_4/Sixteen.lean) と [FourthRoots.lean](Section3_4/FourthRoots.lean) で定理42の第2項を証明した。`sl3Theorem42Two` は位数が16の倍数なら位数8の元があるか、基底変換で diag(i,i,−1) となる元があることを示す。位数8の可換部分群を同時対角化し、4乗根を対角成分とする16通りの行列の中で三つの平行移動を比較する。
+- [FiveDistinct.lean](Section3_4/FiveDistinct.lean) の `sl3Theorem38Primitive` は定理38を有限原始群について証明する。位数5で固有値が重複する元から、[ScalarTen.lean](Section3_4/ScalarTen.lean) の2次ブロックの計算で位数10の重複固有値をもつ元を得る。[ProjectiveBlock.lean](Section3_4/ProjectiveBlock.lean) と [TenPair.lean](Section3_4/TenPair.lean) を使って共役な二元を SL(2, ℂ) に持ち上げると、位数20の元が生じて矛盾する。位数6の元に関する仮定は不要である。
+- [PrimeDistinct.lean](Section3_4/PrimeDistinct.lean) では任意の素数 p ≥ 5 に対して、有限原始群の位数 p の元が相異なる固有値を持つことを示した。二つの固有値の比を使い、任意の p 部分群の巡回性を `sl3PrimeCyclic` で証明した。`sl3PrimePartLower` はシロー部分群の個数から群の位数の下界を与える。
+- [TraceWeight.lean](Section3_4/TraceWeight.lean) の `sl3TraceTotal` は、既約な有限群でトレースの絶対値の二乗を全元にわたって足すと群の位数に等しいことを示す。可換部分群では一次指標に分解し、平均が3以上であることを示す。
+- [TraceDensity.lean](Section3_4/TraceDensity.lean) は有限原始群の位数を割る各素数 p ≥ 5 について、位数が p の倍数である元の重みの合計が全体の4/7以上となることを示す。異なる二素数ではこれらの集合が交わる。`sl3PrimeProduct` は交わりの元の冪を取り、二素数の積を位数とする元を構成する。特に `sl3Theorem41ThirtyFive` が定理41のうち分類に必要な場合を与える。
+- [LargePrimeBound.lean](Section3_4/LargePrimeBound.lean) の `sl3LargePrimeAction` は、7より大きい素因数 p について、シロー p 部分群の正規化群が誘導する共役作用の位数が3となることを示す。16 ∤ N のもとで、`sl3SimplePrimeBound` は非自明なスカラーを含まない完全単純原始群に対し、`sl3CenterPrimeBound` は中心を含み243 ∤ N となる原始群に対し、素因数が7以下であることを導く。
+- [CentralBounds.lean](Section3_5/CentralBounds.lean) の `sl3CentralFiveOrSeven` は中心を含む完全原始群でスカラー商が単純な場合を扱う。16 ∤ N、81 ∣ N、243 ∤ N なら5または7が N を割る。従って405または567が N を割る。
+- [FiveSylow.lean](Section3_4/FiveSylow.lean) の `sl3FiveRequires21` は、非自明なスカラーを含まない有限完全単純原始群について、素因数が7以下かつ16が位数を割らないとき、25が位数を割れば3と7の両方も位数を割ることを示す。
+- [PrimeNormalizer.lean](Section3_4/PrimeNormalizer.lean) は、巡回シロー部分群の正規化群による共役作用の像の位数を、忠実な指標を使って高々3と評価する。[PrimeOverlap.lean](Section3_4/PrimeOverlap.lean) は、位数が二つの素数で割り切れる元があれば、中心化群が可換という条件のもとで対応するシロー部分群の個数が等しいことを示す。
+- [PrimeDensity.lean](Section3_4/PrimeDensity.lean) の `sl3EqualCounts` は、3、5、7 のすべてが N を割る場合を扱う。各素数で位数が割り切れる元の割合は順に 1/3、2/5、2/7 以上なので、三集合のうち二つは交わる。[NoTwentyFive.lean](Section3_4/NoTwentyFive.lean) の `sl3SimpleNo25` は、25 が N を割ると仮定すると、どの二つの個数が等しくてもシロー部分群の個数の合同条件に反することを示す。
+- [NormalPowers.lean](Section3_4/NormalPowers.lean) の `sl3Corollary37` はこの結果から位数25の元を排除する。`sl3TwoPartOfNormal` は位数16の場合の両分岐を扱う。
+- [RegularSylow.lean](Section3_4/RegularSylow.lean) の `sl3RegularCount` は、位数 p の各元の中心化群が可換なら、シロー p 部分群の個数がその部分群の位数を法として1に合同であることを示す。[SevenSylow.lean](Section3_4/SevenSylow.lean) と [NineIndex.lean](Section3_4/NineIndex.lean) で、単純群の場合に位数49と9の元の排除を残りの条件から導いた。位数504の候補は [SimpleOrders.lean](Section3_5/SimpleOrders.lean) で除く。
+- [BinaryTwenty.lean](Section3_4/BinaryTwenty.lean) の `sl3BinaryNoTwenty` は、互いに可換でない位数5の二元を持つ SL(2, ℂ) の有限部分群に位数20の元がないことを示す。
+- [NinthRoots.lean](Section3_4/NinthRoots.lean) は定理42の第1項に反例を与える。そこで [CubeBound.lean](Section3_4/CubeBound.lean)、[EightyOne.lean](Section3_4/EightyOne.lean)、[ScalarCube.lean](Section3_4/ScalarCube.lean) で p.50 に必要な代替命題を証明した。中心を含む位数81の群は位数27の元をもつか、基底変換後に U を含む。
+- [OrbitThirtyFive.lean](Section3_4/OrbitThirtyFive.lean) の `sl3No35At36` は、シロー5部分群が36個の場合、位数35の元があれば36点への作用に奇置換が現れ、完全性に反することを示す。[CentralBounds.lean](Section3_5/CentralBounds.lean) の `sl3CentralNo35` は、素因数が7以下で、スカラー商の位数が16でも27でも割り切れないとき、中心を含む有限完全原始群で位数35の元を排除する。
+- [CentralBounds.lean](Section3_5/CentralBounds.lean) の `sl3CentralThree` は位数81の部分群についての二択を商の位数が27の倍数の場合に適用する。`sl3CentralNoSquare` は他の位数条件のもとで、5と7のうち群の位数を割る素数に対応するシロー部分群の個数が216を割ることを使い、25と49のどちらも群の位数を割らないと示す。`sl3CentralLargePrime` は Sylow 3 部分群の個数から3より大きい素因数の存在を示す。`sl3CentralDivisors` は定理36と43を使って、商の位数が360または504を割ることを示す。
+- [SimpleSylow.lean](Section3_4/SimpleSylow.lean) の `sl3NoOrder35` と `sl3NoDiv35` は、位数が840を割る有限完全単純群で、位数35の元の存在と群の位数が35の倍数となる可能性を排除する。p.48 で必要な結論を Sylow 部分群への作用から証明した。系40と定理41の一般形は使わない。
+- [Order60.lean](Section3_4/Order60.lean) と [Model8.lean](Section3_4/Model8.lean) は、位数60、168の完全単純群をそれぞれ (H)、(I) と同型で同定する。後者では8点への作用と p.49 の7点への作用を対応させる。
+- [Icosahedral.lean](Section3_4/Icosahedral.lean) の `sl3Simple60` と [Klein168.lean](Section3_4/Klein168.lean) の `sl3Simple168` はトレースを照合し、[Characters.lean](Section3_4/Characters.lean) を使って共役性を示す。
+- [Cole.lean](Section3_5/Cole.lean) の `sl3ColeEight` は p.50 で必要な位数504の完全単純群の Sylow 2 部分群が基本アーベル群であることを示す。[ColeSylow.lean](Section3_5/ColeSylow.lean) で Sylow 部分群の個数、[ColeCentralizers.lean](Section3_5/ColeCentralizers.lean) で中心化群の位数を求める。[ColeCounting.lean](Section3_5/ColeCounting.lean) の数え上げにより、位数が2の冪である元は高々64個となる。
+- [ValentinerSylow.lean](Section3_5/ValentinerSylow.lean) の `sl3ValentinerSylow` は、位数360の単純商をもつ完全群で、Sylow 3 部分群の正規化群の逆像を (E) に共役で移す。商での指数は10、逆像の位数は108である。
+- [ValentinerTwo.lean](Section3_5/ValentinerTwo.lean) は (E) を含む位数1080の群で、V を含む Sylow 2 部分群から (E) の外の元 x を選ぶ。x は ⟨V⟩ を正規化し、x² は ⟨V⟩ に属し、x は V² と可換である。
+- [ValentinerPerfect.lean](Section3_6/ValentinerPerfect.lean) は生成関係から (L) の完全性を示し、(L) も基底変換後に (E) を含むことを証明する。`sl3ValentinerMatch` は両群が (E) とその外の1元を共有すれば一致することを示す。
+
+## 原始群の分類を完成させる3つの証明
+
+[Classification.lean](Section3_7/Classification.lean) の `sl3PrimitiveCases : SL3PrimitiveCases` は次の3項目を証明し、`sl3Classification` に渡す。
+
+- `simpleInputs` は [TraceReduction.lean](Section3_4/TraceReduction.lean) の `sl3TwoInputs`。代数的整数のトレースを標数2に還元し、すべての y について tr(xy) = tr(y) となる x が正規2群をなすことを使う。位数8の元の4乗と diag(i,i,−1) に共役な元の2乗がこの群に入る。
+- `centralInputs` は同じ証明を標数3で用いた `sl3NormalTwentySeven` と、[CyclotomicTrace.lean](Section3_4/CyclotomicTrace.lean) の `sl3Theorem43` を加える。後者は g, Ug, U²g のトレースの関係式に円分体の自己同型を適用し、位数45または63の元の存在を導く。
+- `central360` は [ValentinerClassification.lean](Section3_6/ValentinerClassification.lean) の `sl3Central360`。[ValentinerTrace.lean](Section3_5/ValentinerTrace.lean) で7乗に対応する自己同型を使い、[ValentinerFrame.lean](Section3_5/ValentinerFrame.lean) で V を反転する元の行列を2種類に絞る。[ValentinerOrbit.lean](Section3_5/ValentinerOrbit.lean) で (F) を含む場合を指数5の矛盾で除き、残る行列を (L) と共通の形に揃えて `sl3ValentinerMatch` を適用する。
+
+`#print axioms sl3Classification` と `#print axioms sl3Section37` の依存先はいずれも `propext`、`Classical.choice`、`Quot.sound` のみ。
 
 原典 p.45 は定理35の証明を概略にとどめ、定理36、39、41–43 も外部文献を参照する。候補の位数と同型を確認しても、同じ位数の任意の行列群がその候補に共役であるとは結論できない。
 
@@ -74,6 +141,7 @@ Lean で章全体を読み込むには `import SL3` を使う。個別のファ�
 
 - p.30 の (F) の215は §3.3.2 の216と異なる。生成元から216を証明した。
 - 定理27と p.42 の置換作用では核が非自明になり得る。元の群と置換像を区別した。
+- p.47 定理42第1項は φ = 3 で反例がある。`sl3Theorem42Counterexample` の群は、9乗根からなる行列式1の対角行列群と座標を巡回させる T で生成する。中心を含み、位数は 81 × 3 = 243 だが、全元の9乗が単位元なので位数27の元をもたない。これは一般の線形群についての主張への反例であり、原始群の分類そのものへの反例ではない。
 - p.49 の (I) では ε₇ を exp(2πi/7) とし、分母に −(a+b+c) を用いた。`sl3Den7_sq` でその平方が −7 になることを確認した。行列式1を満たす符号を選び、置換の合成順に合わせて (142)(356) の逆を用いた。
 - p.51 の (L) の A₅ は (H) とした。原典の (I) は位数168であり、同ページの306は |A₆| = 360 と一致しない。
 - p.52 の (H) の拡大について、`sl3Page52_J` は (J) が (H) を指数3の真の正規部分群として含む原始群であることを証明する。本文の位数の議論はこの拡大を考慮する必要がある。§3.6 では Sylow 部分群の共役性と行列から正規化群を直接計算した。
