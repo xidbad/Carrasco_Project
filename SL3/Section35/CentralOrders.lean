@@ -1,4 +1,5 @@
 import SL3.Section34.SimpleOrders
+import SL3.Section35.Central
 
 /-! §3.5.1–2. 中心と H, I は自明な交わりを持つ。 -/
 open Matrix Subgroup

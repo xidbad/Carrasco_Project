@@ -1,3 +1,5 @@
+import Mathlib.GroupTheory.Sylow
+import SL3.Common.Pair
 import SL3.Section33.HessianChain
 
 /-! §3.3 p.42. 4個の三角形のうち一つが固定される場合の排除。 -/

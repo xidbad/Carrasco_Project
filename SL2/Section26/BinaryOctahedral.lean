@@ -1,5 +1,5 @@
-import SL2.Section26.Matrices
 import SL2.Section25.BinaryTetrahedral
+import SL2.Section26.Matrices
 
 /-! # §2.6　二項八面体群の四元数表示、対称群 S₄ と回転群の対応 -/
 

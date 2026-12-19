@@ -1,6 +1,6 @@
-import SL3.Section35.ProjectiveModels
+import SL3.Section34.Permutations
 
-/-! §§3.4.2, 3.5.2. I の正規部分群で割り、生成元の像の関係式から単純性を確認する。 -/
+/-! §3.4.2. I の正規部分群で割り、生成元の像の関係式から単純性を確認する。 -/
 open Subgroup
 noncomputable section
 local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
@@ -100,9 +100,5 @@ theorem sl3I_simple : IsSimpleGroup sl3I := by
 theorem sl3IPerm_simple : IsSimpleGroup sl3IPerm := by
   have := sl3I_simple
   exact sl3IPermEquiv.symm.isSimpleGroup
-
-theorem sl3KQuotient_simple : IsSimpleGroup (sl3K ⧸ sl3Scalars sl3K) := by
-  have := sl3IPerm_simple
-  exact sl3KQuotient.isSimpleGroup
 
 end

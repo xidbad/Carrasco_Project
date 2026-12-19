@@ -1,5 +1,5 @@
-import SL2.Common.Groups
 import Mathlib.Analysis.Complex.Norm
+import SL2.Common.Groups
 
 /-! # 定義8・注意9（p. 9）
 

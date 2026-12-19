@@ -1,12 +1,10 @@
-import SL3.Section33.HessianRelations
 import Mathlib.Tactic.IntervalCases
+import SL3.Common.Extensions
+import SL3.Section33.HessianRelations
 
 /-! pp.39–44. C' と D' を復元し、各段階で増える剰余類を数える。 -/
 open Subgroup
 noncomputable section
-
-theorem sl3FiniteCard {Γ : Type} [Group Γ] {H : Subgroup Γ} {n : ℕ} (h : Nat.card H = n) (hn : 0 < n) :
-    Finite H := (Nat.card_pos_iff.mp (h.symm ▸ hn : 0 < Nat.card H)).2
 
 theorem sl3NotComm : sl3T * sl3S ≠ sl3S * sl3T := by
   rw [sl3RelTS, mul_assoc]

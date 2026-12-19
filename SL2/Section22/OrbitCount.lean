@@ -1,6 +1,6 @@
+import Mathlib.Data.Fin.Tuple.Sort
 import SL2.Section22.SphereAction
 import SL2.Section22.CoverSubgroups
-import Mathlib.Data.Fin.Tuple.Sort
 
 /-! # §2.2 Step 2　極の軌道数と安定化群の位数による場合分け -/
 

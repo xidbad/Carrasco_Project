@@ -1,4 +1,5 @@
-import SL3.Common.Extensions
+import SL3.Common.Center
+import SL3.Section33.Hessian
 
 /-! §§3.3.1–3.3.3. 行列の等式を分母を払って検証する。 -/
 open Matrix Subgroup

@@ -1,4 +1,5 @@
 import SL3.Section33.MonomialDerived
+import SL3.Section33.TriangleLift
 import SL3.Section33.Triangles
 
 /-! §§3.3, 3.6. 注意30の例外となる対角部分は A′ に限られる。

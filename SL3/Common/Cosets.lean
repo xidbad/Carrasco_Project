@@ -1,4 +1,4 @@
-import SL3.Section33.HessianOrders
+import SL3.Common.Extensions
 
 /-! §§3.4–3.5. 生成元による剰余類の置換から群の位数を数える。 -/
 open Subgroup

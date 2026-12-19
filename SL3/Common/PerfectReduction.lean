@@ -1,8 +1,8 @@
-import SL3.Section33.FourTriangles
 import Mathlib.GroupTheory.IsPerfect
+import SL3.Section33.MonomialDerived
 
 /-! §§3.4–3.6. 帰納法を経ても残る原始群には、真の既約正規部分群がない。
-このとき交換子部分群が全体であり、可解な場合は既に §3.3 に含まれる。 -/
+このとき交換子部分群が全体になる。 -/
 open Subgroup Matrix
 open scoped commutatorElement
 noncomputable section
@@ -69,34 +69,5 @@ theorem sl3PrimitivePerfect {G : Subgroup SL3C} [Finite G] (hp : sl3Primitive G)
   by_cases l : sl3LineSystem (D.map G.subtype)
   · exact m ⟨D,inferInstance,b,t,r,l⟩
   exact n ⟨D,inferInstance,b,t,r,l⟩
-
-theorem sl3PrimitiveSolvable {G : Subgroup SL3C} [Finite G] [Group.IsSolvable G]
-    (hp : sl3Primitive G) : sl3HasNormal G sl3Imprimitive := by
-  by_contra m
-  by_cases n : sl3HasNormal G sl3Primitive
-  · obtain ⟨N,hn,_,ht,p⟩ := n
-    let K := N.map G.subtype
-    have : Finite K := Set.finite_coe_iff.mpr ((Set.toFinite (N : Set G)).image G.subtype)
-    have : Group.IsSolvable K := Group.isSolvable_of_isSolvable_injective
-      (Subgroup.inclusion_injective (map_subtype_le N))
-    obtain ⟨P,e⟩ := sl3Section33 p (sl3PrimitiveSolvable p)
-    apply m
-    apply sl3NormalHessian hp N (P := P)
-    · rcases e with e|e|e <;> rw [e]
-      · exact sl3HessianChain.2.2.1
-      · exact sl3EG
-    · rcases e with e|e|e <;> rw [e]
-      · exact sl3EG
-      · exact sl3HessianChain.2.2.2
-  have := sl3PrimitivePerfect hp m n
-  have : Nontrivial G := by
-    obtain ⟨x,hx,b⟩ := Set.not_subset.mp (sl3Primitive_nonscalar hp)
-    exact ⟨⟨x,hx⟩,1,fun e => b (by rw [show x = 1 from congrArg Subtype.val e]; exact one_mem _)⟩
-  exact Group.IsPerfect.not_isSolvable G inferInstance
-termination_by Nat.card G
-decreasing_by
-  rw [Subgroup.card_map_of_injective G.subtype_injective]
-  have hlt := Subgroup.card_lt_of_lt (lt_top_iff_ne_top.mpr ht)
-  rwa [Subgroup.card_top] at hlt
 
 end

@@ -1,5 +1,5 @@
-import SL2.Section23.CyclicRotations
 import SL2.Common.UnitaryGenerators
+import SL2.Section23.CyclicRotations
 
 /-! # §2.3（pp. 20–21）巡回群の行列表示と四元数表示、二重被覆による対応 -/
 

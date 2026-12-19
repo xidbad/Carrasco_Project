@@ -1,7 +1,7 @@
-import SL2.Section21.QuaternionBasic
-import SL2.Section21.DoubleCover
 import Mathlib.Tactic.LinearCombination
 import Mathlib.RingTheory.IntegralDomain
+import SL2.Section21.QuaternionBasic
+import SL2.Section21.DoubleCover
 
 /-! 原典の命題16（pp. 14–15）。SU(2) の位数2の元は −I₂ に一致する。 -/
 

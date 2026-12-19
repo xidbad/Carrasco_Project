@@ -1,5 +1,5 @@
-import SL2.Section25.Matrices
 import SL2.Common.PolyhedralRotations
+import SL2.Section25.Matrices
 
 /-! # §2.5　二項四面体群の四元数表示、交代群 A₄ と回転群の対応 -/
 

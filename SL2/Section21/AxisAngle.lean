@@ -1,5 +1,5 @@
-import SL2.Common.Groups
 import Mathlib.Analysis.Quaternion
+import SL2.Common.Groups
 
 /-! # §2.1 定理15　単位四元数の軸と偏角、共役作用の核 -/
 

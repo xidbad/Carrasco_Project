@@ -1,5 +1,5 @@
+import SL3.Common.Center
 import SL3.Section31.Reducible
-import SL3.Section35.Central
 
 /-! §§3.3, 3.5. 正規部分群の共通固有空間とスカラー部分群。 -/
 open Matrix Module Subgroup

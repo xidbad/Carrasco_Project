@@ -1,5 +1,5 @@
-import SL2.Section27.GoldenRatio
 import SL2.Common.PolyhedralRotations
+import SL2.Section27.GoldenRatio
 
 /-! # §2.7　交代群 A₅ と二十面体の回転群の対応 -/
 

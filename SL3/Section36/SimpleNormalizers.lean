@@ -1,3 +1,4 @@
+import SL3.Section35.CentralOrders
 import SL3.Section36.SylowAction
 
 /-! §3.6. 5次・7次巡回部分群への作用を固定した後、対角行列を調べる。

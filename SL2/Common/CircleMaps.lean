@@ -1,5 +1,5 @@
-import SL2.Section21.DoubleCover
 import Mathlib.Analysis.Complex.Circle
+import SL2.Section21.DoubleCover
 
 /-! # §§2.2–2.3　単位円から対角行列、単位四元数、回転行列への写像 -/
 

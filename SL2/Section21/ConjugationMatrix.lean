@@ -1,5 +1,5 @@
-import SL2.Common.Groups
 import Mathlib.Analysis.Quaternion
+import SL2.Common.Groups
 
 /-! # §2.1 定理15　共役作用の行列と SO(3) への全射性 -/
 

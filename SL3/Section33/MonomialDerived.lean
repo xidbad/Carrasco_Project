@@ -1,5 +1,5 @@
-import SL3.Section36.NormalExtension
-import SL3.Section33.TriangleLift
+import SL3.Common.NormalReduction
+import SL3.Section32.Coordinates
 
 /-! §3.3 注意30・補題31. 3直線を置換する正規部分群から、交換子がすべて
 スカラーとなる非可換正規部分群を取り出す。 -/

@@ -1,4 +1,5 @@
-import SL3.Section36.SylowAction
+import SL3.Common.Diagonal
+import SL3.Section33.HessianLines
 
 /-! §3.3. C′ の生成元の像を順に数え、正規化群が (G) であることを示す。 -/
 open Subgroup Matrix

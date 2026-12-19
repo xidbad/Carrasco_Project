@@ -1,5 +1,6 @@
-import SL3.Common.PerfectReduction
 import Mathlib.GroupTheory.Transfer
+import SL3.Common.PerfectReduction
+import SL3.Section33.HessianRelations
 
 /-! §3.5 の補足。位数3の中心を含む完全群の Sylow 3 部分群は非可換。
 本文の位数の候補から分裂拡大 (J), (K) を除くための補題。 -/

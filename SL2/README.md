@@ -2,6 +2,8 @@
 
 [原典](../text/Carrasco_Project.pdf) の節番号に合わせ、§2.1 を `Section21`、§2.2 を `Section22` と表す。章全体は [SL2.lean](../SL2.lean) から `import SL2` で読み込める。個別に使う場合は、たとえば `import SL2.Section22.OrbitCount` で極の数え上げまでを読み込める。
 
+各ファイルの import は mathlib、共通モジュール、節番号の昇順に並べる。各節からは、共通モジュールを経由する場合も含め、同じ節かそれ以前の節だけを読み込む。
+
 **分類の到達点**　[Construction.lean](Section22/Construction.lean) の `construction` は、任意の有限部分群を巡回群の場合と、極が3軌道をなす回転群の全逆像の場合に分ける。後者の軌道の大きさと安定化群は `vertex_orbits` で調べられる。任意の有限部分群が下の5系列のいずれかと共役であることをまとめた定理3は未完成。
 
 ## §2.1　ユニタリ化と二重被覆

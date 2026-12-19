@@ -1,4 +1,5 @@
-import SL3.Section34.SimpleRelations
+import SL3.Common.RootsOfUnity
+import SL3.Section31.Intransitive
 
 /-! §3.1.2 pp.35–36. 先に右下の 2×2 行列を指定し、sl3Embed で持ち上げる。 -/
 open Matrix Complex

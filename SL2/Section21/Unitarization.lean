@@ -1,7 +1,7 @@
-import SL2.Section21.SU2Basic
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import SL2.Section21.SU2Basic
 
 /-! # 定義5・注意6・例7と命題10（pp. 8–10）
 

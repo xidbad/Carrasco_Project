@@ -1,5 +1,6 @@
-import SL3.Section34.SimpleRelations
 import SL3.Common.Pair
+import SL3.Section33.HessianOrders
+import SL3.Section34.SimpleRelations
 
 /-! pp.48–49. H の位数10の部分群と I の位数21の部分群の剰余類。 -/
 open Matrix Subgroup

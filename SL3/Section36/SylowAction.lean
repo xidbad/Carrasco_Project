@@ -1,5 +1,6 @@
+import Mathlib.GroupTheory.Sylow
+import SL3.Common.Diagonal
 import SL3.Section34.Simplicity
-import SL3.Section36.HessianNormal
 
 /-! §§3.4, 3.6. Sylow 部分群の共役性から 5, 7 次の巡回部分群の安定化群へ帰着。 -/
 open Subgroup Matrix
@@ -57,27 +58,6 @@ theorem sl3Row {g x : SL3C} {d : Vec3C} (diag : x.val = diagonal d)
   simp only [SpecialLinearGroup.coe_mul,SpecialLinearGroup.coe_pow,diag,diagonal_pow,
     mul_diagonal,diagonal_mul,Pi.pow_apply] at a
   exact ⟨j,mul_left_cancel₀ hl (a.trans (mul_comm _ _))⟩
-
-theorem sl3DiagonalCentralizer {g x : SL3C} {d : Vec3C} (diag : x.val = diagonal d)
-    (inj : Function.Injective d) (e : g*x = x*g) :
-    ∃ a : Vec3C, g.val = diagonal a := by
-  refine ⟨fun i => g.val i i,?_⟩
-  ext i j
-  by_cases h : i = j
-  · subst j; simp
-  rw [diagonal_apply_ne _ h]
-  by_contra ne
-  have a := congrArg (fun v : SL3C => v.val i j) e
-  simp only [SpecialLinearGroup.coe_mul,diag,mul_diagonal,diagonal_mul] at a
-  exact h (inj (mul_left_cancel₀ ne (a.trans (mul_comm _ _))).symm)
-
-theorem sl3ScalarDiag {g : SL3C} {a : Vec3C} (d : g.val = diagonal a)
-    (h : ∀ i, a i = a 0) : g ∈ sl3Center := by
-  apply mem_center_iff.mpr
-  intro k
-  apply Subtype.ext
-  ext i j
-  simp only [SpecialLinearGroup.coe_mul,d,mul_diagonal,diagonal_mul,h i,h j,mul_comm]
 
 def sl3D5 : Vec3C := ![1,sl3Root 5 ^ 4,sl3Root 5]
 def sl3D7 : Vec3C := ![sl3Root 7,sl3Root 7 ^ 2,sl3Root 7 ^ 4]

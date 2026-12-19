@@ -1,6 +1,6 @@
+import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
 import SL3.Common.Triple
 import SL3.Section34.SimpleOrders
-import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
 
 /-! §§3.4.1–2. p.48 の A₅ と p.49 の7文字の置換群への同型。
 添字は0から数える。置換の積は右から作用するので (142)(356) の逆を使う。 -/

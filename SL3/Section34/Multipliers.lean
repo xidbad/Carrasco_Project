@@ -1,4 +1,7 @@
-import SL3.Common.PerfectReduction
+import Mathlib.GroupTheory.PGroup
+import SL3.Common.Diagonal
+import SL3.Common.Extensions
+import SL3.Common.NormalReduction
 
 /-! §§3.1, 3.4. 可換群の同時対角化と、二つの対角成分が一致する元の存在。 -/
 open Matrix Subgroup Module

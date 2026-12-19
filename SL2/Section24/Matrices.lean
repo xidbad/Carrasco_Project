@@ -1,6 +1,6 @@
+import Mathlib.GroupTheory.SpecificGroups.Quaternion
 import SL2.Common.Generators
 import SL2.Section21.Quaternions
-import Mathlib.GroupTheory.SpecificGroups.Quaternion
 
 /-! # §2.4　二項二面体群の生成行列、正規形と位数 -/
 

@@ -1,5 +1,5 @@
-import SL2.Section28.MaximalAbelian
 import SL2.Section22.Construction
+import SL2.Section28.MaximalAbelian
 
 /-! # §2.8 Jordan の分類（p. 29）共役類ごとの数え上げと群の位数 -/
 

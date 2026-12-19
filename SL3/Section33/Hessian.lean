@@ -1,16 +1,11 @@
+import SL3.Common.RootsOfUnity
 import SL3.Section32.Imprimitive
-import Mathlib.RingTheory.RootsOfUnity.Complex
 
 /-! §3.3 pp.39–44. 注意30の特殊な C, D と三つの拡大。 -/
 open Matrix
 noncomputable section
 
-def sl3Root (n : ℕ) := Complex.exp (2 * Real.pi * Complex.I / n)
-def sl3Omega := sl3Root 3
 def sl3Epsilon := sl3Root 9 ^ 2
-
-theorem sl3Omega_cube : sl3Omega ^ 3 = 1 :=
-  (Complex.isPrimitiveRoot_exp 3 (by decide)).pow_eq_one
 
 theorem sl3Omega_sum : sl3Omega ^ 2 + sl3Omega + 1 = 0 := by
   have ne : sl3Omega ≠ 1 := (Complex.isPrimitiveRoot_exp 3 (by decide)).ne_one (by decide)

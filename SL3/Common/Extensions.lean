@@ -1,8 +1,13 @@
-import SL3.Section35.Central
+import Mathlib.GroupTheory.QuotientGroup.Basic
+import Mathlib.GroupTheory.Coset.Card
+import SL3.Basic
 
 /-! §§3.3, 3.5. 正規部分群に生成元を一つ加えたときの指数。 -/
 open Subgroup
 noncomputable section
+theorem sl3FiniteCard {Γ : Type} [Group Γ] {H : Subgroup Γ} {n : ℕ} (h : Nat.card H = n) (hn : 0 < n) :
+    Finite H := (Nat.card_pos_iff.mp (h.symm ▸ hn : 0 < Nat.card H)).2
+
 variable {Γ : Type} [Group Γ]
 def sl3Step (K G : Subgroup Γ) (x : Γ) (p : ℕ) :=
   Nat.card G = p * Nat.card K ∧ (∀ g ∈ G, g^p ∈ K) ∧

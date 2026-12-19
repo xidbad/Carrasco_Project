@@ -1,5 +1,7 @@
+import Mathlib.GroupTheory.Transfer
+import Mathlib.GroupTheory.IsPerfect
+import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
 import SL3.Section34.SimpleRestrictions
-import SL3.Section35.CentralIndex
 
 /-! p.48. 位数が120または168の約数となる非可換単純群の位数を絞る。
 原文で引用されている小位数単純群の表に代え、Sylow の定理と剰余類作用で検証する。 -/
@@ -128,36 +130,5 @@ theorem sl3Page48 (G : Subgroup SL3C) [Finite G] [IsSimpleGroup G] [Group.IsPerf
     (z : sl3Scalars G = ⊥) (b : SL3SimpleBounds G) :
     Nat.card G = 60 ∨ Nat.card G = 168 :=
   sl3SmallSimpleOrder G (sl3SimpleDivisors G z b)
-
-/- p.50. 完全群の場合、中心による商の位数が9の倍数となる。
-原典の三つの上限から360と504だけが残る。 -/
-set_option maxRecDepth 8192 in
-set_option maxHeartbeats 2500000 in
-theorem sl3SmallCentralOrder (Γ : Type) [Group Γ] [Finite Γ] [IsSimpleGroup Γ]
-    [Group.IsPerfect Γ] (nine : 9 ∣ Nat.card Γ)
-    (d : Nat.card Γ ∣ 216 ∨ Nat.card Γ ∣ 360 ∨ Nat.card Γ ∣ 504) :
-    Nat.card Γ = 360 ∨ Nat.card Γ = 504 := by
-  obtain ⟨k,hk⟩ := nine
-  have hi : Nat.card Γ ≤ 504 := by
-    rcases d with h|h|h <;> exact (Nat.le_of_dvd (by decide) h).trans (by decide)
-  have check (p : ℕ) (hp : p.Prime) (dv : p ∣ 9*k) :
-      ∃ m : Fin 505, sl3CountTest (9*k) p m := by
-    have : Fact p.Prime := ⟨hp⟩
-    rw [← hk] at dv ⊢
-    obtain ⟨m,dm,hm⟩ := sl3SylowCount (Γ := Γ) dv
-    have le : m ≤ Nat.card Γ := Nat.le_of_dvd Nat.card_pos dm
-    exact ⟨⟨m,by omega⟩,dm,hm⟩
-  have pos : 0 < Nat.card Γ := Nat.card_pos
-  let i : Fin 57 := ⟨k,by omega⟩
-  have table : ∀ j : Fin 57, 0 < j.val →
-      (9*j.val ∣ 216 ∨ 9*j.val ∣ 360 ∨ 9*j.val ∣ 504) →
-      9*j.val = 360 ∨ 9*j.val = 504 ∨
-      ∃ p : Fin 8, Nat.Prime p.val ∧ p.val ∣ 9*j.val ∧
-        ¬ ∃ m : Fin 505, sl3CountTest (9*j.val) p.val m.val := by decide
-  rw [hk] at d ⊢
-  rcases table i (show 0 < k by omega) d with e|e|⟨p,hp,dv,bad⟩
-  · exact .inl e
-  · exact .inr e
-  · exact (bad (check p hp dv)).elim
 
 end

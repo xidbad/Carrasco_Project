@@ -1,5 +1,5 @@
-import SL2.Section27.Cosets
 import SL2.Common.UnitaryGenerators
+import SL2.Section27.Cosets
 
 /-! # §2.7　生成元の四元数表示と二元生成 -/
 

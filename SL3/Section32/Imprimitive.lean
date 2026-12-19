@@ -1,5 +1,5 @@
-import SL3.Section31.Intransitive
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import SL3.Section31.Intransitive
 
 /-! §3.2 pp.36–38. 定理27は置換像を用いる。対角部分は作用の核に残る。 -/
 open Matrix

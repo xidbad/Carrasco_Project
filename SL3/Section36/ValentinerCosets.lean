@@ -1,5 +1,5 @@
-import SL3.Section36.CentralNormalizers
 import SL3.Section35.Valentiner
+import SL3.Section36.CentralNormalizers
 
 /-! §3.6. (L) の中で H₁ を反転する元と Q と可換な元を剰余類から求める。 -/
 open Subgroup

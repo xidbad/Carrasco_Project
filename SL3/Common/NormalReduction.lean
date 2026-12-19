@@ -1,7 +1,8 @@
-import SL3.Common.NormalWeights
+import Mathlib.GroupTheory.Commutator.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
+import SL3.Common.NormalWeights
 
-/-! 補題31と §3.5 の単純商への帰着。 -/
+/-! 補題31、スカラー部分群と交換子部分群の正規化。 -/
 open Matrix Module Subgroup
 noncomputable section
 
@@ -65,39 +66,10 @@ instance sl3Scalars_normal (K : Subgroup SL3C) : (sl3Scalars K).Normal := by
   unfold sl3Scalars sl3Center
   infer_instance
 
-/-- p.50. 原始的または非原始既約な正規部分群がない場合に限って単純性を導く。 -/
-theorem sl3SimpleQuotient (hp : sl3Primitive G) (m : ¬ sl3HasNormal G sl3Imprimitive)
-    (p : ¬ sl3HasNormal G sl3Primitive) (r : sl3HasNormal G sl3Reducible) :
-    sl3Center ≤ G ∧ IsSimpleGroup (G ⧸ sl3Scalars G) ∧
-    Nat.card G = 3 * Nat.card (G ⧸ sl3Scalars G) := by
-  obtain ⟨N,hn,hb,ht,hr⟩ := r
-  have eq := sl3ReducibleNormal_eq_center N hp hb hr
-  have le : sl3Center ≤ G := eq ▸ Subgroup.map_subtype_le N
-  have he : N = sl3Scalars G := Subgroup.map_injective G.subtype_injective
-    (eq.trans (map_subgroupOf_eq_of_le le).symm)
-  have non : Nontrivial (G ⧸ sl3Scalars G) :=
-    QuotientGroup.nontrivial_iff.mpr (he ▸ ht)
-  refine ⟨le,?_,sl3CentralOrder _ le⟩
-  constructor
-  intro H hH
-  let q := QuotientGroup.mk' (sl3Scalars G)
-  let M := H.comap q
-  have hm : M.Normal := hH.comap q
-  have inj := Subgroup.comap_injective (QuotientGroup.mk'_surjective (sl3Scalars G))
-  by_cases t : M = ⊤
-  · exact .inr (inj (t.trans (Subgroup.comap_top q).symm))
-  have k : (⊥ : Subgroup (G ⧸ sl3Scalars G)).comap q = sl3Scalars G :=
-    QuotientGroup.ker_mk' _
-  have l : sl3Scalars G ≤ M := by
-    rw [← k]; exact Subgroup.comap_mono bot_le
-  have b : M ≠ ⊥ := fun e => hb (eq_bot_iff.mpr (he.le.trans (l.trans e.le)))
-  have red : sl3Reducible (M.map G.subtype) := by
-    by_contra h
-    by_cases s : sl3LineSystem (M.map G.subtype)
-    · exact m ⟨M,hm,b,t,h,s⟩
-    exact p ⟨M,hm,b,t,h,s⟩
-  have u : M = sl3Scalars G := Subgroup.map_injective G.subtype_injective
-    ((sl3ReducibleNormal_eq_center M hp b red).trans (map_subgroupOf_eq_of_le le).symm)
-  exact .inl (inj (u.trans k.symm))
+theorem sl3NormalizerDerived (K : Subgroup SL3C) :
+    normalizer (K : Set SL3C) ≤ normalizer ((⁅K,K⁆ : Subgroup SL3C) : Set SL3C) := by
+  intro g hg
+  rw [mem_normalizer_iff_map_conj_eq] at hg ⊢
+  rw [Subgroup.map_commutator,hg]
 
 end

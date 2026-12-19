@@ -1,6 +1,6 @@
-import SL3.Section34.Permutations
-import SL3.Section35.Valentiner
 import SL3.Common.NormalReduction
+import SL3.Section34.Simplicity
+import SL3.Section35.Valentiner
 
 /-! §§3.5.1–3. J, K, L のスカラー部分群による商を同定する。 -/
 open Subgroup
@@ -113,5 +113,9 @@ theorem sl3LQuotient_simple : IsSimpleGroup (sl3L ⧸ sl3Scalars sl3L) := by
 theorem sl3JQuotient_simple : IsSimpleGroup (sl3J ⧸ sl3Scalars sl3J) := by
   have : IsSimpleGroup (alternatingGroup (Fin 5)) := alternatingGroup.isSimpleGroup (by simp)
   exact sl3JQuotient.isSimpleGroup
+
+theorem sl3KQuotient_simple : IsSimpleGroup (sl3K ⧸ sl3Scalars sl3K) := by
+  have := sl3IPerm_simple
+  exact sl3KQuotient.isSimpleGroup
 
 end

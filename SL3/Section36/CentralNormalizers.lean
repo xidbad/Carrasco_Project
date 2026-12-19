@@ -1,14 +1,9 @@
+import SL3.Common.NormalReduction
 import SL3.Section36.SimpleNormalizers
 
 /-! §3.6. 交換子部分群を用いて (J), (K) から (H), (I) を取り出す。 -/
 open Subgroup
 noncomputable section
-
-theorem sl3NormalizerDerived (K : Subgroup SL3C) :
-    normalizer (K : Set SL3C) ≤ normalizer ((⁅K,K⁆ : Subgroup SL3C) : Set SL3C) := by
-  intro g hg
-  rw [mem_normalizer_iff_map_conj_eq] at hg ⊢
-  rw [Subgroup.map_commutator,hg]
 
 theorem sl3DerivedCenter (H : Subgroup SL3C) [IsSimpleGroup H] {x y : SL3C}
     (hx : x ∈ H) (hy : y ∈ H) (ne : y*x ≠ x*y) :

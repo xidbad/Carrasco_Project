@@ -1,3 +1,4 @@
+import Mathlib.GroupTheory.Sylow
 import SL3.Section34.Multipliers
 
 /-! §3.4 p.48. Sylow 部分群と対角成分の重複から位数の上限を導く。 -/

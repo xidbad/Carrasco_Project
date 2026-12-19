@@ -10,7 +10,7 @@ PDFの節番号から探せるように、§3.1 を `Section31`、§3.2 を `Sec
 
 | フォルダ | 内容 | 最初に開くファイル |
 |---|---|---|
-| [Common](Common/) | 複数の節で使う正規部分群、指数、剰余類の補題 | [Extensions.lean](Common/Extensions.lean) |
+| [Common](Common/) | 基底変換、冪根、中心、正規部分群、剰余類の共通補題 | [Extensions.lean](Common/Extensions.lean) |
 | [Section31](Section31/) | §3.1 可約群とブロック分解 (A), (B) | [Intransitive.lean](Section31/Intransitive.lean) |
 | [Section32](Section32/) | §3.2 非原始な既約群 (C), (D) | [Imprimitive.lean](Section32/Imprimitive.lean) |
 | [Section33](Section33/) | §3.3 不変三角形とヘッセ群 (E)–(G) | [FourTriangles.lean](Section33/FourTriangles.lean) |
@@ -57,13 +57,16 @@ Lean で章全体を読み込むには `import SL3` を使う。個別のファ�
 
 ## ファイルの読み順
 
+各ファイルの import は mathlib、共通モジュール、節番号の昇順に並べる。各節からは、共通モジュールを経由する場合も含め、同じ節かそれ以前の節だけを読み込む。
+
+- [BasisChange.lean](Common/BasisChange.lean) は §§3.1–3.2 の基底変換、[RootsOfUnity.lean](Common/RootsOfUnity.lean) は生成行列に使う冪根、[Center.lean](Common/Center.lean) は例45と中心の位数、[Diagonal.lean](Common/Diagonal.lean) は対角行列の中心化群を扱う。
 - [Basic.lean](Basic.lean) は定義17–26、[Reducible.lean](Section31/Reducible.lean) は平均内積と不変補空間、[Intransitive.lean](Section31/Intransitive.lean) と [BlockFamilies.lean](Section31/BlockFamilies.lean) は (A), (B) のブロック行列、[Imprimitive.lean](Section32/Imprimitive.lean) と [Coordinates.lean](Section32/Coordinates.lean) は定理27の置換作用と (C), (D) の標準形を扱う。
 - [Triangles.lean](Section33/Triangles.lean) は注意30の因数分解と V, U, P の作用を検証する。[Hessian.lean](Section33/Hessian.lean)、[HessianRelations.lean](Section33/HessianRelations.lean)、[HessianOrders.lean](Section33/HessianOrders.lean) は C′ から (G) までの生成元、関係式、指数を与える。
-- [NormalWeights.lean](Common/NormalWeights.lean)、[NormalReduction.lean](Common/NormalReduction.lean) は補題31と可約正規部分群の扱い。[MonomialDerived.lean](Section33/MonomialDerived.lean) と [FourTriangles.lean](Section33/FourTriangles.lean) は注意30で省略された対角部分の限定を交換子と固有空間で補う。[HessianNormalizer.lean](Section33/HessianNormalizer.lean) で C′ の正規化群を (G) と同定する。[HessianChain.lean](Section33/HessianChain.lean)、[TriangleFixed.lean](Section33/TriangleFixed.lean)、[TriangleLift.lean](Section33/TriangleLift.lean) が三角形を固定する場合を除き、V と Q を復元する。
+- [NormalWeights.lean](Common/NormalWeights.lean)、[NormalReduction.lean](Common/NormalReduction.lean) は補題31と可約正規部分群の扱い。[MonomialDerived.lean](Section33/MonomialDerived.lean) と [FourTriangles.lean](Section33/FourTriangles.lean) は注意30で省略された対角部分の限定を交換子と固有空間で補う。[HessianLines.lean](Section33/HessianLines.lean) で C′ の直線系と共役による移し替えを扱い、[HessianNormalizer.lean](Section33/HessianNormalizer.lean) で C′ の正規化群を (G) と同定する。[HessianChain.lean](Section33/HessianChain.lean)、[TriangleFixed.lean](Section33/TriangleFixed.lean)、[TriangleLift.lean](Section33/TriangleLift.lean) が三角形を固定する場合を除き、V と Q を復元する。
 - [Simple.lean](Section34/Simple.lean)、[SimpleRelations.lean](Section34/SimpleRelations.lean)、[SimpleOrders.lean](Section34/SimpleOrders.lean) は (H), (I) の行列と剰余類。[Permutations.lean](Section34/Permutations.lean) は行列と置換の生成元を対にした部分群の両射影から同型を構成する。[Simplicity.lean](Section34/Simplicity.lean) は (I) の商で関係式を調べる。
-- [Central.lean](Section35/Central.lean)、[CentralOrders.lean](Section35/CentralOrders.lean)、[ValentinerRelations.lean](Section35/ValentinerRelations.lean)、[Valentiner.lean](Section35/Valentiner.lean) は例45と (J)–(L) の位数。[ProjectiveModels.lean](Section35/ProjectiveModels.lean) が各商の同型を構成し、特に (L) では6個の剰余類への作用の核を求める。
-- [Multipliers.lean](Section34/Multipliers.lean) は同時対角化と重複する対角成分。[ElementaryTwo.lean](Section35/ElementaryTwo.lean) は商での基本アーベル2群の排除。[PerfectReduction.lean](Common/PerfectReduction.lean) は完全群への帰着。[CentralIndex.lean](Section35/CentralIndex.lean) は転送準同型で完全群の商の位数が9の倍数になることを補う。[SmallSimple.lean](Section34/SmallSimple.lean) は上記の位数制約を仮定した後、Sylow 部分群の個数と剰余類作用から p.48 の60と168、p.50 の完全群の場合の360と504へ絞る。
-- [HessianNormal.lean](Section36/HessianNormal.lean)、[SylowAction.lean](Section36/SylowAction.lean)、[SimpleNormalizers.lean](Section36/SimpleNormalizers.lean)、[CentralNormalizers.lean](Section36/CentralNormalizers.lean)、[ValentinerCosets.lean](Section36/ValentinerCosets.lean)、[ValentinerNormalizer.lean](Section36/ValentinerNormalizer.lean)、[NormalExtension.lean](Section36/NormalExtension.lean) は §3.6 の各正規部分群からの拡大を扱う。
+- [Central.lean](Section35/Central.lean)、[CentralOrders.lean](Section35/CentralOrders.lean)、[ValentinerRelations.lean](Section35/ValentinerRelations.lean)、[Valentiner.lean](Section35/Valentiner.lean) は (J)–(L) の生成元と位数。[ProjectiveModels.lean](Section35/ProjectiveModels.lean) が各商の同型と単純性（K の場合は `sl3KQuotient_simple`）を示し、特に (L) では6個の剰余類への作用の核を求める。
+- [Multipliers.lean](Section34/Multipliers.lean) は同時対角化と重複する対角成分。[ElementaryTwo.lean](Section35/ElementaryTwo.lean) は商での基本アーベル2群の排除。[PerfectReduction.lean](Common/PerfectReduction.lean) は完全群への帰着。[CentralIndex.lean](Section35/CentralIndex.lean) は転送準同型で完全群の商の位数が9の倍数になることを補う。[SmallSimple.lean](Section34/SmallSimple.lean) は上記の位数制約を仮定し、Sylow 部分群の個数と剰余類作用から p.48 の60と168へ絞る。[SimpleQuotient.lean](Section35/SimpleQuotient.lean) は p.50 の単純商への帰着と、位数の候補を360と504に絞る計算を扱う。
+- [HessianNormal.lean](Section36/HessianNormal.lean)、[SylowAction.lean](Section36/SylowAction.lean)、[SimpleNormalizers.lean](Section36/SimpleNormalizers.lean)、[CentralNormalizers.lean](Section36/CentralNormalizers.lean)、[ValentinerCosets.lean](Section36/ValentinerCosets.lean)、[ValentinerNormalizer.lean](Section36/ValentinerNormalizer.lean)、[NormalExtension.lean](Section36/NormalExtension.lean) は §3.6 の各正規部分群からの拡大を扱う。可解な原始群を §3.3 に帰着する `sl3PrimitiveSolvable` は [HessianNormal.lean](Section36/HessianNormal.lean) に置く。
 - [Review.lean](Section37/Review.lean) と [PrimitiveModels.lean](Section37/PrimitiveModels.lean) は例外群の位数、原始性、p.53 の反例をまとめる。
 - [Extensions.lean](Common/Extensions.lean)、[Pair.lean](Common/Pair.lean)、[Cosets.lean](Common/Cosets.lean)、[Triple.lean](Common/Triple.lean) は指数や剰余類を計算する共通補題。
 

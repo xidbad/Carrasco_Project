@@ -1,4 +1,7 @@
 import SL3.Section34.SmallSimple
+import SL3.Section35.SimpleQuotient
+import SL3.Section35.ElementaryTwo
+import SL3.Section36.NormalExtension
 
 /-! §3.7 pp.52–53. A–D は無条件。原始群の同定に必要な命題を分離する。 -/
 noncomputable section

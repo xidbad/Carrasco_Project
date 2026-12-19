@@ -1,6 +1,7 @@
-import SL3.Section32.Coordinates
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+import SL3.Common.BasisChange
+import SL3.Section31.Intransitive
 
 /-! 注意11・定理34 (p.41). 命題10の平均内積で直交補空間が不変になる。 -/
 open Matrix Module Complex

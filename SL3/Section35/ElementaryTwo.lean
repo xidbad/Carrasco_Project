@@ -1,5 +1,5 @@
-import SL3.Common.NormalReduction
 import Mathlib.GroupTheory.Sylow
+import SL3.Common.NormalReduction
 
 /-! §3.5 p.50. 位数8の基本アーベル2群は SL(3,ℂ) にもその射影像にも入らない。 -/
 open Matrix Module Subgroup

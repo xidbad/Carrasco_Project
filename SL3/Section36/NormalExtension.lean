@@ -1,3 +1,4 @@
+import SL3.Section36.HessianNormal
 import SL3.Section36.ValentinerNormalizer
 
 /-! §3.6. 正規部分群を標準形にする基底変換を群全体に施す。 -/

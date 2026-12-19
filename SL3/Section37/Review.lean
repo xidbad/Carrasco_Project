@@ -1,5 +1,5 @@
-import SL3.Section37.Classification
 import SL3.Section35.Valentiner
+import SL3.Section37.Classification
 
 /-! pp.52–53. §3.7 の正規部分群による場合分けには順序が必要である。 -/
 open Matrix Module Subgroup

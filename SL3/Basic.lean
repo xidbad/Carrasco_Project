@@ -5,8 +5,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 
 /-! 第3章 pp.29–34. 座標変換は常に部分群全体に対して一つ選ぶ。 -/
-open Matrix
-open scoped MatrixGroups
+open Matrix MatrixGroups
 
 noncomputable section
 
