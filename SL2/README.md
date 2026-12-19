@@ -1,0 +1,53 @@
+# Carrasco 第2章　SL(2, ℂ) の有限部分群
+
+[原典](../text/Carrasco_Project.pdf) の節番号に合わせ、§2.1 を `Section21`、§2.2 を `Section22` と表す。章全体は [SL2.lean](../SL2.lean) から `import SL2` で読み込める。個別に使う場合は、たとえば `import SL2.Section22.OrbitCount` で極の数え上げまでを読み込める。
+
+**分類の到達点**　[Construction.lean](Section22/Construction.lean) の `construction` は、任意の有限部分群を巡回群の場合と、極が3軌道をなす回転群の全逆像の場合に分ける。後者の軌道の大きさと安定化群は `vertex_orbits` で調べられる。任意の有限部分群が下の5系列のいずれかと共役であることをまとめた定理3は未完成。
+
+## §2.1　ユニタリ化と二重被覆
+
+| 原典 | ファイルと主な結果 |
+|---|---|
+| 定義5–8・注意9・命題10 | [SU2Basic.lean](Section21/SU2Basic.lean) で SU(2) の行列の形を確認し、[Unitarization.lean](Section21/Unitarization.lean) の `prop10` で有限部分群をユニタリ化する。 |
+| 定義12・命題13 | [QuaternionBasic.lean](Section21/QuaternionBasic.lean) は四元数の基本計算、[Quaternions.lean](Section21/Quaternions.lean) は群同型 `SU2_equiv_U` を扱う。 |
+| 定義14・定理15 | [ConjugationMatrix.lean](Section21/ConjugationMatrix.lean) は共役作用の行列と全射性、[AxisAngle.lean](Section21/AxisAngle.lean) は回転軸と角度を扱う。[Rotations.lean](Section21/Rotations.lean) で準同型 `hMat` とその核を求める。 |
+| 定理15・命題16 | [DoubleCover.lean](Section21/DoubleCover.lean) で被覆 `su2ToSO3` を構成する。[Involutions.lean](Section21/Involutions.lean) の `consequently` は −I₂ を含む場合の位数公式と、含まない場合の奇数位数・巡回性を示す。 |
+
+## §2.2　有限回転群への帰着
+
+| 手順 | ファイル | 主な結果 |
+|---|---|---|
+| 1 | [Coordinates.lean](Section22/Coordinates.lean) | 座標変換 `F`、3因子分解 `factorization`、座標を (X,Z,Y) の順にしたときの `equivariant` |
+| 1 | [CoverSubgroups.lean](Section22/CoverSubgroups.lean) | ユニタリ化 `unitarize`、全逆像の位数 `card_lift`、場合分け `reduction` |
+| 2 | [SphereAction.lean](Section22/SphereAction.lean) | 単位球面への作用、非自明な回転の固定点 `two_poles`、極の有限性 |
+| 2 | [OrbitCount.lean](Section22/OrbitCount.lean) | 極の数え上げ `count_poles`、軌道数 `orbit_count`、5種類への場合分け `five_types` |
+| 2 | [Polyhedra.lean](Section22/Polyhedra.lean) | 巡回安定化群 `cyclic_stabilizer`、頂点軌道とその回転群 `vertex_orbits` |
+| 3 | [Construction.lean](Section22/Construction.lean) | 生成元と共役の持ち上げ `lift_generators`、`lift_conj`、全体の帰着 `construction` |
+
+## §§2.3–2.7　5系列の生成元と位数
+
+各行の右端のファイルを読み込むと、その系列の生成行列と位数の証明も使える。
+
+| 節 | 群 | 位数 | 生成元・位数の計算 | 被覆の像・逆像 |
+|---|---|---:|---|---|
+| §2.3 | 巡回群 | n | [CyclicRotations.lean](Section23/CyclicRotations.lean) | [Cyclic.lean](Section23/Cyclic.lean) の `odd_iso`、`Cn_preimage` |
+| §2.4 | 二項二面体群 | 4n | [Matrices.lean](Section24/Matrices.lean) | [BinaryDihedral.lean](Section24/BinaryDihedral.lean) の `BD4n_rotation_iso` |
+| §2.5 | 二項四面体群 | 24 | [Matrices.lean](Section25/Matrices.lean) | [BinaryTetrahedral.lean](Section25/BinaryTetrahedral.lean) の `BT24_rotation_iso`（A₄） |
+| §2.6 | 二項八面体群 | 48 | [Matrices.lean](Section26/Matrices.lean) | [BinaryOctahedral.lean](Section26/BinaryOctahedral.lean) の `BO48_rotation_iso`（S₄） |
+| §2.7 | 二項二十面体群 | 120 | [Matrices.lean](Section27/Matrices.lean)、[Cosets.lean](Section27/Cosets.lean) | [BinaryIcosahedral.lean](Section27/BinaryIcosahedral.lean) の `BI120_rotation_iso`（A₅） |
+
+§2.7 の [Representations.lean](Section27/Representations.lean) は二元生成と四元数表示を扱う。§2.7.1 の [GoldenRatio.lean](Section27/GoldenRatio.lean) では、原典の黄金比を使った生成元との同型 `golden_iso` を示す。
+
+## §2.8　Jordan の数え上げ
+
+1. [Centralizers.lean](Section28/Centralizers.lean) で非スカラー元の中心化群と対角部分群の正規化群を調べる。
+2. [MaximalAbelian.lean](Section28/MaximalAbelian.lean) の `jordan_step3` で、極大可換部分群に共通するスカラー元を一度だけ数える。
+3. [Jordan.lean](Section28/Jordan.lean) の `jordan_step4` と `jordan_equation` で共役類ごとの式を得る。位数の候補を与える `jordan_orders` は §2.2 の `construction` を使う。
+
+## 共通補題
+
+- [Groups.lean](Common/Groups.lean) は群の記法、[Generators.lean](Common/Generators.lean) は生成行列と有限集合による生成部分群の判定をまとめる。
+- [CircleMaps.lean](Common/CircleMaps.lean) は §§2.2–2.3 の回転・対角行列と単位円からの準同型、[UnitaryGenerators.lean](Common/UnitaryGenerators.lean) は SU(2) への持ち上げと像の位数を扱う。
+- [TriangleGroups.lean](Common/TriangleGroups.lean) は球面三角群の位数を評価する。[PolyhedralRotations.lean](Common/PolyhedralRotations.lean) は §§2.5–2.7 で使う置換群との比較と頂点軌道の補題をまとめる。
+
+プロジェクト直下で `lake build SL2` を実行すると章全体を検査できる。

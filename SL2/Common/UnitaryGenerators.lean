@@ -1,0 +1,59 @@
+import SL2.Common.Generators
+import SL2.Section21.Involutions
+
+/-! # §§2.3–2.7　生成行列の SU(2) への持ち上げと回転群の位数 -/
+
+open Matrix Complex Real MatrixGroups SpecialLinearGroup
+
+noncomputable section
+
+theorem faithful : Function.Injective su2ToSL :=
+  fun _ _ h => Subtype.ext (congrArg (fun a : SL(2, ℂ) => a.val) h)
+
+theorem unitary_of_entries (a : SL(2, ℂ))
+    (hc : a.val 1 0 = -star (a.val 0 1)) (hd : a.val 1 1 = star (a.val 0 0)) :
+    a.val ∈ SU 2 := by
+  refine Matrix.mem_specialUnitaryGroup_iff.mpr ⟨Matrix.mem_unitaryGroup_iff.mpr ?_,a.property⟩
+  have he : star a.val = a.val.adjugate := by
+    rw [Matrix.adjugate_fin_two]
+    ext r s
+    fin_cases r <;> fin_cases s <;> simp [Matrix.star_apply,hc,hd]
+  rw [he,Matrix.mul_adjugate,show a.val.det = 1 from a.property,one_smul]
+
+def J : SU 2 := ⟨j.val, unitary_of_entries j (by simp [j]) (by simp [j])⟩
+
+theorem J_sq : J * J = minusI := by
+  apply Subtype.ext
+  change j.val * j.val = -1
+  ext a b
+  fin_cases a <;> fin_cases b <;> norm_num [j, Matrix.mul_fin_two]
+
+theorem J_quat : (fSU J).val = (⟨0,0,1,0⟩ : Quaternion ℝ) := by
+  change SU2_to_U j.val = _
+  simp [SU2_to_U,j]
+
+def Bu : SU 2 := ⟨B.val, unitary_of_entries B
+  (by simp [B]; ring) (by simp [B,sub_eq_add_neg])⟩
+
+theorem quaternion_B : (fSU Bu).val = (⟨1/2,1/2,1/2,1/2⟩ : Quaternion ℝ) := by
+  change SU2_to_U B.val = _
+  norm_num [SU2_to_U,B,Complex.mul_re,Complex.mul_im]
+
+theorem matrix_card {P : Subgroup (SU 2)} {L : Subgroup SL(2, ℂ)}
+    (h : P.map su2ToSL = L) : Nat.card P = Nat.card L := by
+  rw [← h,Subgroup.card_map_of_injective faithful]
+
+theorem rotation_card {P : Subgroup (SU 2)} {m : ℕ}
+    (hj : J ∈ P) (hp : Nat.card P = 2*m) (hm : 0 < m) :
+    Nat.card P.Gbar = m := by
+  have : Finite P := Nat.finite_of_card_ne_zero (by omega)
+  have he := (consequently P).1 (J_sq ▸ P.mul_mem hj hj)
+  omega
+
+theorem full_preimage {P : Subgroup (SU 2)} (hj : J ∈ P) :
+    P.Gbar.comap su2ToSO3 = P := by
+  apply Subgroup.comap_map_eq_self
+  rw [su2ToSO3_ker,plusminusI,Subgroup.closure_le,Set.singleton_subset_iff,← J_sq]
+  exact P.mul_mem hj hj
+
+end

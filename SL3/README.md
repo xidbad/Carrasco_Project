@@ -1,0 +1,77 @@
+# Carrasco 第3章　SL(3, ℂ) の有限部分群
+
+[原典](../text/Carrasco_Project.pdf) の印刷ページ29–53に対応する。入口は [SL3.lean](../SL3.lean)。プロジェクト直下の `lake build SL3` で検査できる。
+
+**全有限部分群についての分類は条件付き。** [Section37.lean](Section37/Section37.lean) の `sl3Section37` は原典の5項を並べ、第4項の条件を補ったもの。第1–3項は追加仮定なしで証明した。第4–5項と [Classification.lean](Section37/Classification.lean) の `sl3Classification_of_primitiveCases` には未証明の入力 `SL3PrimitiveCases` が必要になる。
+
+## フォルダ案内
+
+PDFの節番号から探せるように、§3.1 を `Section31`、§3.2 を `Section32` と表す。基本定義は [Basic.lean](Basic.lean) に置いた。分類結果から読む場合は [Section37.lean](Section37/Section37.lean) を開く。
+
+| フォルダ | 内容 | 最初に開くファイル |
+|---|---|---|
+| [Common](Common/) | 複数の節で使う正規部分群、指数、剰余類の補題 | [Extensions.lean](Common/Extensions.lean) |
+| [Section31](Section31/) | §3.1 可約群とブロック分解 (A), (B) | [Intransitive.lean](Section31/Intransitive.lean) |
+| [Section32](Section32/) | §3.2 非原始な既約群 (C), (D) | [Imprimitive.lean](Section32/Imprimitive.lean) |
+| [Section33](Section33/) | §3.3 不変三角形とヘッセ群 (E)–(G) | [FourTriangles.lean](Section33/FourTriangles.lean) |
+| [Section34](Section34/) | §3.4 原始単純群 (H), (I) | [Simple.lean](Section34/Simple.lean) |
+| [Section35](Section35/) | §3.5 中心拡大と商群 (J)–(L) | [Central.lean](Section35/Central.lean) |
+| [Section36](Section36/) | §3.6 原始正規部分群と正規化群 | [NormalExtension.lean](Section36/NormalExtension.lean) |
+| [Section37](Section37/) | §3.7 分類定理、仮定、反例 | [Classification.lean](Section37/Classification.lean) |
+
+Lean で章全体を読み込むには `import SL3` を使う。個別のファイルは `import SL3.Section33.Triangles` のようにフォルダ名を含めて指定する。
+
+## 証明済みの範囲
+
+| 原典 | 定理 | 結論 |
+|---|---|---|
+| §§3.1–3.2 | `sl3Section37_nonprimitive` | 原始的でない有限部分群は (A)–(D) のいずれかに共役 |
+| §3.3 | `sl3Section33` | 既約かつ非原始な真の正規部分群を持つ原始群は (E)–(G) のいずれかに共役 |
+| §3.3、定理32 | `sl3PrimePower` | 有限 p 群は原始的にならない |
+| §§3.3–3.6 | `sl3Classification_solvable` | 可解な有限部分群は (A)–(G) のいずれかに共役 |
+| §§3.4–3.5 | `sl3H_simple`、`sl3I_simple` | (H) と (I) の単純性 |
+| §3.5 | `sl3JQuotient`、`sl3KQuotient`、`sl3LQuotient` | 中心の位数3のスカラー部分群による商を順に A₅、p.49 の7文字の置換群、A₆ と同定 |
+| §3.6 | `sl3Section36` | §3.3 の場合を除き、(E)–(L) 型の真の正規部分群から新しい型は生じない |
+| §3.7 | `sl3ExceptionalOrders`、`sl3ExceptionalPrimitive` | 8個の具体的な例外群の位数と原始性 |
+
+| 型 | E | F | G | H | I | J | K | L |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 位数 | 108 | 216 | 648 | 60 | 168 | 180 | 504 | 1080 |
+
+(B) は p.35 の GL(2, ℂ) の有限部分群からの像を指す。(A) と (B) の排他性は主張しない。§3.1.2 の4系列はパラメータと生成元、像への同型を定義した。各位数公式と GL(2, ℂ) の4系列への分類は未証明。
+
+## 未証明の入力
+
+[Classification.lean](Section37/Classification.lean) では以下の6項目を命題の引数として明記した。これらを与える定理はまだない。`#print axioms` は証明中の公理を表示するが、定理の引数を証明済みにするものではない。
+
+| フィールド | 原典と残る内容 |
+|---|---|
+| `simpleBounds` | pp.45–48 の素因数と元の位数への制約。[SimpleRestrictions.lean](Section34/SimpleRestrictions.lean) の `SL3SimpleBounds` に定理35、系37、定理38、系40、定理41の必要箇所と16が群の位数を割らない条件を分離 |
+| `simple60` | 位数60の原始単純群の行列表示を (H) に共役で同定 |
+| `simple168` | 位数168の原始単純群の行列表示を (I) に共役で同定 |
+| `centralBounds` | p.50 の単純商の位数が216、360、504のいずれかを割るという制約 |
+| `cole` | 原典が Cole (1893) から引用した、位数504の単純群には位数8の基本アーベル2群が存在するという結果 |
+| `central360` | 商の位数が360の原始完全群の行列表示を (L) に共役で同定 |
+
+原典 p.45 は定理35の証明を概略にとどめ、定理36、39、41–43 も外部文献を参照する。候補の位数と同型を確認しても、同じ位数の任意の行列群がその候補に共役であるとは結論できない。
+
+## ファイルの読み順
+
+- [Basic.lean](Basic.lean) は定義17–26、[Reducible.lean](Section31/Reducible.lean) は平均内積と不変補空間、[Intransitive.lean](Section31/Intransitive.lean) と [BlockFamilies.lean](Section31/BlockFamilies.lean) は (A), (B) のブロック行列、[Imprimitive.lean](Section32/Imprimitive.lean) と [Coordinates.lean](Section32/Coordinates.lean) は定理27の置換作用と (C), (D) の標準形を扱う。
+- [Triangles.lean](Section33/Triangles.lean) は注意30の因数分解と V, U, P の作用を検証する。[Hessian.lean](Section33/Hessian.lean)、[HessianRelations.lean](Section33/HessianRelations.lean)、[HessianOrders.lean](Section33/HessianOrders.lean) は C′ から (G) までの生成元、関係式、指数を与える。
+- [NormalWeights.lean](Common/NormalWeights.lean)、[NormalReduction.lean](Common/NormalReduction.lean) は補題31と可約正規部分群の扱い。[MonomialDerived.lean](Section33/MonomialDerived.lean) と [FourTriangles.lean](Section33/FourTriangles.lean) は注意30で省略された対角部分の限定を交換子と固有空間で補う。[HessianNormalizer.lean](Section33/HessianNormalizer.lean) で C′ の正規化群を (G) と同定する。[HessianChain.lean](Section33/HessianChain.lean)、[TriangleFixed.lean](Section33/TriangleFixed.lean)、[TriangleLift.lean](Section33/TriangleLift.lean) が三角形を固定する場合を除き、V と Q を復元する。
+- [Simple.lean](Section34/Simple.lean)、[SimpleRelations.lean](Section34/SimpleRelations.lean)、[SimpleOrders.lean](Section34/SimpleOrders.lean) は (H), (I) の行列と剰余類。[Permutations.lean](Section34/Permutations.lean) は行列と置換の生成元を対にした部分群の両射影から同型を構成する。[Simplicity.lean](Section34/Simplicity.lean) は (I) の商で関係式を調べる。
+- [Central.lean](Section35/Central.lean)、[CentralOrders.lean](Section35/CentralOrders.lean)、[ValentinerRelations.lean](Section35/ValentinerRelations.lean)、[Valentiner.lean](Section35/Valentiner.lean) は例45と (J)–(L) の位数。[ProjectiveModels.lean](Section35/ProjectiveModels.lean) が各商の同型を構成し、特に (L) では6個の剰余類への作用の核を求める。
+- [Multipliers.lean](Section34/Multipliers.lean) は同時対角化と重複する対角成分。[ElementaryTwo.lean](Section35/ElementaryTwo.lean) は商での基本アーベル2群の排除。[PerfectReduction.lean](Common/PerfectReduction.lean) は完全群への帰着。[CentralIndex.lean](Section35/CentralIndex.lean) は転送準同型で完全群の商の位数が9の倍数になることを補う。[SmallSimple.lean](Section34/SmallSimple.lean) は上記の位数制約を仮定した後、Sylow 部分群の個数と剰余類作用から p.48 の60と168、p.50 の完全群の場合の360と504へ絞る。
+- [HessianNormal.lean](Section36/HessianNormal.lean)、[SylowAction.lean](Section36/SylowAction.lean)、[SimpleNormalizers.lean](Section36/SimpleNormalizers.lean)、[CentralNormalizers.lean](Section36/CentralNormalizers.lean)、[ValentinerCosets.lean](Section36/ValentinerCosets.lean)、[ValentinerNormalizer.lean](Section36/ValentinerNormalizer.lean)、[NormalExtension.lean](Section36/NormalExtension.lean) は §3.6 の各正規部分群からの拡大を扱う。
+- [Review.lean](Section37/Review.lean) と [PrimitiveModels.lean](Section37/PrimitiveModels.lean) は例外群の位数、原始性、p.53 の反例をまとめる。
+- [Extensions.lean](Common/Extensions.lean)、[Pair.lean](Common/Pair.lean)、[Cosets.lean](Common/Cosets.lean)、[Triple.lean](Common/Triple.lean) は指数や剰余類を計算する共通補題。
+
+## 原典どおりに書けない箇所と補足
+
+- p.30 の (F) の215は §3.3.2 の216と異なる。生成元から216を証明した。
+- 定理27と p.42 の置換作用では核が非自明になり得る。元の群と置換像を区別した。
+- p.49 の (I) では ε₇ を exp(2πi/7) とし、分母に −(a+b+c) を用いた。`sl3Den7_sq` でその平方が −7 になることを確認した。行列式1を満たす符号を選び、置換の合成順に合わせて (142)(356) の逆を用いた。
+- p.51 の (L) の A₅ は (H) とした。原典の (I) は位数168であり、同ページの306は |A₆| = 360 と一致しない。
+- p.52 の (H) の拡大について、`sl3Page52_J` は (J) が (H) を指数3の真の正規部分群として含む原始群であることを証明する。本文の位数の議論はこの拡大を考慮する必要がある。§3.6 では Sylow 部分群の共役性と行列から正規化群を直接計算した。
+- p.53 第4項を単独の含意として読むと (E) が反例となる。`sl3ReviewCounterexample` は (E) が原始的で、可約な位数3の正規部分群を持ち、(J)–(L) のどれにも共役でないことを証明する。第4項には第3項に該当しないという条件を加えた。

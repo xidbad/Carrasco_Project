@@ -1,14 +1,27 @@
--- §2.1　Common の群の記法、定義5・注意6・例7の内積、命題10のユニタリ化。
--- 定義8・注意9は SU2.Basic（命題13から読み込まれる）。
-import SL2.SU2.Unitarization
+-- §2.1 ユニタリ化、四元数、SU(2) から SO(3) への二重被覆
+import SL2.Section21.Unitarization
+import SL2.Section21.Involutions
 
--- §2.1　定義12、命題16とその直後の位数公式。
-import SL2.Quaternion.Basic
-import SL2.SU2.Involutions
+-- §2.2 座標変換、軌道、部分群の持ち上げ
+import SL2.Section22.Construction
 
--- §2.3–2.7　各群が共有する生成行列は Subgroups.Generators にある。
-import SL2.Subgroups.Cyclic             -- §2.3
-import SL2.Subgroups.BinaryDihedral     -- §2.4
-import SL2.Subgroups.BinaryTetrahedral  -- §2.5
-import SL2.Subgroups.BinaryOctahedral   -- §2.6
-import SL2.Subgroups.BinaryIcosahedral  -- §2.7
+-- §§2.3–2.7 有限部分群の5系列
+import SL2.Section23.Cyclic
+import SL2.Section24.BinaryDihedral
+import SL2.Section25.BinaryTetrahedral
+import SL2.Section26.BinaryOctahedral
+import SL2.Section27.BinaryIcosahedral
+
+-- §2.8 Jordan の分類
+import SL2.Section28.Jordan
+
+/-! # Carrasco 第2章　SL(2, ℂ) の有限部分群
+
+* §2.1　`prop10`、`theorem_15`、`prop16`、`consequently`
+* §2.2　`five_types`、`vertex_orbits`、`construction`
+* §§2.3–2.7　`Cn_preimage`、`BD4n_rotation_iso`、`BT24_rotation_iso`、
+  `BO48_rotation_iso`、`BI120_rotation_iso`
+* §2.8　`jordan_equation`、`jordan_orders`
+
+各節のファイルと共通補題の配置は SL2/README.md を参照。
+-/
