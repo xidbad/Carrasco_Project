@@ -19,6 +19,7 @@ def triangle_Bound (n k : ℕ) : Prop := ∀ {G : Type} [Group G] (x y : G),
   ∃ V : Set T, V.Finite ∧ V.ncard ≤ k ∧ p ∈ V ∧
     Set.MapsTo (x • ·) V V ∧ Set.MapsTo (y • ·) V V
 
+-- 剰余類の個数と生成元の冪の関係から二元生成部分群の位数を k n 以下に抑える。
 theorem triangle_bound {n k : ℕ} (hn : 0 < n) (h : triangle_Bound n k) (x y : G)
     (hx : x^n = 1) (hy : y^2 = 1) (ht : (x*y)^3 = 1) :
     0 < Nat.card (Subgroup.closure {x,y}) ∧ Nat.card (Subgroup.closure {x,y}) ≤ k*n := by
@@ -70,25 +71,31 @@ theorem triangle_bound {n k : ℕ} (hn : 0 < n) (h : triangle_Bound n k) (x y : 
 
 variable {T : Type} [MulAction G T] {x y : G}
 
+-- y² = 1 なら y を2回作用させると元の点に戻る。
 lemma triangle_square (hy : y^2 = 1) (p : T) : y • y • p = p := by
   rw [← mul_smul,← sq,hy,one_smul]
 
+-- (xy)³ = 1 なら xy を3回作用させると元の点に戻る。
 lemma triangle_cycle (ht : (x*y)^3 = 1) (p : T) :
     x • y • x • y • x • y • p = p := by
   simpa only [pow_succ,pow_zero,mul_one,mul_smul,one_smul] using
     (show (x*y)^3 • p = p by rw [ht,one_smul])
 
+-- xⁿ = 1 なら x の n 乗はすべての点を固定する。
 lemma triangle_close_cycle {n : ℕ} (hx : x^n = 1) (p : T) : x^n • p = p := by rw [hx,one_smul]
 
+-- xy の3周期と既知の像から y が b を c に移すことを導く。
 lemma triangle_edge (ht : (x*y)^3 = 1) {p a b c : T}
     (hp : x • y • p = a) (ha : x • y • a = b) (hc : x • c = p) : y • b = c := by
   have h := triangle_cycle ht p
   rw [hp,ha] at h
   exact MulAction.injective x (h.trans hc.symm)
 
+-- y² = 1 のもとで y が u を v に移せば v を u に戻す。
 lemma triangle_flip (hy : y^2 = 1) {u v : T} (h : y • u = v) : y • v = u := by
   rw [← h,triangle_square hy]
 
+-- x の固定点 p と x で yp に移る点 d に対して yxy が p を d に移すことを示す。
 lemma triangle_link (hy : y^2 = 1) (ht : (x*y)^3 = 1) {p d : T}
     (hp : x • p = p) (hd : x • d = y • p) : y • x • y • p = d := by
   have h := triangle_cycle ht p

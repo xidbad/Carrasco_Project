@@ -1,19 +1,22 @@
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.GroupTheory.Coset.Card
-import SL3.Basic
+import SL3.Common.Basic
 
 /-! §§3.3, 3.5. 正規部分群に生成元を一つ加えたときの指数。 -/
 open Subgroup
 noncomputable section
+-- 自然数としての位数が正なら部分群は有限である。
 theorem sl3FiniteCard {Γ : Type} [Group Γ] {H : Subgroup Γ} {n : ℕ} (h : Nat.card H = n) (hn : 0 < n) :
     Finite H := (Nat.card_pos_iff.mp (h.symm ▸ hn : 0 < Nat.card H)).2
 
 variable {Γ : Type} [Group Γ]
+-- 指数 p の拡大で使う位数、各元の p 乗の所属、剰余類表示の三条件をまとめる。
 def sl3Step (K G : Subgroup Γ) (x : Γ) (p : ℕ) :=
   Nat.card G = p * Nat.card K ∧ (∀ g ∈ G, g^p ∈ K) ∧
   ∀ g ∈ G, ∃ i < p, ∃ k ∈ K, g = k*x^i
 
 
+-- K を正規化する群外の元 x の p 乗が K に入るとき、素数 p に対する拡大の位数と剰余類を求める。
 theorem sl3Extension {K G : Subgroup Γ} {x : Γ} {p : ℕ} [Fact p.Prime]
     (h : G = K ⊔ zpowers x) (hn : x ∈ normalizer (K : Set Γ))
     (hp : x^p ∈ K) (hx : x ∉ K) :
@@ -67,6 +70,7 @@ theorem sl3Extension {K G : Subgroup Γ} {x : Γ} {p : ℕ} [Fact p.Prime]
     rw [map_mul,map_inv,map_pow,eq,mul_inv_cancel])
   exact ⟨i,Finset.mem_range.mp hi,g*(x^i)⁻¹,k,by simp⟩
 
+-- 生成元の共役に関する条件から生成部分群の正規化を導く。
 theorem sl3NormalizesClosure {X : Set Γ} {x : Γ} [Finite (closure X)]
     (h : ∀ y ∈ X, x*y*x⁻¹ ∈ closure X) : x ∈ normalizer (closure X : Set Γ) := by
   rw [mem_normalizer_iff_map_conj_eq]

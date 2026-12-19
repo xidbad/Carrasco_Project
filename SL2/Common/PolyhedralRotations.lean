@@ -1,6 +1,6 @@
 import SL2.Common.TriangleGroups
 import SL2.Common.UnitaryGenerators
-import SL2.«Section2.2».Polyhedra
+import SL2.Section2_2.Polyhedra
 
 /-! # §§2.5–2.7　二重被覆の像と置換群の同型、辺・面・頂点に対応する軌道 -/
 
@@ -8,10 +8,12 @@ open MatrixGroups Matrix Complex SpecialLinearGroup MulAction Equiv
 
 noncomputable section
 
+-- 行列表示が ±I₂ の元は二重被覆で恒等回転に移る。
 theorem triangle_kill {a : SU 2} (ha : su2ToSL a = 1 ∨ su2ToSL a = -1) : su2ToSO3 a = 1 := by
   rw [kernel_iff]
   exact ha.imp (fun h => faithful h) (fun h => faithful h)
 
+-- 三角群の関係式と位数の一致から回転群と比較対象の群の同型を得る。
 theorem triangle_match_groups {L : Type} [Group L] {n k : ℕ} (hn : 0 < n) (h : triangle_Bound n k)
     {P : Subgroup (SU 2)} {Q : Subgroup L} {x y : SU 2} {a b : L}
     (hp : P = Subgroup.closure {x,y}) (hq : Q = Subgroup.closure {a,b})
@@ -35,6 +37,7 @@ def triangle_Solid (K : Subgroup (SO 3)) (edges faces vertices degree : ℕ) : P
     indexOfAxis K (e 2) = degree ∧ size K (e 2) = vertices ∧
     K = rotations (orbit K (e 2).out.val)
 
+-- 同じ巡回部分群に属する二元は可換である。
 theorem triangle_cyclic_comm {G : Type} [Group G] [IsCyclic G] (g h : G) :
     g*h = h*g := by
   let : CommGroup G := IsCyclic.commGroup

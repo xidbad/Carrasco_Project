@@ -1,10 +1,11 @@
 import SL3.Common.Center
-import SL3.«Section3.1».Reducible
+import SL3.Section3_1.Reducible
 
 /-! §§3.3, 3.5. 正規部分群の共通固有空間とスカラー部分群。 -/
 open Matrix Module Subgroup
 noncomputable section
 
+-- 可約性から共通固有ベクトルを取り出す。
 theorem sl3Eigenvector_of_reducible (K : Subgroup SL3C) [Finite K] (h : sl3Reducible K) :
     ∃ v : Vec3C, v ≠ 0 ∧ ∀ n ∈ K, ∃ a : ℂ, n.val *ᵥ v = a • v := by
   have line (W : Submodule ℂ Vec3C) (stable : sl3Stable K W) (dim : finrank ℂ W = 1) :
@@ -34,6 +35,7 @@ theorem sl3Eigenvector_of_reducible (K : Subgroup SL3C) [Finite K] (h : sl3Reduc
 
 variable {G : Subgroup SL3C} (N : Subgroup G)
 
+-- 各元 n の固有値が a(n) となる共通固有空間を定める。
 def sl3Weight (a : N → ℂ) : Submodule ℂ Vec3C where
   carrier := {v | ∀ n : N, n.val.val.val *ᵥ v = a n • v}
   zero_mem' := by intro n; simp
@@ -46,9 +48,11 @@ def sl3Weight (a : N → ℂ) : Submodule ℂ Vec3C where
 
 variable [N.Normal]
 
+-- 正規部分群の元を g⁻¹ で共役して重み a を移す。
 def sl3ShiftWeight (g : G) (a : N → ℂ) (n : N) :=
   a ⟨g⁻¹ * n.val * g, by simpa using (inferInstance : N.Normal).conj_mem _ n.property g⁻¹⟩
 
+-- 重み a のベクトルに g を作用させると移した重みの空間に入る。
 theorem sl3ShiftWeight_mem (g : G) (a : N → ℂ) {v : Vec3C} (hv : v ∈ sl3Weight N a) :
     g.val.val *ᵥ v ∈ sl3Weight N (sl3ShiftWeight N g a) := by
   intro n
@@ -59,6 +63,7 @@ theorem sl3ShiftWeight_mem (g : G) (a : N → ℂ) {v : Vec3C} (hv : v ∈ sl3We
   rw [mulVec_mulVec,eq,← mulVec_mulVec,hv m,mulVec_smul]
   rfl
 
+-- 非零の共通固有ベクトルに対応する重みは一意である。
 omit [N.Normal] in
 theorem sl3Weight_unique {a b : N → ℂ} {v : Vec3C} (ne : v ≠ 0)
     (ha : v ∈ sl3Weight N a) (hb : v ∈ sl3Weight N b) : a = b := by
@@ -97,6 +102,7 @@ theorem sl3LargeWeight (irr : ¬ sl3Reducible G) (a : N → ℂ)
   exact m
 
 
+-- 既約性のもとで一つの非零の重みベクトルから共通固有ベクトルの基底を得る。
 theorem sl3WeightBasis [Finite G] (irr : ¬ sl3Reducible G) (a : N → ℂ)
     (v : Vec3C) (ne : v ≠ 0) (hv : v ∈ sl3Weight N a) :
     ∃ (b : SL3Basis) (χ : Fin 3 → N → ℂ), ∀ i, b i ∈ sl3Weight N (χ i) := by
@@ -133,6 +139,7 @@ theorem sl3WeightBasis [Finite G] (irr : ¬ sl3Reducible G) (a : N → ℂ)
   refine ⟨B.reindex f,fun i => sl3ShiftWeight N (u i) a,?_⟩
   exact fun i => (hu i) ▸ sl3ShiftWeight_mem N (u i) a hv
 
+-- 共通固有基底で非零の座標を持つ重みベクトルの重みは基底に現れる。
 omit [N.Normal] in
 theorem sl3Weight_of_coord (b : SL3Basis) (χ : Fin 3 → N → ℂ)
     (hb : ∀ i, b i ∈ sl3Weight N (χ i)) {v : Vec3C} {a : N → ℂ}
@@ -156,6 +163,7 @@ theorem sl3Weight_of_coord (b : SL3Basis) (χ : Fin 3 → N → ℂ)
   exact u.symm.trans (mul_comm _ _)
 
 
+-- 一つの重み空間が全空間なら正規部分群はスカラー行列だけからなる。
 omit [N.Normal] in
 theorem sl3Weight_center (a : N → ℂ) (top : sl3Weight N a = ⊤) :
     N.map G.subtype ≤ sl3Center := by
@@ -171,6 +179,7 @@ theorem sl3Weight_center (a : N → ℂ) (top : sl3Weight N a = ⊤) :
   change (g.val * n.val.val) *ᵥ _ = (n.val.val * g.val) *ᵥ _
   rw [← mulVec_mulVec,← mulVec_mulVec,ev,ev,mulVec_smul]
 
+-- 既約群の非スカラー正規部分群では、同じ重みを持つ非零ベクトルは比例する。
 theorem sl3SmallWeights (irr : ¬ sl3Reducible G) (ns : ¬ N.map G.subtype ≤ sl3Center)
     (a : N → ℂ) {x y : Vec3C} (hx : x ∈ sl3Weight N a) (hy : y ∈ sl3Weight N a)
     (nx : x ≠ 0) (ny : y ≠ 0) : ∃ c : ℂ, c ≠ 0 ∧ x = c • y := by

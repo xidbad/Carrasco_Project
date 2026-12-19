@@ -6,8 +6,10 @@ import SL3.Common.RootsOfUnity
 open Matrix
 noncomputable section
 
+-- SL(3, ℂ) の中心を部分群として定める。
 def sl3Center := Subgroup.center SL3C
 
+-- SL(3, ℂ) の中心の位数は 3 である。
 theorem sl3Center_card : Nat.card sl3Center = 3 := by
   have e : sl3Center ≃* rootsOfUnity 3 ℂ :=
     SpecialLinearGroup.center_equiv_rootsOfUnity' (0 : Fin 3)
@@ -25,6 +27,7 @@ theorem sl3Example45 (g : SL3C) : g ∈ sl3Center ↔
   · rintro ⟨i,_,e⟩
     exact ⟨_, by rw [← pow_mul,mul_comm,pow_mul,sl3Omega_cube,one_pow],e⟩
 
+-- 中心を含む群の位数は中心で割った商群の位数の3倍になる。
 theorem sl3CentralOrder (G : Subgroup SL3C) (h : sl3Center ≤ G) :
     Nat.card G = 3 * Nat.card (G ⧸ sl3Center.subgroupOf G) := by
   have hc : Nat.card (sl3Center.subgroupOf G) = 3 :=

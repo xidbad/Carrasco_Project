@@ -27,12 +27,13 @@ lemma aux : minusI₂⁻¹ = minusI₂ := by
     simp
   apply inv_eq_iff_mul_eq_one.mpr h
 
+-- 複素指数関数で 1 の標準的な n 乗根を定める。
 def ε (n : ℕ) : ℂ := exp (2 * (Real.pi : ℂ) * I / n)  -- ε n = e^(2πi/n)
 
 /-- 巡回群の対角生成元。二面体群では `M (2*n)` を用いる。 -/
-def M (n : ℕ) : SL(2, ℂ) :=
-  ⟨diagonal ![ε n, (ε n)⁻¹], by simp [ε]⟩
+def M (n : ℕ) : SL(2, ℂ) := ⟨diagonal ![ε n, (ε n)⁻¹], by simp [ε]⟩
 
+-- n が正なら対角生成元 M の位数は n である。
 lemma orderOf_M (n : ℕ) (hn : n ≠ 0) : orderOf (M n) = n := by
   have hroot : IsPrimitiveRoot (ε n) n := Complex.isPrimitiveRoot_exp n hn
   apply (orderOf_eq_iff (Nat.pos_of_ne_zero hn)).2
@@ -52,6 +53,7 @@ def j : SL(2, ℂ) :=
   let M : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; -1, 0]
   ⟨M, by simp [det_fin_two, M]⟩
 
+-- 二項四面体群と二項八面体群に共通する生成行列 B を定める。
 def B : SL(2, ℂ) :=
   let M : Matrix (Fin 2) (Fin 2) ℂ := ((1 : ℂ) / 2) • !![(1+I), (1+I); (-1+I), (1-I)]
   ⟨M, by simp [M, det_fin_two]; ring_nf; rw [I_sq]; norm_num⟩
@@ -59,6 +61,7 @@ def B : SL(2, ℂ) :=
 /-- `ε = exp (2πi/n)`, the standard primitive `n`-th root of unity. -/
 abbrev epsilon := ε
 
+-- n が正なら標準の n 乗根が原始根であることを示す。
 lemma isPrimitiveRoot_epsilon {n : ℕ} (hn : n ≠ 0) : IsPrimitiveRoot (epsilon n) n :=
   Complex.isPrimitiveRoot_exp n hn
 

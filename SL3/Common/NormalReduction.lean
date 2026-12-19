@@ -36,6 +36,7 @@ theorem sl3Abelian_reducible_or_scalar (K : Subgroup SL3C)
 
 variable {G : Subgroup SL3C} [Finite G]
 
+-- 中心に含まれない可換正規部分群があれば、群は非推移的または非原始的である。
 theorem sl3Lemma31 (N : Subgroup G) [N.Normal]
     (hc : ∀ x ∈ N, ∀ y ∈ N, x*y = y*x) (ns : ¬ N.map G.subtype ≤ sl3Center) :
     sl3Intransitive G ∨ sl3Imprimitive G := by
@@ -47,6 +48,7 @@ theorem sl3Lemma31 (N : Subgroup G) [N.Normal]
   · exact .inl (sl3Theorem34 G h)
   exact .inr ⟨h,by by_contra m; exact ns (sl3ReducibleNormal_le_center N ⟨h,m⟩ r)⟩
 
+-- 有限原始群の非自明な可約正規部分群は SL(3, ℂ) の中心と一致する。
 theorem sl3ReducibleNormal_eq_center (N : Subgroup G) [N.Normal] (hp : sl3Primitive G)
     (nb : N ≠ ⊥) (hr : sl3Reducible (N.map G.subtype)) :
     N.map G.subtype = sl3Center := by
@@ -60,12 +62,15 @@ theorem sl3ReducibleNormal_eq_center (N : Subgroup G) [N.Normal] (hp : sl3Primit
   exact Subgroup.eq_of_le_of_card_ge le (by
     rw [sl3Center_card,c.resolve_left (mt Subgroup.card_eq_one.mp ne)])
 
+-- K に属するスカラー行列を K の部分群として定める。
 abbrev sl3Scalars (K : Subgroup SL3C) := sl3Center.subgroupOf K
 
+-- スカラー行列からなる部分群は正規部分群である。
 instance sl3Scalars_normal (K : Subgroup SL3C) : (sl3Scalars K).Normal := by
   unfold sl3Scalars sl3Center
   infer_instance
 
+-- K を正規化する元は K の交換子部分群も正規化する。
 theorem sl3NormalizerDerived (K : Subgroup SL3C) :
     normalizer (K : Set SL3C) ≤ normalizer ((⁅K,K⁆ : Subgroup SL3C) : Set SL3C) := by
   intro g hg

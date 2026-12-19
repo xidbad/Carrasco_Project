@@ -5,9 +5,11 @@ open Subgroup
 noncomputable section
 variable {Γ : Type} [Group Γ]
 
+-- 各剰余類代表に右から y を掛けた結果を、K の元と代表の積に書き直せることを表す。
 def sl3Move (K : Subgroup Γ) (x z y : Γ) (p : ℕ) : Prop :=
   ∀ i < p, ∃ k ∈ K, ∃ j < p, z*x^i*y = k*(z*x^j)
 
+-- 剰余類の遷移条件から全元の表示を導き、群の位数が K の位数の p+1 倍と分かる。
 theorem sl3Cosets {K G : Subgroup Γ} [Finite K] {X : Set Γ} {x z : Γ}
     {p : ℕ} (hp : 0 < p) (hG : G = Subgroup.closure (insert z X))
     (sub : X ⊆ K) (le : K ≤ G) (hx : x ∈ K) (hz : z ∉ K) (zz : z^2 = 1)

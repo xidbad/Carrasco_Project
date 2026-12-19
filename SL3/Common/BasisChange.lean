@@ -1,12 +1,14 @@
 import Mathlib.Analysis.Complex.Polynomial.Basic
-import SL3.Basic
+import SL3.Common.Basic
 
 /-! §§3.1–3.2　基底変換の行列式を 1 に正規化する。 -/
 open Matrix Module
 noncomputable section
 
+-- ℂ³ の三つの基底ベクトルからなる順序付き基底を表す。
 abbrev SL3Basis := Basis (Fin 3) ℂ Vec3C
 
+-- 指定した基底での全行列の座標表示を、行列式 1 の同一の行列による共役で実現する。
 theorem sl3Coordinates (b : SL3Basis) :
     ∃ P : SL3C, ∀ (g : SL3C) i j,
       (P * g * P⁻¹).val i j = b.equivFun (g.val *ᵥ b j) i := by

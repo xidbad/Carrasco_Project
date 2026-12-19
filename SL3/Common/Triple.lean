@@ -6,8 +6,10 @@ open Subgroup
 noncomputable section
 variable {Γ Δ : Type} [Group Γ] [Group Δ]
 
+-- 三つの元 x、y、z が生成する部分群を定める。
 def sl3Triple (x y z : Γ) := Subgroup.closure ({x,y,z} : Set Γ)
 
+-- 生成元の関係式と剰余類の遷移から三元生成群の位数 q p (p+1) を求める。
 theorem sl3TripleCard {x y z : Γ} {p q a b c : ℕ} [Fact p.Prime] [Fact q.Prime]
     (hx : x^p = 1) (hy : y^q = 1) (hz : z^2 = 1)
     (flip : y*x = x^a*y) (rev : x*y = y*x^b) (comm : z*y = y^c*z)
@@ -30,6 +32,7 @@ theorem sl3TripleCard {x y z : Γ} {p q a b c : ℕ} [Fact p.Prime] [Fact q.Prim
   have eq := sl3Cosets (K := sl3Pair x y) (G := sl3Triple x y z) (Fact.out : p.Prime).pos gen subset_closure le xm out hz step sw
   rw [eq.1,card]
 
+-- 第三の元 z が x と y の生成部分群に属さないための条件を示す。
 theorem sl3OutsidePair {x y z : Γ} {p q a : ℕ} [Fact p.Prime] [Fact q.Prime]
     (hx : x^p = 1) (hy : y^q = 1) (flip : y*x = x^a*y) (nc : y*x ≠ x*y)
     (out : ∀ i : Fin p, ∀ j : Fin q, x^i.val*y^j.val ≠ z) : z ∉ sl3Pair x y := by
@@ -39,6 +42,7 @@ theorem sl3OutsidePair {x y z : Γ} {p q a : ℕ} [Fact p.Prime] [Fact q.Prime]
   obtain ⟨i,hi,rfl⟩ := sl3PowerRange hx ne hk
   exact out ⟨i,hi⟩ ⟨j,hj⟩ e.symm
 
+-- 射影を使って直積群の元が指定した二元生成部分群に属さないことを示す。
 theorem sl3OutsideProd {x y z : Γ} (u v w : Δ) (h : z ∉ sl3Pair x y) :
     (z,w) ∉ sl3Pair (x,u) (y,v) := by
   have le : sl3Pair (x,u) (y,v) ≤ (sl3Pair x y).comap (MonoidHom.fst _ _) := by
@@ -48,12 +52,14 @@ theorem sl3OutsideProd {x y z : Γ} (u v w : Δ) (h : z ∉ sl3Pair x y) :
       show y ∈ sl3Pair x y from subset_closure (by simp)⟩
   exact fun e => h (le e)
 
+-- 有限部分群とその準同型像の位数が等しいとき、制限写像から同型を作る。
 def sl3MapEquiv (K : Subgroup Γ) [Finite K] (f : Γ →* Δ) (H : Subgroup Δ)
     (eq : K.map f = H) (card : Nat.card K = Nat.card H) : K ≃* H :=
   (MulEquiv.ofBijective (f.subgroupMap K)
     ((Nat.bijective_iff_surjective_and_card _).mpr
       ⟨f.subgroupMap_surjective K,by rw [eq,card]⟩)).trans (MulEquiv.subgroupCongr eq)
 
+-- 二つの三元生成群と対応する直積内の生成群の位数がすべて一致すれば両群の同型を得る。
 def sl3TripleEquiv (x y z : Γ) (u v w : Δ) {n : ℕ} (pos : 0 < n)
     (a : Nat.card (sl3Triple x y z) = n) (b : Nat.card (sl3Triple u v w) = n)
     (c : Nat.card (sl3Triple (x,u) (y,v) (z,w)) = n) :

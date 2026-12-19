@@ -4,8 +4,10 @@ open Subgroup
 noncomputable section
 variable {Γ : Type} [Group Γ]
 
+-- 二つの元 x と y が生成する部分群を定める。
 def sl3Pair (x y : Γ) := Subgroup.closure ({x,y} : Set Γ)
 
+-- 素数位数の生成元の交換関係と非可換性から、x の巡回部分群を y で拡大する際の三条件を導く。
 theorem sl3PairStep {x y : Γ} {p q a : ℕ} [Fact p.Prime] [Fact q.Prime]
     (hx : x^p = 1) (hne : x ≠ 1) (hy : y^q = 1)
     (flip : y*x = x^a*y) (nc : y*x ≠ x*y) :
@@ -23,6 +25,7 @@ theorem sl3PairStep {x y : Γ} {p q a : ℕ} [Fact p.Prime] [Fact q.Prime]
   · rintro ⟨i,rfl⟩
     exact nc ((Commute.refl x).zpow_left i).eq
 
+-- 代表 z xⁱ に右から x を掛けたときの指数の巡回を示す。
 theorem sl3MoveCycle {K : Subgroup Γ} {x z : Γ} {p : ℕ}
     (hx : x^p = 1) : sl3Move K x z x p := by
   intro i hi
@@ -30,6 +33,7 @@ theorem sl3MoveCycle {K : Subgroup Γ} {x z : Γ} {p : ℕ}
   · exact ⟨1,one_mem _,0,by omega,by rw [mul_assoc,← pow_succ,e,hx,pow_zero,one_mul]⟩
   exact ⟨1,one_mem _,i+1,by omega,by rw [one_mul,pow_succ,mul_assoc]⟩
 
+-- 代表 z xⁱ に右から y を掛けたときの剰余類の移り方を求める。
 theorem sl3MoveFlip {K : Subgroup Γ} {x y z : Γ} {p a b : ℕ}
     (hx : x^p = 1) (hy : y ∈ K) (flip : x*y = y*x^a) (comm : z*y = y^b*z) :
     sl3Move K x z y p := by
@@ -45,6 +49,7 @@ theorem sl3MoveFlip {K : Subgroup Γ} {x y z : Γ} {p a b : ℕ}
     conv_lhs => rw [← Nat.mod_add_div (a*i) p,pow_add,pow_mul,hx,one_pow,mul_one]
   rw [mul_assoc,eq,← mul_assoc,comm,red,mul_assoc]
 
+-- 巡回部分群の各元を指数が p 未満の自然数冪で表す。
 theorem sl3PowerRange {x g : Γ} {p : ℕ} [Fact p.Prime] (h : x^p = 1)
     (ne : x ≠ 1) (hg : g ∈ zpowers x) : ∃ i < p, x^i = g := by
   classical

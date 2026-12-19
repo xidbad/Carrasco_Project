@@ -1,5 +1,5 @@
 import Mathlib.GroupTheory.IsPerfect
-import SL3.«Section3.3».MonomialDerived
+import SL3.Section3_3.MonomialDerived
 
 /-! §§3.4–3.6. 帰納法を経ても残る原始群には、真の既約正規部分群がない。
 このとき交換子部分群が全体になる。 -/
@@ -7,6 +7,7 @@ open Subgroup Matrix
 open scoped commutatorElement
 noncomputable section
 
+-- スカラー行列からなる中心が可約であることを示す。
 theorem sl3Center_reducible : sl3Reducible sl3Center := by
   let W : Submodule ℂ Vec3C := LinearMap.ker (LinearMap.proj 0)
   refine ⟨W, ?_, ?_, ?_⟩
@@ -24,11 +25,13 @@ theorem sl3Center_reducible : sl3Reducible sl3Center := by
     change (_ *ᵥ v) 0 = 0
     simp [scalar,mulVec,diagonal_dotProduct,hv]
 
+-- 原始群にはスカラーでない元が存在する。
 theorem sl3Primitive_nonscalar {G : Subgroup SL3C} (hp : sl3Primitive G) : ¬ G ≤ sl3Center := by
   intro le
   obtain ⟨W,hb,ht,h⟩ := sl3Center_reducible
   exact hp.1 ⟨W,hb,ht,fun g hg => h g (le hg)⟩
 
+-- 有限原始群の交換子部分群にはスカラーでない元が存在する。
 theorem sl3Derived_nonscalar {G : Subgroup SL3C} [Finite G] (hp : sl3Primitive G) :
     ¬ ⁅G,G⁆ ≤ sl3Center := by
   intro h
@@ -54,6 +57,7 @@ theorem sl3Derived_nonscalar {G : Subgroup SL3C} [Finite G] (hp : sl3Primitive G
   exact sl3AbelianScalar hp le n (commutator_eq_bot_iff_le_centralizer.mpr c)
     (show x ∈ K from (show zpowers x ≤ K from le_sup_left) (mem_zpowers _))
 
+-- 非原始または原始となる真の非自明な正規部分群を持たない有限原始群は完全群である。
 theorem sl3PrimitivePerfect {G : Subgroup SL3C} [Finite G] (hp : sl3Primitive G)
     (m : ¬ sl3HasNormal G sl3Imprimitive) (n : ¬ sl3HasNormal G sl3Primitive) :
     Group.IsPerfect G := by

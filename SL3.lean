@@ -1,5 +1,5 @@
-import SL3.«Section3.1».BlockFamilies
-import SL3.«Section3.7».Section37
+import SL3.Section3_1.BlockFamilies
+import SL3.Section3_7.Section37
 
 /-! Carrasco 第3章（pp.29–53）。
 
@@ -9,5 +9,5 @@ import SL3.«Section3.7».Section37
 * §3.7　sl3Section37、sl3ExceptionalOrders、sl3ExceptionalPrimitive、sl3ReviewCounterexample
 
 全有限部分群を対象とする sl3Classification_of_primitiveCases は条件付き定理。
-SL3PrimitiveCases の未証明の入力は SL3/Section3.7/Classification.lean と SL3/README.md を参照。
+SL3PrimitiveCases の未証明の入力は SL3/Section3_7/Classification.lean と SL3/README.md を参照。
 -/
